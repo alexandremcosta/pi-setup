@@ -18,6 +18,7 @@ Pi coordinates and implements with a local model. Claude CLI does research and p
 
 | File | Content |
 |---|---|
+| [blog.md](blog.md) | Guia em português sobre o fluxo de desenvolvimento e os benchmarks |
 | [architecture.md](architecture.md) | Selected design |
 | [results/head2head-v1/report.md](results/head2head-v1/report.md) | Deciding comparison and its limits |
 | [benchmarks.md](benchmarks.md) | All measurements, dated |
