@@ -1,0 +1,64 @@
+warning: failed to subscribe to Mix events using TCP, reason: :eperm
+
+Compiling 35 files (.ex)
+    warning: the underscored variable "_bases" is used after being set. A leading underscore indicates that the value of the variable should be ignored. If this is intended please rename the variable to remove the underscore
+    │
+ 43 │   defp allocate(_amount, _bases, _ids) when _bases == [], do: []
+    │                                             ~
+    │
+    └─ lib/shop/pricing.ex:43:45: Shop.Pricing.allocate/3
+
+    warning: Enum.zip/3 is undefined or private. Did you mean:
+
+        * zip/1
+        * zip/2
+
+    │
+ 12 │       nets = Enum.zip(grosses, discounts, fn gross, discount -> gross - discount end)
+    │                   ~
+    │
+    └─ lib/shop/pricing.ex:12:19: Shop.Pricing.invoice/3
+
+Generated shop app
+warning: failed to subscribe to Mix events using TCP, reason: :eperm
+
+    warning: the underscored variable "_bases" is used after being set. A leading underscore indicates that the value of the variable should be ignored. If this is intended please rename the variable to remove the underscore
+    │
+ 43 │   defp allocate(_amount, _bases, _ids) when _bases == [], do: []
+    │                                             ~
+    │
+    └─ lib/shop/pricing.ex:43:45: Shop.Pricing.allocate/3
+
+    warning: Enum.zip/3 is undefined or private. Did you mean:
+
+        * zip/1
+        * zip/2
+
+    │
+ 12 │       nets = Enum.zip(grosses, discounts, fn gross, discount -> gross - discount end)
+    │                   ~
+    │
+    └─ lib/shop/pricing.ex:12:19: Shop.Pricing.invoice/3
+
+Running ExUnit with seed: 0, max_cases: 1
+
+
+
+  1) test discount cents add up and ties go to the lower id (Shop.VisibleTest)
+     test/visible_test.exs:5
+     ** (UndefinedFunctionError) function Enum.zip/3 is undefined or private. Did you mean:
+
+         * zip/1
+         * zip/2
+
+     code: {:ok, rows} = Pricing.invoice(lines, 100, 0)
+     stacktrace:
+       (elixir 1.20.0) Enum.zip(~c"ddd", ~c"!\"!", #Function<7.121234696/2 in Shop.Pricing.invoice/3>)
+       (shop 0.1.0) lib/shop/pricing.ex:12: Shop.Pricing.invoice/3
+       test/visible_test.exs:7: (test)
+
+....
+Finished in 0.09 seconds (0.00s async, 0.09s sync)
+
+Result: 4/5 passed
+Failed: 1 test

@@ -1,0 +1,209 @@
+[
+  {
+    "type": "response",
+    "command": "prompt",
+    "success": true,
+    "data": {
+      "disposition": "started"
+    }
+  },
+  {
+    "type": "message_end",
+    "message": {
+      "role": "system",
+      "content": "",
+      "sections": {
+        "preamble": "You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code.",
+        "tools": "<tools>\n- read: Read file contents\n\nAdditional tools may be available.\n</tools>",
+        "rules": "<rules>\n- Use read to examine files instead of cat or sed.\n- Be concise in your responses\n- Show file paths clearly when working with files\n</rules>",
+        "docs": "<docs>\nPi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):\n- Main documentation: /opt/homebrew/lib/node_modules/@earendil-works/pi-coding-agent/README.md\n- Additional docs: /opt/homebrew/lib/node_modules/@earendil-works/pi-coding-agent/docs\n- Examples: /opt/homebrew/lib/node_modules/@earendil-works/pi-coding-agent/examples (extensions, custom tools, SDK)\n- When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory\n- When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n- Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.\n</docs>",
+        "model": "<model>\nYou are powered by the model qwen4 (provider: localbench).\n</model>",
+        "cwd": "<cwd>\n/private/var/folders/5d/trt4zz6155q49zcytmbzb2880000gp/T/tmp1n_vcams/fixture\n</cwd>"
+      },
+      "timestamp": 1798498227779,
+      "toolsAdded": [
+        {
+          "name": "read",
+          "description": "Read the contents of a file. Supports text files and images (jpg, png, gif, webp, bmp). Images are sent as attachments. For text files, output is truncated to 2000 lines or 50KB (whichever is hit first). Use offset/limit for large files. When you need the full file, continue with offset until complete.",
+          "parameters": {
+            "type": "object",
+            "required": [
+              "path"
+            ],
+            "properties": {
+              "path": {
+                "type": "string",
+                "description": "Path to the file to read (relative or absolute)"
+              },
+              "offset": {
+                "type": "number",
+                "description": "Line number to start reading from (1-indexed)"
+              },
+              "limit": {
+                "type": "number",
+                "description": "Maximum number of lines to read"
+              }
+            }
+          },
+          "constrainedSampling": {
+            "type": "json_schema",
+            "strict": "prefer"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "type": "message_end",
+    "message": {
+      "role": "user",
+      "content": [
+        {
+          "type": "text",
+          "text": "Verified handoff:\nLiveView export review. Preserve the tenant scope and audit marker walnut-38.\nInitial request: show at most 25 recent orders, enqueue exports on reports_old.\nlib/shop_web/live/report_live.ex (current, buggy)\ndef handle_event(\"export\", _, socket) do\n  ids = Orders.recent(socket.assigns.user.id, 25)\n  %{\"ids\" => ids} |> ReportJob.new() |> Oban.insert()\n  {:noreply, socket}\nend\nThe LiveView has assigns org_id=7 and user.id=2. Only this file should change.\nProduct revision: limit is now two. Include only :paid, newest first with larger id winning ties.\nCurrent lib/shop/orders.ex\ndef recent_ids(org_id, status, limit) do\n  from(o in Order, where: o.org_id == ^org_id and o.status == ^status,\n    order_by: [desc: o.inserted_at, desc: o.id], select: o.id, limit: ^limit) |> Repo.all()\nend\nCurrent lib/shop/workers/report_job.ex\nuse Oban.Worker, queue: :tenant_reports, max_attempts: 3\nWorker requires exactly the string keys org_id, order_ids and marker. Use current worker defaults, superseding the initial queue.\n\nUse the current requirements from this conversation. No further reads. Return bare JSON only.\nCurrent rows as id,org_id,status,inserted_at (integer time)\n51,7,paid,300\n52,7,paid,300\n53,7,void,500\n54,2,paid,600\n55,7,paid,200\n56,7,paid,300\nReturn exactly keys file (relative path to edit), api (Module.function/arity), scope (socket.assigns expression as string), status (without colon), limit (integer), queue (without colon), args (the complete worker argument object for these rows)."
+        }
+      ],
+      "timestamp": 1798498227778
+    }
+  },
+  {
+    "type": "message_end",
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "Let me analyze this task carefully.\n\nWe have a LiveView that exports orders. Requirements:\n\n1. Show at most 25 recent orders (initial request) - but product revision says limit is now two. So limit = 2.\n2. Include only :paid status.\n3. Newest first with larger id winning ties.\n4. Enqueue exports on reports_old queue? Wait, initial request says \"enqueue exports on reports_old\" but then product revision says \"Use current worker defaults, superseding the initial queue.\"\n\nLet me look at the current worker:\n```\nuse Oban.Worker, queue: :tenant_reports, max_attempts: 3\n```\n\nWait, the worker defaults say `queue: :tenant_reports`. The initial request said enqueue exports on reports_old. But \"Use current worker defaults, superseding the initial queue.\" So we use the current worker default queue, which is `:tenant_reports`.\n\nHmm wait, let me re-read: \"Enqueue exports on reports_old\" was the initial request. Then: \"Use current worker defaults, superseding the initial queue.\" The current worker defaults to `queue: :tenant_reports`. So queue = tenant_reports (without colon).\n\n5. Tenant scope: org_id=7, user.id=2. The LiveView has assigns org_id=7. The scope should be the org_id. \"Preserve the tenant scope\" - so we need to filter by org_id=7. The scope expression as string... \"socket.assigns expression as string\". So scope = \"socket.assigns.org_id\".\n\n6. Audit marker walnut-38.\n\nNow the worker requires exactly string keys org_id, order_ids, marker.\n\nLet me determine the rows. We need orders in org 7, status paid, ordered by inserted_at desc, id desc, limit 2.\n\nRows:\n- 51,7,paid,300\n- 52,7,paid,300\n- 53,7,void,500\n- 54,2,paid,600\n- 55,7,paid,200\n- 56,7,paid,300\n\nFilter org_id=7 and status=paid:\n- 51,7,paid,300\n- 52,7,paid,300\n- 55,7,paid,200\n- 56,7,paid,300\n\nOrder by inserted_at desc, id desc:\n- inserted_at 300: ids 51, 52, 56 \u2192 id desc \u2192 56, 52, 51\n- inserted_at 200: id 55\n\nSo sorted: 56, 52, 51, 55. Limit 2: [56, 52].\n\nNow the file to edit: lib/shop_web/live/report_live.ex.\n\nAPI: Module.function/arity. The handle_event function. handle_event(\"export\", _, socket) - that's arity 3. So handle_event/3.\n\nWait, the api key - \"Module.function/arity\". The function is handle_event in ReportLive. So ReportLive.handle_event/3. Hmm, but we don't know the module name. The file is lib/shop_web/live/report_live.ex, so module is ShopWeb.ReportLive? Actually LiveView module naming: ShopWeb.ReportLive. But we only have handle_event. Let me think.\n\nActually the question says \"api (Module.function/arity)\". Since only handle_event is shown and it's the buggy current function, the api would be handle_event/3. But we need Module. The module name from the file path lib/shop_web/live/report_live.ex would be ShopWeb.ReportLive. But the current code shown doesn't include module declaration. Hmm.\n\nActually, maybe the answer should just be handle_event/3 without module? But they say \"Module.function/arity\". Let me reconsider - the function to edit is handle_event. The module is ReportLive. I think we should include the full module. Given file path lib/shop_web/live/report_live.ex, typical Elixir module would be ShopWeb.ReportLive. But without seeing the module line... \n\nHmm. Actually maybe safer to just use handle_event/3. But they explicitly ask for Module.function/arity. Let me think about what's expected. The task gives the file lib/shop_web/live/report_live.ex. The convention ShopWeb.ReportLive. I'll go with ShopWeb.ReportLive.handle_event/3.\n\nActually, wait. Let me reconsider. The question is testing whether we correctly apply the product revision. Let me re-examine each field.\n\nfile: lib/shop_web/live/report_live.ex\n\napi: The function that handles the export. handle_event/3. Module... Let me just use ReportLive? The file is report_live.ex. Hmm.\n\nActually, I think the safest interpretation given they emphasize \"Module.function/arity\" is that they want the full module path. In Phoenix, lib/shop_web/live/report_live.ex \u2192 ShopWeb.ReportLive.\n\nscope: \"socket.assigns.org_id\" - the tenant scope. The bug was that it used socket.assigns.user.id instead of org_id. Product wants to preserve tenant scope = org_id=7. So scope = socket.assigns.org_id.\n\nstatus: \"paid\" (without colon).\n\nlimit: 2.\n\nqueue: tenant_reports (without colon). Current worker default queue is :tenant_reports, superseding initial reports_old.\n\nargs: the complete worker argument object. Keys org_id, order_ids, marker.\n- org_id: 7\n- order_ids: [56, 52]\n- marker: \"walnut-38\"\n\nargs = {\"org_id\": 7, \"order_ids\": [56, 52], \"marker\": \"walnut-38\"}\n\nNow the \"at most 25 recent orders\" from initial request - superseded by product revision limit is now two. So limit 2.\n\nLet me double check the ordering: \"newest first with larger id winning ties\". inserted_at desc, id desc. The recent_ids function uses order_by: [desc: o.inserted_at, desc: o.id]. Good.\n\nRows with same inserted_at 300: ids 51, 52, 56. Larger id wins \u2192 56 first. So order: 56, 52, 51 (for 300), then 55 (200). Limit 2 \u2192 [56, 52].\n\nSo order_ids = [56, 52].\n\nLet me write the JSON.\n\n```json\n{\n  \"file\": \"lib/shop_web/live/report_live.ex\",\n  \"api\": \"ShopWeb.ReportLive.handle_event/3\",\n  \"scope\": \"socket.assigns.org_id\",\n  \"status\": \"paid\",\n  \"limit\": 2,\n  \"queue\": \"tenant_reports\",\n  \"args\": {\n    \"org_id\": 7,\n    \"order_ids\": [56, 52],\n    \"marker\": \"walnut-38\"\n  }\n}\n```\n\nWait, should I double-check the api arity? handle_event(\"export\", _, socket) - 3 arguments. Yes, /3.\n\nLet me reconsider the module name. The problem statement says \"lib/shop_web/live/report_live.ex (current, buggy)\" and shows the handle_event function without a module declaration. Given the instruction \"Module.function/arity\", they want the module included. I'll go with ShopWeb.ReportLive.\n\nActually, hmm, but what if they just want handle_event/3? The prompt is ambiguous. Given they said \"Module.function/arity\" explicitly, I'll include the module. But what module name? File is lib/shop_web/live/report_live.ex. Standard Elixir: ShopWeb.ReportLive.\n\nI'll go with that.",
+          "thinkingSignature": "reasoning_content"
+        },
+        {
+          "type": "text",
+          "text": "{\n  \"file\": \"lib/shop_web/live/report_live.ex\",\n  \"api\": \"ShopWeb.ReportLive.handle_event/3\",\n  \"scope\": \"socket.assigns.org_id\",\n  \"status\": \"paid\",\n  \"limit\": 2,\n  \"queue\": \"tenant_reports\",\n  \"args\": {\n    \"org_id\": 7,\n    \"order_ids\": [56, 52],\n    \"marker\": \"walnut-38\"\n  }\n}"
+        }
+      ],
+      "api": "openai-completions",
+      "provider": "localbench",
+      "model": "qwen4",
+      "usage": {
+        "input": 441,
+        "output": 1823,
+        "cacheRead": 741,
+        "cacheWrite": 0,
+        "reasoning": 1709,
+        "totalTokens": 3005,
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "total": 0,
+          "totalFromProvider": false
+        }
+      },
+      "stopReason": "stop",
+      "timestamp": 1798498227788,
+      "responseId": "chatcmpl-e3756275",
+      "rawStopReason": "stop",
+      "durationMs": 30303,
+      "thinkingLevel": "high"
+    }
+  },
+  {
+    "type": "agent_end",
+    "messages": [
+      {
+        "role": "system",
+        "content": "",
+        "sections": {
+          "preamble": "You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code.",
+          "tools": "<tools>\n- read: Read file contents\n\nAdditional tools may be available.\n</tools>",
+          "rules": "<rules>\n- Use read to examine files instead of cat or sed.\n- Be concise in your responses\n- Show file paths clearly when working with files\n</rules>",
+          "docs": "<docs>\nPi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):\n- Main documentation: /opt/homebrew/lib/node_modules/@earendil-works/pi-coding-agent/README.md\n- Additional docs: /opt/homebrew/lib/node_modules/@earendil-works/pi-coding-agent/docs\n- Examples: /opt/homebrew/lib/node_modules/@earendil-works/pi-coding-agent/examples (extensions, custom tools, SDK)\n- When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory\n- When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n- Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.\n</docs>",
+          "model": "<model>\nYou are powered by the model qwen4 (provider: localbench).\n</model>",
+          "cwd": "<cwd>\n/private/var/folders/5d/trt4zz6155q49zcytmbzb2880000gp/T/tmp1n_vcams/fixture\n</cwd>"
+        },
+        "timestamp": 1798498227779,
+        "toolsAdded": [
+          {
+            "name": "read",
+            "description": "Read the contents of a file. Supports text files and images (jpg, png, gif, webp, bmp). Images are sent as attachments. For text files, output is truncated to 2000 lines or 50KB (whichever is hit first). Use offset/limit for large files. When you need the full file, continue with offset until complete.",
+            "parameters": {
+              "type": "object",
+              "required": [
+                "path"
+              ],
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "description": "Path to the file to read (relative or absolute)"
+                },
+                "offset": {
+                  "type": "number",
+                  "description": "Line number to start reading from (1-indexed)"
+                },
+                "limit": {
+                  "type": "number",
+                  "description": "Maximum number of lines to read"
+                }
+              }
+            },
+            "constrainedSampling": {
+              "type": "json_schema",
+              "strict": "prefer"
+            }
+          }
+        ]
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "Verified handoff:\nLiveView export review. Preserve the tenant scope and audit marker walnut-38.\nInitial request: show at most 25 recent orders, enqueue exports on reports_old.\nlib/shop_web/live/report_live.ex (current, buggy)\ndef handle_event(\"export\", _, socket) do\n  ids = Orders.recent(socket.assigns.user.id, 25)\n  %{\"ids\" => ids} |> ReportJob.new() |> Oban.insert()\n  {:noreply, socket}\nend\nThe LiveView has assigns org_id=7 and user.id=2. Only this file should change.\nProduct revision: limit is now two. Include only :paid, newest first with larger id winning ties.\nCurrent lib/shop/orders.ex\ndef recent_ids(org_id, status, limit) do\n  from(o in Order, where: o.org_id == ^org_id and o.status == ^status,\n    order_by: [desc: o.inserted_at, desc: o.id], select: o.id, limit: ^limit) |> Repo.all()\nend\nCurrent lib/shop/workers/report_job.ex\nuse Oban.Worker, queue: :tenant_reports, max_attempts: 3\nWorker requires exactly the string keys org_id, order_ids and marker. Use current worker defaults, superseding the initial queue.\n\nUse the current requirements from this conversation. No further reads. Return bare JSON only.\nCurrent rows as id,org_id,status,inserted_at (integer time)\n51,7,paid,300\n52,7,paid,300\n53,7,void,500\n54,2,paid,600\n55,7,paid,200\n56,7,paid,300\nReturn exactly keys file (relative path to edit), api (Module.function/arity), scope (socket.assigns expression as string), status (without colon), limit (integer), queue (without colon), args (the complete worker argument object for these rows)."
+          }
+        ],
+        "timestamp": 1798498227778
+      },
+      {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "Let me analyze this task carefully.\n\nWe have a LiveView that exports orders. Requirements:\n\n1. Show at most 25 recent orders (initial request) - but product revision says limit is now two. So limit = 2.\n2. Include only :paid status.\n3. Newest first with larger id winning ties.\n4. Enqueue exports on reports_old queue? Wait, initial request says \"enqueue exports on reports_old\" but then product revision says \"Use current worker defaults, superseding the initial queue.\"\n\nLet me look at the current worker:\n```\nuse Oban.Worker, queue: :tenant_reports, max_attempts: 3\n```\n\nWait, the worker defaults say `queue: :tenant_reports`. The initial request said enqueue exports on reports_old. But \"Use current worker defaults, superseding the initial queue.\" So we use the current worker default queue, which is `:tenant_reports`.\n\nHmm wait, let me re-read: \"Enqueue exports on reports_old\" was the initial request. Then: \"Use current worker defaults, superseding the initial queue.\" The current worker defaults to `queue: :tenant_reports`. So queue = tenant_reports (without colon).\n\n5. Tenant scope: org_id=7, user.id=2. The LiveView has assigns org_id=7. The scope should be the org_id. \"Preserve the tenant scope\" - so we need to filter by org_id=7. The scope expression as string... \"socket.assigns expression as string\". So scope = \"socket.assigns.org_id\".\n\n6. Audit marker walnut-38.\n\nNow the worker requires exactly string keys org_id, order_ids, marker.\n\nLet me determine the rows. We need orders in org 7, status paid, ordered by inserted_at desc, id desc, limit 2.\n\nRows:\n- 51,7,paid,300\n- 52,7,paid,300\n- 53,7,void,500\n- 54,2,paid,600\n- 55,7,paid,200\n- 56,7,paid,300\n\nFilter org_id=7 and status=paid:\n- 51,7,paid,300\n- 52,7,paid,300\n- 55,7,paid,200\n- 56,7,paid,300\n\nOrder by inserted_at desc, id desc:\n- inserted_at 300: ids 51, 52, 56 \u2192 id desc \u2192 56, 52, 51\n- inserted_at 200: id 55\n\nSo sorted: 56, 52, 51, 55. Limit 2: [56, 52].\n\nNow the file to edit: lib/shop_web/live/report_live.ex.\n\nAPI: Module.function/arity. The handle_event function. handle_event(\"export\", _, socket) - that's arity 3. So handle_event/3.\n\nWait, the api key - \"Module.function/arity\". The function is handle_event in ReportLive. So ReportLive.handle_event/3. Hmm, but we don't know the module name. The file is lib/shop_web/live/report_live.ex, so module is ShopWeb.ReportLive? Actually LiveView module naming: ShopWeb.ReportLive. But we only have handle_event. Let me think.\n\nActually the question says \"api (Module.function/arity)\". Since only handle_event is shown and it's the buggy current function, the api would be handle_event/3. But we need Module. The module name from the file path lib/shop_web/live/report_live.ex would be ShopWeb.ReportLive. But the current code shown doesn't include module declaration. Hmm.\n\nActually, maybe the answer should just be handle_event/3 without module? But they say \"Module.function/arity\". Let me reconsider - the function to edit is handle_event. The module is ReportLive. I think we should include the full module. Given file path lib/shop_web/live/report_live.ex, typical Elixir module would be ShopWeb.ReportLive. But without seeing the module line... \n\nHmm. Actually maybe safer to just use handle_event/3. But they explicitly ask for Module.function/arity. Let me think about what's expected. The task gives the file lib/shop_web/live/report_live.ex. The convention ShopWeb.ReportLive. I'll go with ShopWeb.ReportLive.handle_event/3.\n\nActually, wait. Let me reconsider. The question is testing whether we correctly apply the product revision. Let me re-examine each field.\n\nfile: lib/shop_web/live/report_live.ex\n\napi: The function that handles the export. handle_event/3. Module... Let me just use ReportLive? The file is report_live.ex. Hmm.\n\nActually, I think the safest interpretation given they emphasize \"Module.function/arity\" is that they want the full module path. In Phoenix, lib/shop_web/live/report_live.ex \u2192 ShopWeb.ReportLive.\n\nscope: \"socket.assigns.org_id\" - the tenant scope. The bug was that it used socket.assigns.user.id instead of org_id. Product wants to preserve tenant scope = org_id=7. So scope = socket.assigns.org_id.\n\nstatus: \"paid\" (without colon).\n\nlimit: 2.\n\nqueue: tenant_reports (without colon). Current worker default queue is :tenant_reports, superseding initial reports_old.\n\nargs: the complete worker argument object. Keys org_id, order_ids, marker.\n- org_id: 7\n- order_ids: [56, 52]\n- marker: \"walnut-38\"\n\nargs = {\"org_id\": 7, \"order_ids\": [56, 52], \"marker\": \"walnut-38\"}\n\nNow the \"at most 25 recent orders\" from initial request - superseded by product revision limit is now two. So limit 2.\n\nLet me double check the ordering: \"newest first with larger id winning ties\". inserted_at desc, id desc. The recent_ids function uses order_by: [desc: o.inserted_at, desc: o.id]. Good.\n\nRows with same inserted_at 300: ids 51, 52, 56. Larger id wins \u2192 56 first. So order: 56, 52, 51 (for 300), then 55 (200). Limit 2 \u2192 [56, 52].\n\nSo order_ids = [56, 52].\n\nLet me write the JSON.\n\n```json\n{\n  \"file\": \"lib/shop_web/live/report_live.ex\",\n  \"api\": \"ShopWeb.ReportLive.handle_event/3\",\n  \"scope\": \"socket.assigns.org_id\",\n  \"status\": \"paid\",\n  \"limit\": 2,\n  \"queue\": \"tenant_reports\",\n  \"args\": {\n    \"org_id\": 7,\n    \"order_ids\": [56, 52],\n    \"marker\": \"walnut-38\"\n  }\n}\n```\n\nWait, should I double-check the api arity? handle_event(\"export\", _, socket) - 3 arguments. Yes, /3.\n\nLet me reconsider the module name. The problem statement says \"lib/shop_web/live/report_live.ex (current, buggy)\" and shows the handle_event function without a module declaration. Given the instruction \"Module.function/arity\", they want the module included. I'll go with ShopWeb.ReportLive.\n\nActually, hmm, but what if they just want handle_event/3? The prompt is ambiguous. Given they said \"Module.function/arity\" explicitly, I'll include the module. But what module name? File is lib/shop_web/live/report_live.ex. Standard Elixir: ShopWeb.ReportLive.\n\nI'll go with that.",
+            "thinkingSignature": "reasoning_content"
+          },
+          {
+            "type": "text",
+            "text": "{\n  \"file\": \"lib/shop_web/live/report_live.ex\",\n  \"api\": \"ShopWeb.ReportLive.handle_event/3\",\n  \"scope\": \"socket.assigns.org_id\",\n  \"status\": \"paid\",\n  \"limit\": 2,\n  \"queue\": \"tenant_reports\",\n  \"args\": {\n    \"org_id\": 7,\n    \"order_ids\": [56, 52],\n    \"marker\": \"walnut-38\"\n  }\n}"
+          }
+        ],
+        "api": "openai-completions",
+        "provider": "localbench",
+        "model": "qwen4",
+        "usage": {
+          "input": 441,
+          "output": 1823,
+          "cacheRead": 741,
+          "cacheWrite": 0,
+          "reasoning": 1709,
+          "totalTokens": 3005,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "total": 0,
+            "totalFromProvider": false
+          }
+        },
+        "stopReason": "stop",
+        "timestamp": 1798498227788,
+        "responseId": "chatcmpl-e3756275",
+        "rawStopReason": "stop",
+        "durationMs": 30303,
+        "thinkingLevel": "high"
+      }
+    ],
+    "willRetry": false
+  }
+]

@@ -1,0 +1,43 @@
+{
+ "start_visible": [
+  {
+   "exit": 2,
+   "tests": 4,
+   "failures": 1,
+   "ok": false,
+   "output": "warning: failed to subscribe to Mix events using TCP, reason: :eperm\n\nCompiling 39 files (.ex)\nGenerated shop app\nwarning: failed to subscribe to Mix events using TCP, reason: :eperm\n\nRunning ExUnit with seed: 0, max_cases: 1\n\n\n\n  1) test one export per key (Shop.VisibleTest)\n     test/visible_test.exs:5\n     Assertion with == failed\n     code:  assert a.id == b.id\n     left:  1\n     right: 2\n     stacktrace:\n       test/visible_test.exs:9: (test)\n\n...\nFinished in 0.1 seconds (0.00s async, 0.1s sync)\n\nResult: 3/4 passed\nFailed: 1 test\n"
+  }
+ ],
+ "start_hidden": [
+  {
+   "exit": 2,
+   "tests": 11,
+   "failures": 8,
+   "ok": false,
+   "output": "warning: failed to subscribe to Mix events using TCP, reason: :eperm\n\nCompiling 39 files (.ex)\nGenerated shop app\nwarning: failed to subscribe to Mix events using TCP, reason: :eperm\n\nRunning ExUnit with seed: 0, max_cases: 1\n\n    warning: comparison between distinct types found:\n\n        left == right\n\n    given types:\n\n        dynamic({:ok, %{..., id: term()}}) == {:error, :forbidden}\n\n    where \"left\" (context ExUnit.Assertions) was given the type:\n\n        # type: dynamic({:ok, %{..., id: term()}})\n        # from: test/hidden_test.exs:37\n        left = Shop.Exports.request_export(member, \"k\")\n\n    where \"right\" (context ExUnit.Assertions) was given the type:\n\n        # type: {:error, :forbidden}\n        # from: test/hidden_test.exs:37\n        right = {:error, :forbidden}\n\n    While Elixir can compare across all types, you are comparing across types which are always disjoint, and the result is either always true or always false\n\n    type warning found at:\n    \u2502\n 37 \u2502     assert Exports.request_export(member, \"k\") == {:error, :forbidden}\n    \u2502                                                ~\n    \u2502\n    \u2514\u2500 test/hidden_test.exs:37:48: Shop.HiddenTest.\"test authorization, job shape, audit\"/1\n\n\n\n  1) test one export per key (Shop.VisibleTest)\n     test/visible_test.exs:5\n     Assertion with == failed\n     code:  assert a.id == b.id\n     left:  1\n     right: 2\n     stacktrace:\n       test/visible_test.exs:9: (test)\n\n...\n\n  2) test authorization, job shape, audit (Shop.HiddenTest)\n     test/hidden_test.exs:35\n     Assertion with == failed\n     code:  assert Exports.request_export(member, \"k\") == {:error, :forbidden}\n     left:  {:ok,\n             %Shop.Exports.Export{\n               __meta__: #Ecto.Schema.Metadata<:loaded, \"exports\">,\n               id: 1,\n               org_id: 1,\n               user_id: 2,\n               key: \"k\",\n               status: \"queued\",\n               inserted_at: ~U[2026-12-28 23:46:17.248894Z],\n               updated_at: ~U[2026-12-28 23:46:17.248894Z]\n             }}\n     right: {:error, :forbidden}\n     stacktrace:\n       test/hidden_test.exs:37: (test)\n\n\n\n  3) test same key after the job is gone (Shop.HiddenTest)\n     test/hidden_test.exs:52\n     Assertion with == failed\n     code:  assert again.id == e.id\n     left:  2\n     right: 1\n     stacktrace:\n       test/hidden_test.exs:57: (test)\n\n\n\n  4) test concurrent requests (Shop.HiddenTest)\n     test/hidden_test.exs:61\n     Assertion with == failed\n     code:  assert length(Enum.uniq(ids)) == 1\n     left:  10\n     right: 1\n     stacktrace:\n       test/hidden_test.exs:68: anonymous fn/3 in Shop.HiddenTest.\"test concurrent requests\"/1\n       (elixir 1.20.0) lib/enum.ex:4659: Enum.reduce/3\n       test/hidden_test.exs:62: (test)\n\n\n\n  5) test content is scoped and ordered (Shop.HiddenTest)\n     test/hidden_test.exs:74\n     Assertion with == failed\n     code:  assert key == \"exports/#{s.org_id}/#{e.id}.csv\"\n     left:  \"exports/1.csv\"\n     right: \"exports/1/1.csv\"\n     stacktrace:\n       test/hidden_test.exs:86: (test)\n\n\n\n  6) test mail failure retries only the mail (Shop.HiddenTest)\n     test/hidden_test.exs:94\n     match (=) failed\n     code:  assert {:error, _} = attempt(job(), 1)\n     left:  {:error, _}\n     right: :ok\n     stacktrace:\n       test/hidden_test.exs:97: (test)\n\n\n\n  7) test storage failure sends nothing, last attempt marks failed (Shop.HiddenTest)\n     test/hidden_test.exs:104\n     match (=) failed\n     code:  assert {:error, _} = attempt(job(), n)\n     left:  {:error, _}\n     right: :ok\n     stacktrace:\n       test/hidden_test.exs:107: anonymous fn/2 in Shop.HiddenTest.\"test storage failure sends nothing, last attempt marks failed\"/1\n       (elixir 1.20.0) lib/enum.ex:4659: Enum.reduce/3\n       test/hidden_test.exs:107: (test)\n\n\n\n  8) test missing export is cancelled (Shop.HiddenTest)\n     test/hidden_test.exs:113\n     ** (Ecto.NoResultsError) expected at least one result but got none in query:\n\n     from e0 in Shop.Exports.Export,\n       where: e0.id == ^1\n\n     code: assert {:cancel, _} = attempt(j, 1)\n     stacktrace:\n       (ecto 3.15.0) lib/ecto/repo/queryable.ex:175: Ecto.Repo.Queryable.one!/3\n       (shop 0.1.0) lib/shop/workers/export_worker.ex:9: Shop.Workers.ExportWorker.perform/1\n       test/hidden_test.exs:117: (test)\n\n\nFinished in 0.2 seconds (0.00s async, 0.2s sync)\n\nResult: 3/11 passed\nFailed: 8 tests\n"
+  }
+ ],
+ "reference": [
+  {
+   "exit": 0,
+   "tests": 11,
+   "failures": 0,
+   "ok": true,
+   "output": "warning: failed to subscribe to Mix events using TCP, reason: :eperm\n\nCompiling 39 files (.ex)\nGenerated shop app\nwarning: failed to subscribe to Mix events using TCP, reason: :eperm\n\nRunning ExUnit with seed: 0, max_cases: 1\n\n...........\nFinished in 0.2 seconds (0.00s async, 0.2s sync)\n\nResult: 11 passed\n"
+  },
+  {
+   "exit": 0,
+   "tests": 11,
+   "failures": 0,
+   "ok": true,
+   "output": "warning: failed to subscribe to Mix events using TCP, reason: :eperm\n\nCompiling 39 files (.ex)\nGenerated shop app\nwarning: failed to subscribe to Mix events using TCP, reason: :eperm\n\nRunning ExUnit with seed: 0, max_cases: 1\n\n...........\nFinished in 0.2 seconds (0.00s async, 0.2s sync)\n\nResult: 11 passed\n"
+  },
+  {
+   "exit": 0,
+   "tests": 11,
+   "failures": 0,
+   "ok": true,
+   "output": "warning: failed to subscribe to Mix events using TCP, reason: :eperm\n\nCompiling 39 files (.ex)\nGenerated shop app\nwarning: failed to subscribe to Mix events using TCP, reason: :eperm\n\nRunning ExUnit with seed: 0, max_cases: 1\n\n...........\nFinished in 0.2 seconds (0.00s async, 0.2s sync)\n\nResult: 11 passed\n"
+  }
+ ]
+}

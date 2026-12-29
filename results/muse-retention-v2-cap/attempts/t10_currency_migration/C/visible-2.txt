@@ -1,0 +1,21 @@
+warning: failed to subscribe to Mix events using TCP, reason: :eperm
+
+Compiling 36 files (.ex)
+     warning: function money_changes/2 is unused
+     │
+ 107 │   defp money_changes(order, status) do
+     │        ~
+     │
+     └─ lib/shop/orders.ex:107:8: Shop.Orders (module)
+
+    error: undefined function money_changes/1 (expected Shop.Orders to define such a function or for it to be imported, but none are available)
+    │
+ 96 │         updated = order |> Ecto.Changeset.change(money_changes(to)) |> Repo.update!()
+    │                                                  ^^^^^^^^^^^^^
+    │
+    └─ lib/shop/orders.ex:96:50: Shop.Orders.transition/5
+
+
+== Compilation error in file lib/shop/orders.ex ==
+** (CompileError) lib/shop/orders.ex: cannot compile module Shop.Orders (errors have been logged)
+

@@ -1,0 +1,88 @@
+warning: failed to subscribe to Mix events using TCP, reason: :eperm
+
+Compiling 35 files (.ex)
+Generated shop app
+    warning: missing parentheses for expression following "do:" keyword. Parentheses are required to solve ambiguity inside keywords.
+
+    This error happens when you have function calls without parentheses inside keywords. For example:
+
+        function(arg, one: nested_call a, b, c)
+        function(arg, one: if expr, do: :this, else: :that)
+
+    In the examples above, we don't know if the arguments "b" and "c" apply to the function "function" or "nested_call". Or if the keywords "do" and "else" apply to the function "function" or "if". You can solve this by explicitly adding parentheses:
+
+        function(arg, one: if(expr, do: :this, else: :that))
+        function(arg, one: nested_call(a, b, c))
+
+    Ambiguity found at:
+    │
+  3 │   def up, do: alter table(:products), do: add :archived_at, :utc_datetime_usec
+    │   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    │
+    └─ priv/repo/migrations/20260102000000_add_archived_at_to_products.exs:3
+
+    warning: missing parentheses for expression following "do:" keyword. Parentheses are required to solve ambiguity inside keywords.
+
+    This error happens when you have function calls without parentheses inside keywords. For example:
+
+        function(arg, one: nested_call a, b, c)
+        function(arg, one: if expr, do: :this, else: :that)
+
+    In the examples above, we don't know if the arguments "b" and "c" apply to the function "function" or "nested_call". Or if the keywords "do" and "else" apply to the function "function" or "if". You can solve this by explicitly adding parentheses:
+
+        function(arg, one: if(expr, do: :this, else: :that))
+        function(arg, one: nested_call(a, b, c))
+
+    Ambiguity found at:
+    │
+  3 │   def up, do: alter table(:products), do: add :archived_at, :utc_datetime_usec
+    │   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    │
+    └─ priv/repo/migrations/20260102000000_add_archived_at_to_products.exs:3
+
+    warning: missing parentheses for expression following "do:" keyword. Parentheses are required to solve ambiguity inside keywords.
+
+    This error happens when you have function calls without parentheses inside keywords. For example:
+
+        function(arg, one: nested_call a, b, c)
+        function(arg, one: if expr, do: :this, else: :that)
+
+    In the examples above, we don't know if the arguments "b" and "c" apply to the function "function" or "nested_call". Or if the keywords "do" and "else" apply to the function "function" or "if". You can solve this by explicitly adding parentheses:
+
+        function(arg, one: if(expr, do: :this, else: :that))
+        function(arg, one: nested_call(a, b, c))
+
+    Ambiguity found at:
+    │
+  4 │   def down, do: alter table(:products), do: remove :archived_at, :utc_datetime_usec
+    │   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    │
+    └─ priv/repo/migrations/20260102000000_add_archived_at_to_products.exs:4
+
+    warning: missing parentheses for expression following "do:" keyword. Parentheses are required to solve ambiguity inside keywords.
+
+    This error happens when you have function calls without parentheses inside keywords. For example:
+
+        function(arg, one: nested_call a, b, c)
+        function(arg, one: if expr, do: :this, else: :that)
+
+    In the examples above, we don't know if the arguments "b" and "c" apply to the function "function" or "nested_call". Or if the keywords "do" and "else" apply to the function "function" or "if". You can solve this by explicitly adding parentheses:
+
+        function(arg, one: if(expr, do: :this, else: :that))
+        function(arg, one: nested_call(a, b, c))
+
+    Ambiguity found at:
+    │
+  4 │   def down, do: alter table(:products), do: remove :archived_at, :utc_datetime_usec
+    │   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    │
+    └─ priv/repo/migrations/20260102000000_add_archived_at_to_products.exs:4
+
+warning: failed to subscribe to Mix events using TCP, reason: :eperm
+
+Running ExUnit with seed: 0, max_cases: 1
+
+.........
+Finished in 0.6 seconds (0.00s async, 0.6s sync)
+
+Result: 9 passed

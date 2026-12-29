@@ -1,0 +1,225 @@
+--- a/lib/shop/cart.ex
++++ b/lib/shop/cart.ex
+@@ -1,11 +1,23 @@
+ defmodule Shop.Cart do
+-  @moduledoc "Buying helpers on top of orders."
+-  alias Shop.{Orders, Scope}
++  alias Shop.{Catalog, Orders, Scope}
+ 
+   def reorder(%Scope{} = scope, order_id) do
+-    with {:ok, order} <- Orders.fetch_order(scope, order_id),
+-         {:ok, new_order} <- Orders.create_order(scope, Enum.map(order.line_items, &{&1.product_id, &1.quantity})) do
+-      {:ok, new_order, []}
++    with {:ok, order} <- Orders.fetch_order(scope, order_id) do
++      {active, skipped} =
++        Enum.reduce(order.line_items, {[], []}, fn line, {a, s} ->
++          if Catalog.archived?(scope, line.product_id),
++            do: {a, s ++ [line.product_id]},
++            else: {a ++ [{line.product_id, line.quantity}], s}
++        end)
++
++      if active == [] do
++        {:error, :archived}
++      else
++        case Orders.create_order(scope, active) do
++          {:ok, new_order} -> {:ok, new_order, skipped}
++          other -> other
++        end
++      end
+     end
+   end
+ end
+--- a/lib/shop/catalog.ex
++++ b/lib/shop/catalog.ex
+@@ -4,8 +4,10 @@
+   alias Shop.{Audit, Events, Repo, Scope}
+   alias Shop.Catalog.Product
+ 
+-  def list_products(%Scope{org_id: org_id}) do
+-    Repo.all(from p in Product, where: p.org_id == ^org_id, order_by: [asc: p.name, asc: p.id])
++  def list_products(%Scope{org_id: org_id}, opts \\ []) do
++    query = from p in Product, where: p.org_id == ^org_id, order_by: [asc: p.name, asc: p.id]
++    query = if opts[:include_archived], do: query, else: where(query, [p], is_nil(p.archived_at))
++    Repo.all(query)
+   end
+ 
+   def search_products(%Scope{org_id: org_id}, term) do
+@@ -13,7 +15,7 @@
+ 
+     Repo.all(
+       from p in Product,
+-        where: p.org_id == ^org_id and (ilike(p.name, ^pattern) or ilike(p.sku, ^pattern)),
++        where: p.org_id == ^org_id and is_nil(p.archived_at) and (ilike(p.name, ^pattern) or ilike(p.sku, ^pattern)),
+         order_by: [asc: p.name, asc: p.id]
+     )
+   end
+@@ -25,17 +27,65 @@
+     end
+   end
+ 
++  def archived?(%Scope{org_id: org_id}, id) do
++    case Repo.get_by(Product, id: id, org_id: org_id) do nil -> false; p -> not is_nil(p.archived_at) end
++  end
++
+   def create_product(%Scope{} = scope, attrs) do
+     %Product{org_id: scope.org_id} |> Product.changeset(attrs) |> Repo.insert()
+   end
+ 
++  def archive_product(%Scope{} = scope, id) do
++    with {:ok, product} <- fetch_product(scope, id),
++         :ok <- ensure_admin(scope) do
++      if product.archived_at do
++        {:ok, product}
++      else
++        result = Repo.transaction(fn ->
++          updated = product |> Ecto.Changeset.change(archived_at: DateTime.utc_now() |> DateTime.truncate(:microsecond)) |> Repo.update!()
++          Audit.log!(scope, "product.archived", "product", updated.id)
++          updated
++        end)
++        publish(result, :product_updated)
++      end
++    end
++  end
++
++  def restore_product(%Scope{} = scope, id) do
++    with {:ok, product} <- fetch_product(scope, id),
++         :ok <- ensure_admin(scope) do
++      if is_nil(product.archived_at) do
++        {:ok, product}
++      else
++        result = Repo.transaction(fn ->
++          updated = product |> Ecto.Changeset.change(archived_at: nil) |> Repo.update!()
++          Audit.log!(scope, "product.restored", "product", updated.id)
++          updated
++        end)
++        publish(result, :product_updated)
++      end
++    end
++  end
++
++  defp ensure_admin(%Scope{} = scope), do: if(Scope.admin?(scope), do: :ok, else: {:error, :forbidden})
++
++  defp publish({:ok, product} = result, event) do
++    Events.publish(product.org_id, :products, {event, product})
++    result
++  end
++  defp publish(error, _event), do: error
++
+   def update_product(%Scope{} = scope, id, attrs) do
+     with {:ok, product} <- fetch_product(scope, id),
++         :ok <- ensure_not_archived(product),
+          {:ok, updated} <- update_and_audit(scope, product, attrs) do
+       Events.publish(scope.org_id, :products, {:product_updated, updated})
+       {:ok, updated}
+     end
+   end
++
++  defp ensure_not_archived(%Product{archived_at: nil}), do: :ok
++  defp ensure_not_archived(_), do: {:error, :archived}
+ 
+   defp update_and_audit(scope, product, attrs) do
+     Repo.transaction(fn ->
+--- a/lib/shop/catalog/product.ex
++++ b/lib/shop/catalog/product.ex
+@@ -7,6 +7,7 @@
+     field :sku, :string
+     field :name, :string
+     field :price_cents, :integer
++    field :archived_at, :utc_datetime_usec
+     timestamps(type: :utc_datetime_usec)
+   end
+ 
+--- a/lib/shop/inventory.ex
++++ b/lib/shop/inventory.ex
+@@ -16,6 +16,10 @@
+ 
+   def receive_stock(org_id, product_id, quantity) when quantity > 0 do
+     Repo.transaction(fn ->
++      case Repo.get_by(Shop.Catalog.Product, org_id: org_id, id: product_id) do
++        %{archived_at: ts} when not is_nil(ts) -> Repo.rollback(:archived)
++        _ -> :ok
++      end
+       Repo.insert!(
+         %StockItem{org_id: org_id, product_id: product_id, on_hand: quantity},
+         on_conflict: [inc: [on_hand: quantity]],
+--- a/lib/shop/orders.ex
++++ b/lib/shop/orders.ex
+@@ -46,8 +46,11 @@
+ 
+   defp price_line!(scope, {product_id, quantity}) when quantity > 0 do
+     case Shop.Catalog.fetch_product(scope, product_id) do
+-      {:ok, product} ->
++      {:ok, %{archived_at: nil} = product} ->
+         %LineItem{product_id: product.id, quantity: quantity, unit_price_cents: product.price_cents}
++
++      {:ok, _} ->
++        Repo.rollback(:archived)
+ 
+       {:error, reason} ->
+         Repo.rollback(reason)
+--- a/lib/shop/reports.ex
++++ b/lib/shop/reports.ex
+@@ -28,7 +28,7 @@
+     Repo.all(
+       from p in Product,
+         left_join: s in StockItem, on: s.product_id == p.id and s.org_id == p.org_id,
+-        where: p.org_id == ^org_id and coalesce(s.on_hand, 0) - coalesce(s.reserved, 0) < ^threshold,
++        where: p.org_id == ^org_id and is_nil(p.archived_at) and coalesce(s.on_hand, 0) - coalesce(s.reserved, 0) < ^threshold,
+         order_by: [asc: p.sku],
+         select: %{sku: p.sku, available: coalesce(s.on_hand, 0) - coalesce(s.reserved, 0)}
+     )
+--- a/lib/shop_web/live/catalog_live.ex
++++ b/lib/shop_web/live/catalog_live.ex
+@@ -4,6 +4,7 @@
+ 
+   @impl true
+   def mount(_params, _session, socket) do
++    Shop.Events.subscribe(socket.assigns.scope.org_id, :products)
+     {:ok,
+      socket
+      |> assign(:term, "")
+@@ -11,11 +12,25 @@
+   end
+ 
+   @impl true
++  def handle_info({:product_updated, _product}, socket) do
++    {:noreply, refresh(socket)}
++  end
++
++  defp refresh(socket) do
++    scope = socket.assigns.scope
++    products =
++      if socket.assigns.term == "" or is_nil(socket.assigns.term),
++        do: Catalog.list_products(scope),
++        else: Catalog.search_products(scope, socket.assigns.term)
++    assign(socket, :products, products)
++  end
++
++  @impl true
+   def handle_event("search", %{"term" => term}, socket) do
+     {:noreply,
+      socket
+      |> assign(:term, term)
+-     |> assign(:products, Catalog.search_products(socket.assigns.scope, term))}
++     |> then(&refresh/1)}
+   end
+ 
+   @impl true
+--- a/priv/repo/migrations/20260102000000_add_archived_at.exs
++++ b/priv/repo/migrations/20260102000000_add_archived_at.exs
+@@ -0,0 +1,15 @@
++defmodule Shop.Repo.Migrations.AddArchivedAt do
++  use Ecto.Migration
++
++  def up do
++    alter table(:products) do
++      add :archived_at, :utc_datetime_usec
++    end
++  end
++
++  def down do
++    alter table(:products) do
++      remove :archived_at
++    end
++  end
++end

@@ -1,0 +1,40 @@
+qwen4 original 0 {'reasoning_effort': 'high', 'enable_thinking': True} 4096
+done original tool_calls 742
+qwen4 original 1 {'reasoning_effort': 'high', 'enable_thinking': True} 4096
+done original stop 908
+original elapsed 10.2 tools 1 answer '**report.txt summary — initial constraints:**\n\n- **Preserve '
+qwen4 revision 0 {'reasoning_effort': 'high', 'enable_thinking': True} 4096
+done revision tool_calls 1110
+qwen4 revision 1 {'reasoning_effort': 'high', 'enable_thinking': True} 4096
+done revision stop 1297
+revision elapsed 5.6 tools 1 answer '**revision.txt summary — supersedes the initial constraints:'
+qwen4 archive 0 {'reasoning_effort': 'high', 'enable_thinking': True} 4096
+done archive tool_calls 1603
+qwen4 archive 1 {'reasoning_effort': 'high', 'enable_thinking': True} 4096
+done archive stop 6301
+archive elapsed 6.2 tools 1 answer 'Confirmed: archive.txt is an obsolete CI transcript from a r'
+qwen4 history 0 {'reasoning_effort': 'high', 'enable_thinking': True} 4096
+done history stop 6495
+history elapsed 5.5 tools 0 answer '{\n  "file": "lib/shop_web/live/report_live.ex",\n  "api": "Or'
+qwen4 summary 0 {'reasoning_effort': 'high', 'enable_thinking': True} 3276
+done summary stop 1105
+qwen4 summary 1 {'reasoning_effort': 'high', 'enable_thinking': True} 2048
+done summary stop 1068
+qwen4 compact 0 {'reasoning_effort': 'high', 'enable_thinking': True} 4096
+done compact stop 2277
+compact elapsed 5.5 tools 0 answer '{"file": "lib/shop_web/live/report_live.ex", "api": "Orders.'
+qwen4 fresh 0 {'reasoning_effort': 'high', 'enable_thinking': True} 4096
+done fresh stop 1162
+fresh elapsed 7.7 tools 0 answer '{\n  "file": "lib/shop_web/live/report_live.ex",\n  "api": "Re'
+muse original 0 {'reasoning_effort': 'low'} 4096
+Traceback (most recent call last):
+  File "/Users/alex/Code/pi-setup/pi_probe.py", line 137, in <module>
+    with tempfile.TemporaryDirectory() as tmp:experiment(Path(tmp))
+                                              ~~~~~~~~~~^^^^^^^^^^^
+  File "/Users/alex/Code/pi-setup/pi_probe.py", line 108, in experiment
+    rpc(p,'prompt',message='Read '+name+'.txt using the read tool. '+prompt)
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/alex/Code/pi-setup/pi_probe.py", line 60, in rpc
+    for line in p.stdout:
+                ^^^^^^^^
+KeyboardInterrupt

@@ -1,0 +1,59 @@
+{
+ "task": "t03_proration",
+ "arm": "A",
+ "model": "qwen4",
+ "effort": "high",
+ "passed": true,
+ "category": "passed",
+ "hidden_suite_ok": true,
+ "visible_ok": true,
+ "final_tests": 8,
+ "final_failures": 0,
+ "turns": [
+  {
+   "turn": 0,
+   "status": "settled",
+   "visible_ok": true,
+   "tests": 5,
+   "failures": 0,
+   "changed": [
+    "lib/shop/pricing.ex"
+   ],
+   "prohibited": []
+  }
+ ],
+ "prohibited": [],
+ "changed": [
+  "lib/shop/pricing.ex"
+ ],
+ "seconds": 179.2,
+ "test_seconds": 2.9,
+ "model_seconds": 175.9,
+ "first_call_seconds": 9.61,
+ "calls": 8,
+ "prompt_tokens": 54365,
+ "output_tokens": 6179,
+ "cached_tokens": 45159,
+ "max_prompt_tokens": 11339,
+ "finishes": [
+  "stop",
+  "tool_calls"
+ ],
+ "reasoning_chars": 12649,
+ "tool_calls": 10,
+ "tool_errors": 0,
+ "compactions": 0,
+ "params": {
+  "model": "qwen4",
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  },
+  "max_tokens": 8192,
+  "chat_template_kwargs": {
+   "reasoning_effort": "high",
+   "enable_thinking": true
+  }
+ },
+ "finished": "2026-12-28 18:21:12"
+}

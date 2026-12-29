@@ -1,0 +1,32 @@
+warning: failed to subscribe to Mix events using TCP, reason: :eperm
+
+Compiling 35 files (.ex)
+    warning: variable "scope" is unused (if the variable is not meant to be used, prefix it with an underscore)
+    │
+  7 │   def page(%Scope{org_id: org_id} = scope, opts) when is_list(opts) do
+    │                                     ~~~~~
+    │
+    └─ lib/shop/orders/pagination.ex:7:37: Shop.Orders.Pagination.page/2
+
+
+== Compilation error in file lib/shop/orders/pagination.ex ==
+** (Ecto.Query.CompileError) `older(o, at, id)` is not a valid query expression.
+
+* If you intended to call an Elixir function or introduce a value,
+  you need to explicitly interpolate it with ^
+
+* If you intended to call a database function, please check the documentation
+  for Ecto.Query.API to see the supported database expressions
+
+* If you intended to extend Ecto's query DSL, make sure that you have required
+  the module or imported the relevant function. Note that you need macros to
+  extend Ecto's querying capabilities
+
+    (ecto 3.15.0) expanding macro: Ecto.Query.where/3
+    lib/shop/orders/pagination.ex:55: Shop.Orders.Pagination.fetch_after/3
+    (ecto 3.15.0) expanding macro: Ecto.Query.order_by/3
+    lib/shop/orders/pagination.ex:56: Shop.Orders.Pagination.fetch_after/3
+    (ecto 3.15.0) expanding macro: Ecto.Query.limit/2
+    lib/shop/orders/pagination.ex:57: Shop.Orders.Pagination.fetch_after/3
+    (elixir 1.20.0) expanding macro: Kernel.|>/2
+    lib/shop/orders/pagination.ex:57: Shop.Orders.Pagination.fetch_after/3

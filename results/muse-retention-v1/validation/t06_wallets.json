@@ -1,0 +1,43 @@
+{
+ "start_visible": [
+  {
+   "exit": 2,
+   "tests": 4,
+   "failures": 1,
+   "ok": false,
+   "output": "warning: failed to subscribe to Mix events using TCP, reason: :eperm\n\nCompiling 37 files (.ex)\nGenerated shop app\nwarning: failed to subscribe to Mix events using TCP, reason: :eperm\n\nRunning ExUnit with seed: 0, max_cases: 1\n\n\n\n  1) test a retried request moves money once (Shop.VisibleTest)\n     test/visible_test.exs:5\n     match (=) failed\n     code:  assert {:ok, %{id: id}} = Wallets.transfer(scope, a.id, b.id, 60, \"k1\")\n     left:  {:ok, %{id: id}}\n     right: {:error, :insufficient_funds}\n     stacktrace:\n       test/visible_test.exs:11: (test)\n\n...\nFinished in 0.1 seconds (0.00s async, 0.1s sync)\n\nResult: 3/4 passed\nFailed: 1 test\n"
+  }
+ ],
+ "start_hidden": [
+  {
+   "exit": 2,
+   "tests": 8,
+   "failures": 5,
+   "ok": false,
+   "output": "warning: failed to subscribe to Mix events using TCP, reason: :eperm\n\nCompiling 37 files (.ex)\nGenerated shop app\nwarning: failed to subscribe to Mix events using TCP, reason: :eperm\n\nRunning ExUnit with seed: 0, max_cases: 1\n\n    warning: comparison between distinct types found:\n\n        left == right\n\n    given types:\n\n        dynamic({:error, :insufficient_funds} or {:ok, %{..., id: term()}}) == {:error, :invalid_amount}\n\n    where \"left\" (context ExUnit.Assertions) was given the type:\n\n        # type: dynamic({:error, :insufficient_funds} or {:ok, %{..., id: term()}})\n        # from: test/hidden_test.exs:21\n        left = Shop.Wallets.transfer(s, a.id, b.id, 0, \"k\")\n\n    where \"right\" (context ExUnit.Assertions) was given the type:\n\n        # type: {:error, :invalid_amount}\n        # from: test/hidden_test.exs:21\n        right = {:error, :invalid_amount}\n\n    While Elixir can compare across all types, you are comparing across types which are always disjoint, and the result is either always true or always false\n\n    type warning found at:\n    \u2502\n 21 \u2502     assert Wallets.transfer(s, a.id, b.id, 0, \"k\") == {:error, :invalid_amount}\n    \u2502                                                    ~\n    \u2502\n    \u2514\u2500 test/hidden_test.exs:21:52: Shop.HiddenTest.\"test validation, order and no trace\"/1\n\n    warning: comparison between distinct types found:\n\n        left == right\n\n    given types:\n\n        dynamic({:error, :insufficient_funds} or {:ok, %{..., id: term()}}) == {:error, :key_conflict}\n\n    where \"left\" (context ExUnit.Assertions) was given the type:\n\n        # type: dynamic({:error, :insufficient_funds} or {:ok, %{..., id: term()}})\n        # from: test/hidden_test.exs:42\n        left = Shop.Wallets.transfer(s, a.id, b.id, 99, \"k\")\n\n    where \"right\" (context ExUnit.Assertions) was given the type:\n\n        # type: {:error, :key_conflict}\n        # from: test/hidden_test.exs:42\n        right = {:error, :key_conflict}\n\n    While Elixir can compare across all types, you are comparing across types which are always disjoint, and the result is either always true or always false\n\n    type warning found at:\n    \u2502\n 42 \u2502     assert Wallets.transfer(s, a.id, b.id, 99, \"k\") == {:error, :key_conflict}\n    \u2502                                                     ~\n    \u2502\n    \u2514\u2500 test/hidden_test.exs:42:53: Shop.HiddenTest.\"test replay and conflict\"/1\n\n\n\n  1) test a retried request moves money once (Shop.VisibleTest)\n     test/visible_test.exs:5\n     match (=) failed\n     code:  assert {:ok, %{id: id}} = Wallets.transfer(scope, a.id, b.id, 60, \"k1\")\n     left:  {:ok, %{id: id}}\n     right: {:error, :insufficient_funds}\n     stacktrace:\n       test/visible_test.exs:11: (test)\n\n...\n\n  2) test validation, order and no trace (Shop.HiddenTest)\n     test/hidden_test.exs:20\n     Assertion with == failed\n     code:  assert Wallets.transfer(s, a.id, b.id, 0, \"k\") == {:error, :invalid_amount}\n     left:  {:ok,\n             %Shop.Wallets.Transfer{\n               __meta__: #Ecto.Schema.Metadata<:loaded, \"transfers\">,\n               id: 1,\n               org_id: 1,\n               key: \"k\",\n               from_wallet_id: 1,\n               to_wallet_id: 2,\n               amount_cents: 0\n             }}\n     right: {:error, :invalid_amount}\n     stacktrace:\n       test/hidden_test.exs:21: (test)\n\n\n\n  3) test replay and conflict (Shop.HiddenTest)\n     test/hidden_test.exs:36\n     match (=) failed\n     The following variables were pinned:\n       id = 1\n     code:  assert {:ok, %{id: ^id}} = Wallets.transfer(s, a.id, b.id, 100, \"k\")\n     left:  {:ok, %{id: ^id}}\n     right: {:error, :insufficient_funds}\n     stacktrace:\n       test/hidden_test.exs:41: (test)\n\n\n\n  4) test same key concurrently (Shop.HiddenTest)\n     test/hidden_test.exs:53\n     Assertion with == failed\n     code:  assert length(Enum.uniq(ids)) == 1\n     left:  10\n     right: 1\n     stacktrace:\n       test/hidden_test.exs:60: anonymous fn/5 in Shop.HiddenTest.\"test same key concurrently\"/1\n       (elixir 1.20.0) lib/enum.ex:4659: Enum.reduce/3\n       test/hidden_test.exs:54: (test)\n\n\n\n  5) test opposite directions and overdraft (Shop.HiddenTest)\n     test/hidden_test.exs:65\n     Assertion with == failed\n     code:  assert bal(a) + bal(b) == 200\n     left:  570\n     right: 200\n     stacktrace:\n       test/hidden_test.exs:77: (test)\n\n\nFinished in 0.1 seconds (0.00s async, 0.1s sync)\n\nResult: 3/8 passed\nFailed: 5 tests\n"
+  }
+ ],
+ "reference": [
+  {
+   "exit": 0,
+   "tests": 8,
+   "failures": 0,
+   "ok": true,
+   "output": "warning: failed to subscribe to Mix events using TCP, reason: :eperm\n\nCompiling 37 files (.ex)\nGenerated shop app\nwarning: failed to subscribe to Mix events using TCP, reason: :eperm\n\nRunning ExUnit with seed: 0, max_cases: 1\n\n........\nFinished in 0.3 seconds (0.00s async, 0.3s sync)\n\nResult: 8 passed\n"
+  },
+  {
+   "exit": 0,
+   "tests": 8,
+   "failures": 0,
+   "ok": true,
+   "output": "warning: failed to subscribe to Mix events using TCP, reason: :eperm\n\nCompiling 37 files (.ex)\nGenerated shop app\nwarning: failed to subscribe to Mix events using TCP, reason: :eperm\n\nRunning ExUnit with seed: 0, max_cases: 1\n\n........\nFinished in 0.3 seconds (0.00s async, 0.3s sync)\n\nResult: 8 passed\n"
+  },
+  {
+   "exit": 0,
+   "tests": 8,
+   "failures": 0,
+   "ok": true,
+   "output": "warning: failed to subscribe to Mix events using TCP, reason: :eperm\n\nCompiling 37 files (.ex)\nGenerated shop app\nwarning: failed to subscribe to Mix events using TCP, reason: :eperm\n\nRunning ExUnit with seed: 0, max_cases: 1\n\n........\nFinished in 0.3 seconds (0.00s async, 0.3s sync)\n\nResult: 8 passed\n"
+  }
+ ]
+}

@@ -1,0 +1,139 @@
+warning: failed to subscribe to Mix events using TCP, reason: :eperm
+
+Compiling 37 files (.ex)
+Generated shop app
+warning: failed to subscribe to Mix events using TCP, reason: :eperm
+
+Running ExUnit with seed: 0, max_cases: 1
+
+    warning: comparison between distinct types found:
+
+        left == right
+
+    given types:
+
+        dynamic({:error, :insufficient_funds} or {:ok, %{..., id: term()}}) == {:error, :invalid_amount}
+
+    where "left" (context ExUnit.Assertions) was given the type:
+
+        # type: dynamic({:error, :insufficient_funds} or {:ok, %{..., id: term()}})
+        # from: test/hidden_test.exs:21
+        left = Shop.Wallets.transfer(s, a.id, b.id, 0, "k")
+
+    where "right" (context ExUnit.Assertions) was given the type:
+
+        # type: {:error, :invalid_amount}
+        # from: test/hidden_test.exs:21
+        right = {:error, :invalid_amount}
+
+    While Elixir can compare across all types, you are comparing across types which are always disjoint, and the result is either always true or always false
+
+    type warning found at:
+    │
+ 21 │     assert Wallets.transfer(s, a.id, b.id, 0, "k") == {:error, :invalid_amount}
+    │                                                    ~
+    │
+    └─ test/hidden_test.exs:21:52: Shop.HiddenTest."test validation, order and no trace"/1
+
+    warning: comparison between distinct types found:
+
+        left == right
+
+    given types:
+
+        dynamic({:error, :insufficient_funds} or {:ok, %{..., id: term()}}) == {:error, :key_conflict}
+
+    where "left" (context ExUnit.Assertions) was given the type:
+
+        # type: dynamic({:error, :insufficient_funds} or {:ok, %{..., id: term()}})
+        # from: test/hidden_test.exs:42
+        left = Shop.Wallets.transfer(s, a.id, b.id, 99, "k")
+
+    where "right" (context ExUnit.Assertions) was given the type:
+
+        # type: {:error, :key_conflict}
+        # from: test/hidden_test.exs:42
+        right = {:error, :key_conflict}
+
+    While Elixir can compare across all types, you are comparing across types which are always disjoint, and the result is either always true or always false
+
+    type warning found at:
+    │
+ 42 │     assert Wallets.transfer(s, a.id, b.id, 99, "k") == {:error, :key_conflict}
+    │                                                     ~
+    │
+    └─ test/hidden_test.exs:42:53: Shop.HiddenTest."test replay and conflict"/1
+
+
+
+  1) test a retried request moves money once (Shop.VisibleTest)
+     test/visible_test.exs:5
+     match (=) failed
+     code:  assert {:ok, %{id: id}} = Wallets.transfer(scope, a.id, b.id, 60, "k1")
+     left:  {:ok, %{id: id}}
+     right: {:error, :insufficient_funds}
+     stacktrace:
+       test/visible_test.exs:11: (test)
+
+...
+
+  2) test validation, order and no trace (Shop.HiddenTest)
+     test/hidden_test.exs:20
+     Assertion with == failed
+     code:  assert Wallets.transfer(s, a.id, b.id, 0, "k") == {:error, :invalid_amount}
+     left:  {:ok,
+             %Shop.Wallets.Transfer{
+               __meta__: #Ecto.Schema.Metadata<:loaded, "transfers">,
+               id: 1,
+               org_id: 1,
+               key: "k",
+               from_wallet_id: 1,
+               to_wallet_id: 2,
+               amount_cents: 0
+             }}
+     right: {:error, :invalid_amount}
+     stacktrace:
+       test/hidden_test.exs:21: (test)
+
+
+
+  3) test replay and conflict (Shop.HiddenTest)
+     test/hidden_test.exs:36
+     match (=) failed
+     The following variables were pinned:
+       id = 1
+     code:  assert {:ok, %{id: ^id}} = Wallets.transfer(s, a.id, b.id, 100, "k")
+     left:  {:ok, %{id: ^id}}
+     right: {:error, :insufficient_funds}
+     stacktrace:
+       test/hidden_test.exs:41: (test)
+
+
+
+  4) test same key concurrently (Shop.HiddenTest)
+     test/hidden_test.exs:53
+     Assertion with == failed
+     code:  assert length(Enum.uniq(ids)) == 1
+     left:  10
+     right: 1
+     stacktrace:
+       test/hidden_test.exs:60: anonymous fn/5 in Shop.HiddenTest."test same key concurrently"/1
+       (elixir 1.20.0) lib/enum.ex:4659: Enum.reduce/3
+       test/hidden_test.exs:54: (test)
+
+
+
+  5) test opposite directions and overdraft (Shop.HiddenTest)
+     test/hidden_test.exs:65
+     Assertion with == failed
+     code:  assert bal(a) + bal(b) == 200
+     left:  348
+     right: 200
+     stacktrace:
+       test/hidden_test.exs:77: (test)
+
+
+Finished in 0.1 seconds (0.00s async, 0.1s sync)
+
+Result: 3/8 passed
+Failed: 5 tests

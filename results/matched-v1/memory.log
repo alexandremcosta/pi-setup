@@ -1,0 +1,1558 @@
+1798495545.439615
+The system has 34359738368 (2097152 pages with a page size of 16384).
+System-wide memory free percentage: 21%
+vm.swapusage: total = 2048.00M  used = 526.56M  free = 1521.44M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                     7577.
+Pages active:                                 222907.
+Pages inactive:                               360234.
+Pages speculative:                               382.
+Pages throttled:                                   0.
+Pages wired down:                            1355229.
+Pages purgeable:                               22812.
+"Translation faults":                     1715152557.
+Pages copy-on-write:                        37148558.
+Pages zero filled:                        2543044623.
+Pages reactivated:                         390375166.
+Pages purged:                              329376490.
+File-backed pages:                            150056.
+Anonymous pages:                              433467.
+Pages stored in compressor:                   505981.
+Pages occupied by compressor:                 248830.
+Decompressions:                           2640541296.
+Compressions:                             2975713006.
+Pageins:                                    77833756.
+Pageouts:                                     135528.
+Swapins:                                   566573412.
+Swapouts:                                  621026080.
+Pages tagged:                                 147925.
+Pages tagged resident:                         94494.
+Pages tagged compressed:                       53431.
+Pages tag-storage:                             65536.
+Pages tag-storage holding tags:                 7086.
+Pages tag-storage free:                          137.
+Pages tag-storage non-tag pageable:            57788.
+Pages tag-storage non-tag wired:                  89.
+Bytes of compressed tags:                    8336640.
+Tagged compressions:                        13152576.
+Tagged decompressions:                      11716819.
+1798495560.452744
+The system has 34359738368 (2097152 pages with a page size of 16384).
+System-wide memory free percentage: 18%
+vm.swapusage: total = 2048.00M  used = 526.56M  free = 1521.44M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                    89430.
+Pages active:                                 152198.
+Pages inactive:                               289198.
+Pages speculative:                              3266.
+Pages throttled:                                   0.
+Pages wired down:                            1392244.
+Pages purgeable:                                6977.
+"Translation faults":                     1715399823.
+Pages copy-on-write:                        37179737.
+Pages zero filled:                        2543804127.
+Pages reactivated:                         390503097.
+Pages purged:                              329398133.
+File-backed pages:                            151548.
+Anonymous pages:                              293114.
+Pages stored in compressor:                   545520.
+Pages occupied by compressor:                 268823.
+Decompressions:                           2640627761.
+Compressions:                             2975880640.
+Pageins:                                    77881242.
+Pageouts:                                     135558.
+Swapins:                                   566573412.
+Swapouts:                                  621026080.
+Pages tagged:                                 146220.
+Pages tagged resident:                         86975.
+Pages tagged compressed:                       59245.
+Pages tag-storage:                             65536.
+Pages tag-storage holding tags:                 6224.
+Pages tag-storage free:                         6708.
+Pages tag-storage non-tag pageable:            52401.
+Pages tag-storage non-tag wired:                  97.
+Bytes of compressed tags:                    9620096.
+Tagged compressions:                        13167883.
+Tagged decompressions:                      11725779.
+1798495575.485665
+The system has 34359738368 (2097152 pages with a page size of 16384).
+System-wide memory free percentage: 15%
+vm.swapusage: total = 2048.00M  used = 526.56M  free = 1521.44M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                    56222.
+Pages active:                                 123847.
+Pages inactive:                               267825.
+Pages speculative:                             12077.
+Pages throttled:                                   0.
+Pages wired down:                            1496510.
+Pages purgeable:                               12092.
+"Translation faults":                     1715815451.
+Pages copy-on-write:                        37467401.
+Pages zero filled:                        2544682503.
+Pages reactivated:                         390720381.
+Pages purged:                              329410151.
+File-backed pages:                            146152.
+Anonymous pages:                              257597.
+Pages stored in compressor:                   482457.
+Pages occupied by compressor:                 238674.
+Decompressions:                           2640807697.
+Compressions:                             2976059999.
+Pageins:                                    77962733.
+Pageouts:                                     135822.
+Swapins:                                   566573439.
+Swapouts:                                  621026080.
+Pages tagged:                                 145374.
+Pages tagged resident:                         81746.
+Pages tagged compressed:                       63628.
+Pages tag-storage:                             65536.
+Pages tag-storage holding tags:                 6036.
+Pages tag-storage free:                          197.
+Pages tag-storage non-tag pageable:            58564.
+Pages tag-storage non-tag wired:                  96.
+Bytes of compressed tags:                   10571520.
+Tagged compressions:                        13185055.
+Tagged decompressions:                      11737514.
+1798495590.515678
+The system has 34359738368 (2097152 pages with a page size of 16384).
+System-wide memory free percentage: 19%
+vm.swapusage: total = 2048.00M  used = 526.56M  free = 1521.44M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                    71996.
+Pages active:                                 161814.
+Pages inactive:                               305036.
+Pages speculative:                              4582.
+Pages throttled:                                   0.
+Pages wired down:                            1413115.
+Pages purgeable:                               22924.
+"Translation faults":                     1716161564.
+Pages copy-on-write:                        37956969.
+Pages zero filled:                        2545397005.
+Pages reactivated:                         390787160.
+Pages purged:                              329424792.
+File-backed pages:                            147033.
+Anonymous pages:                              324399.
+Pages stored in compressor:                   461422.
+Pages occupied by compressor:                 238616.
+Decompressions:                           2640893164.
+Compressions:                             2976138615.
+Pageins:                                    78001030.
+Pageouts:                                     135895.
+Swapins:                                   566573487.
+Swapouts:                                  621026080.
+Pages tagged:                                 146348.
+Pages tagged resident:                         94874.
+Pages tagged compressed:                       51474.
+Pages tag-storage:                             65536.
+Pages tag-storage holding tags:                 6310.
+Pages tag-storage free:                          191.
+Pages tag-storage non-tag pageable:            58863.
+Pages tag-storage non-tag wired:                  92.
+Bytes of compressed tags:                    8089536.
+Tagged compressions:                        13191556.
+Tagged decompressions:                      11756138.
+1798495605.542785
+The system has 34359738368 (2097152 pages with a page size of 16384).
+System-wide memory free percentage: 21%
+vm.swapusage: total = 2048.00M  used = 526.56M  free = 1521.44M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                   115477.
+Pages active:                                 148773.
+Pages inactive:                               310990.
+Pages speculative:                              1372.
+Pages throttled:                                   0.
+Pages wired down:                            1387056.
+Pages purgeable:                                7024.
+"Translation faults":                     1716320265.
+Pages copy-on-write:                        38395202.
+Pages zero filled:                        2546042738.
+Pages reactivated:                         390838879.
+Pages purged:                              329428322.
+File-backed pages:                            146235.
+Anonymous pages:                              314900.
+Pages stored in compressor:                   453260.
+Pages occupied by compressor:                 231491.
+Decompressions:                           2640934326.
+Compressions:                             2976175500.
+Pageins:                                    78023504.
+Pageouts:                                     135947.
+Swapins:                                   566573507.
+Swapouts:                                  621026080.
+Pages tagged:                                 147382.
+Pages tagged resident:                         93606.
+Pages tagged compressed:                       53776.
+Pages tag-storage:                             65536.
+Pages tag-storage holding tags:                 6336.
+Pages tag-storage free:                          153.
+Pages tag-storage non-tag pageable:            58874.
+Pages tag-storage non-tag wired:                  92.
+Bytes of compressed tags:                    8509568.
+Tagged compressions:                        13198104.
+Tagged decompressions:                      11760268.
+1798495620.562905
+The system has 34359738368 (2097152 pages with a page size of 16384).
+System-wide memory free percentage: 20%
+vm.swapusage: total = 2048.00M  used = 526.56M  free = 1521.44M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                   108327.
+Pages active:                                 149621.
+Pages inactive:                               309767.
+Pages speculative:                               493.
+Pages throttled:                                   0.
+Pages wired down:                            1391266.
+Pages purgeable:                               10962.
+"Translation faults":                     1716396275.
+Pages copy-on-write:                        38861985.
+Pages zero filled:                        2546577500.
+Pages reactivated:                         390857575.
+Pages purged:                              329431660.
+File-backed pages:                            153755.
+Anonymous pages:                              306126.
+Pages stored in compressor:                   460715.
+Pages occupied by compressor:                 235685.
+Decompressions:                           2640939160.
+Compressions:                             2976199273.
+Pageins:                                    78029734.
+Pageouts:                                     136029.
+Swapins:                                   566573507.
+Swapouts:                                  621026080.
+Pages tagged:                                 147088.
+Pages tagged resident:                         91833.
+Pages tagged compressed:                       55255.
+Pages tag-storage:                             65536.
+Pages tag-storage holding tags:                 6328.
+Pages tag-storage free:                          116.
+Pages tag-storage non-tag pageable:            58913.
+Pages tag-storage non-tag wired:                  90.
+Bytes of compressed tags:                    8754432.
+Tagged compressions:                        13200098.
+Tagged decompressions:                      11760780.
+1798495635.5850508
+The system has 34359738368 (2097152 pages with a page size of 16384).
+System-wide memory free percentage: 19%
+vm.swapusage: total = 2048.00M  used = 526.56M  free = 1521.44M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                    87297.
+Pages active:                                 152942.
+Pages inactive:                               301451.
+Pages speculative:                              1741.
+Pages throttled:                                   0.
+Pages wired down:                            1431327.
+Pages purgeable:                                5396.
+"Translation faults":                     1716584065.
+Pages copy-on-write:                        39342557.
+Pages zero filled:                        2547317247.
+Pages reactivated:                         390913119.
+Pages purged:                              329435479.
+File-backed pages:                            157861.
+Anonymous pages:                              298273.
+Pages stored in compressor:                   468526.
+Pages occupied by compressor:                 220400.
+Decompressions:                           2641019243.
+Compressions:                             2976293430.
+Pageins:                                    78061266.
+Pageouts:                                     136086.
+Swapins:                                   566573507.
+Swapouts:                                  621026080.
+Pages tagged:                                 146313.
+Pages tagged resident:                         80325.
+Pages tagged compressed:                       65988.
+Pages tag-storage:                             65536.
+Pages tag-storage holding tags:                 6147.
+Pages tag-storage free:                         1833.
+Pages tag-storage non-tag pageable:            57175.
+Pages tag-storage non-tag wired:                  93.
+Bytes of compressed tags:                   11035456.
+Tagged compressions:                        13212303.
+Tagged decompressions:                      11762249.
+1798495650.609643
+The system has 34359738368 (2097152 pages with a page size of 16384).
+System-wide memory free percentage: 21%
+vm.swapusage: total = 2048.00M  used = 526.56M  free = 1521.44M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                   145720.
+Pages active:                                 142883.
+Pages inactive:                               301920.
+Pages speculative:                              2559.
+Pages throttled:                                   0.
+Pages wired down:                            1375882.
+Pages purgeable:                                6636.
+"Translation faults":                     1716746800.
+Pages copy-on-write:                        39811050.
+Pages zero filled:                        2548085843.
+Pages reactivated:                         390988229.
+Pages purged:                              329439509.
+File-backed pages:                            157339.
+Anonymous pages:                              290023.
+Pages stored in compressor:                   475795.
+Pages occupied by compressor:                 226194.
+Decompressions:                           2641055652.
+Compressions:                             2976342872.
+Pageins:                                    78084748.
+Pageouts:                                     136093.
+Swapins:                                   566573507.
+Swapouts:                                  621026080.
+Pages tagged:                                 146326.
+Pages tagged resident:                         80243.
+Pages tagged compressed:                       66083.
+Pages tag-storage:                             65536.
+Pages tag-storage holding tags:                 5992.
+Pages tag-storage free:                          183.
+Pages tag-storage non-tag pageable:            59156.
+Pages tag-storage non-tag wired:                  90.
+Bytes of compressed tags:                   11042304.
+Tagged compressions:                        13217116.
+Tagged decompressions:                      11766964.
+1798495665.625962
+The system has 34359738368 (2097152 pages with a page size of 16384).
+System-wide memory free percentage: 20%
+vm.swapusage: total = 2048.00M  used = 526.56M  free = 1521.44M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                    90221.
+Pages active:                                 157431.
+Pages inactive:                               312710.
+Pages speculative:                              1685.
+Pages throttled:                                   0.
+Pages wired down:                            1408699.
+Pages purgeable:                                7430.
+"Translation faults":                     1716828519.
+Pages copy-on-write:                        40260784.
+Pages zero filled:                        2548575089.
+Pages reactivated:                         390988238.
+Pages purged:                              329439511.
+File-backed pages:                            172151.
+Anonymous pages:                              299675.
+Pages stored in compressor:                   470553.
+Pages occupied by compressor:                 224413.
+Decompressions:                           2641060918.
+Compressions:                             2976342872.
+Pageins:                                    78104532.
+Pageouts:                                     136093.
+Swapins:                                   566573507.
+Swapouts:                                  621026080.
+Pages tagged:                                 146358.
+Pages tagged resident:                         81453.
+Pages tagged compressed:                       64905.
+Pages tag-storage:                             65536.
+Pages tag-storage holding tags:                 5993.
+Pages tag-storage free:                          102.
+Pages tag-storage non-tag pageable:            59237.
+Pages tag-storage non-tag wired:                  90.
+Bytes of compressed tags:                   10803712.
+Tagged compressions:                        13217116.
+Tagged decompressions:                      11768140.
+1798495680.64298
+The system has 34359738368 (2097152 pages with a page size of 16384).
+System-wide memory free percentage: 22%
+vm.swapusage: total = 2048.00M  used = 526.56M  free = 1521.44M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                     8248.
+Pages active:                                 232366.
+Pages inactive:                               368659.
+Pages speculative:                               458.
+Pages throttled:                                   0.
+Pages wired down:                            1362502.
+Pages purgeable:                                7323.
+"Translation faults":                     1718054514.
+Pages copy-on-write:                        40716392.
+Pages zero filled:                        2550046115.
+Pages reactivated:                         391039855.
+Pages purged:                              329445709.
+File-backed pages:                            284264.
+Anonymous pages:                              317219.
+Pages stored in compressor:                   472208.
+Pages occupied by compressor:                 222926.
+Decompressions:                           2641080801.
+Compressions:                             2976366739.
+Pageins:                                    79155231.
+Pageouts:                                     136100.
+Swapins:                                   566573507.
+Swapouts:                                  621026080.
+Pages tagged:                                 146170.
+Pages tagged resident:                         78397.
+Pages tagged compressed:                       67773.
+Pages tag-storage:                             65536.
+Pages tag-storage holding tags:                 5866.
+Pages tag-storage free:                          378.
+Pages tag-storage non-tag pageable:            59096.
+Pages tag-storage non-tag wired:                  92.
+Bytes of compressed tags:                   11360320.
+Tagged compressions:                        13220542.
+Tagged decompressions:                      11768697.
+1798495695.6733282
+The system has 34359738368 (2097152 pages with a page size of 16384).
+System-wide memory free percentage: 18%
+vm.swapusage: total = 2048.00M  used = 526.56M  free = 1521.44M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                    15392.
+Pages active:                                 188470.
+Pages inactive:                               324557.
+Pages speculative:                               402.
+Pages throttled:                                   0.
+Pages wired down:                            1450868.
+Pages purgeable:                                5129.
+"Translation faults":                     1718081116.
+Pages copy-on-write:                        41128804.
+Pages zero filled:                        2550296783.
+Pages reactivated:                         391039870.
+Pages purged:                              329449559.
+File-backed pages:                            172539.
+Anonymous pages:                              340890.
+Pages stored in compressor:                   458981.
+Pages occupied by compressor:                 215470.
+Decompressions:                           2641094575.
+Compressions:                             2976367738.
+Pageins:                                    79179127.
+Pageouts:                                     136106.
+Swapins:                                   566573507.
+Swapouts:                                  621026080.
+Pages tagged:                                 146315.
+Pages tagged resident:                         78817.
+Pages tagged compressed:                       67498.
+Pages tag-storage:                             65536.
+Pages tag-storage holding tags:                 5865.
+Pages tag-storage free:                          218.
+Pages tag-storage non-tag pageable:            59248.
+Pages tag-storage non-tag wired:                  96.
+Bytes of compressed tags:                   11307904.
+Tagged compressions:                        13220542.
+Tagged decompressions:                      11768970.
+1798495710.698081
+The system has 34359738368 (2097152 pages with a page size of 16384).
+System-wide memory free percentage: 19%
+vm.swapusage: total = 2048.00M  used = 526.56M  free = 1521.44M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                    37751.
+Pages active:                                 173907.
+Pages inactive:                               324626.
+Pages speculative:                               446.
+Pages throttled:                                   0.
+Pages wired down:                            1444581.
+Pages purgeable:                                6817.
+"Translation faults":                     1718116225.
+Pages copy-on-write:                        41542504.
+Pages zero filled:                        2550439939.
+Pages reactivated:                         391039873.
+Pages purged:                              329449594.
+File-backed pages:                            162775.
+Anonymous pages:                              336204.
+Pages stored in compressor:                   453813.
+Pages occupied by compressor:                 213848.
+Decompressions:                           2641099145.
+Compressions:                             2976367738.
+Pageins:                                    79179916.
+Pageouts:                                     136106.
+Swapins:                                   566573507.
+Swapouts:                                  621026080.
+Pages tagged:                                 146192.
+Pages tagged resident:                         79002.
+Pages tagged compressed:                       67190.
+Pages tag-storage:                             65536.
+Pages tag-storage holding tags:                 5865.
+Pages tag-storage free:                           48.
+Pages tag-storage non-tag pageable:            59412.
+Pages tag-storage non-tag wired:                  96.
+Bytes of compressed tags:                   11252352.
+Tagged compressions:                        13220542.
+Tagged decompressions:                      11769270.
+1798495725.722006
+The system has 34359738368 (2097152 pages with a page size of 16384).
+System-wide memory free percentage: 18%
+vm.swapusage: total = 2048.00M  used = 526.56M  free = 1521.44M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                    18339.
+Pages active:                                 182885.
+Pages inactive:                               317516.
+Pages speculative:                              2074.
+Pages throttled:                                   0.
+Pages wired down:                            1461326.
+Pages purgeable:                                8424.
+"Translation faults":                     1718148709.
+Pages copy-on-write:                        41961226.
+Pages zero filled:                        2550620606.
+Pages reactivated:                         391039893.
+Pages purged:                              329450049.
+File-backed pages:                            139085.
+Anonymous pages:                              363390.
+Pages stored in compressor:                   451440.
+Pages occupied by compressor:                 212984.
+Decompressions:                           2641101318.
+Compressions:                             2976367738.
+Pageins:                                    79182498.
+Pageouts:                                     136106.
+Swapins:                                   566573507.
+Swapouts:                                  621026080.
+Pages tagged:                                 146247.
+Pages tagged resident:                         79622.
+Pages tagged compressed:                       66625.
+Pages tag-storage:                             65536.
+Pages tag-storage holding tags:                 5865.
+Pages tag-storage free:                           27.
+Pages tag-storage non-tag pageable:            59433.
+Pages tag-storage non-tag wired:                  96.
+Bytes of compressed tags:                   11143488.
+Tagged compressions:                        13220542.
+Tagged decompressions:                      11769830.
+1798495740.743281
+The system has 34359738368 (2097152 pages with a page size of 16384).
+System-wide memory free percentage: 19%
+vm.swapusage: total = 2048.00M  used = 526.56M  free = 1521.44M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                    79264.
+Pages active:                                 161768.
+Pages inactive:                               309011.
+Pages speculative:                              2777.
+Pages throttled:                                   0.
+Pages wired down:                            1429722.
+Pages purgeable:                                7052.
+"Translation faults":                     1718172110.
+Pages copy-on-write:                        42373609.
+Pages zero filled:                        2550813139.
+Pages reactivated:                         391039907.
+Pages purged:                              329450545.
+File-backed pages:                            122066.
+Anonymous pages:                              351490.
+Pages stored in compressor:                   450523.
+Pages occupied by compressor:                 212617.
+Decompressions:                           2641102267.
+Compressions:                             2976367738.
+Pageins:                                    79183872.
+Pageouts:                                     136106.
+Swapins:                                   566573507.
+Swapouts:                                  621026080.
+Pages tagged:                                 146342.
+Pages tagged resident:                         79831.
+Pages tagged compressed:                       66511.
+Pages tag-storage:                             65536.
+Pages tag-storage holding tags:                 5866.
+Pages tag-storage free:                           46.
+Pages tag-storage non-tag pageable:            59414.
+Pages tag-storage non-tag wired:                  96.
+Bytes of compressed tags:                   11123584.
+Tagged compressions:                        13220542.
+Tagged decompressions:                      11769941.
+1798495755.768849
+The system has 34359738368 (2097152 pages with a page size of 16384).
+System-wide memory free percentage: 19%
+vm.swapusage: total = 2048.00M  used = 526.56M  free = 1521.44M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                    51663.
+Pages active:                                 175188.
+Pages inactive:                               316944.
+Pages speculative:                              3102.
+Pages throttled:                                   0.
+Pages wired down:                            1436007.
+Pages purgeable:                                7423.
+"Translation faults":                     1718209140.
+Pages copy-on-write:                        42782066.
+Pages zero filled:                        2550972918.
+Pages reactivated:                         391039910.
+Pages purged:                              329450545.
+File-backed pages:                            133039.
+Anonymous pages:                              362195.
+Pages stored in compressor:                   449635.
+Pages occupied by compressor:                 212255.
+Decompressions:                           2641103162.
+Compressions:                             2976367738.
+Pageins:                                    79189986.
+Pageouts:                                     136106.
+Swapins:                                   566573507.
+Swapouts:                                  621026080.
+Pages tagged:                                 146026.
+Pages tagged resident:                         79718.
+Pages tagged compressed:                       66308.
+Pages tag-storage:                             65536.
+Pages tag-storage holding tags:                 5866.
+Pages tag-storage free:                          142.
+Pages tag-storage non-tag pageable:            59318.
+Pages tag-storage non-tag wired:                  96.
+Bytes of compressed tags:                   11084480.
+Tagged compressions:                        13220542.
+Tagged decompressions:                      11770143.
+1798495770.791726
+The system has 34359738368 (2097152 pages with a page size of 16384).
+System-wide memory free percentage: 20%
+vm.swapusage: total = 2048.00M  used = 526.56M  free = 1521.44M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                    95767.
+Pages active:                                 164373.
+Pages inactive:                               298102.
+Pages speculative:                              3985.
+Pages throttled:                                   0.
+Pages wired down:                            1433764.
+Pages purgeable:                               12723.
+"Translation faults":                     1718521416.
+Pages copy-on-write:                        42928396.
+Pages zero filled:                        2551273610.
+Pages reactivated:                         391146551.
+Pages purged:                              329475806.
+File-backed pages:                            101610.
+Anonymous pages:                              364850.
+Pages stored in compressor:                   424600.
+Pages occupied by compressor:                 199168.
+Decompressions:                           2641151269.
+Compressions:                             2976416070.
+Pageins:                                    79238578.
+Pageouts:                                     136106.
+Swapins:                                   566573507.
+Swapouts:                                  621026080.
+Pages tagged:                                 148674.
+Pages tagged resident:                         91711.
+Pages tagged compressed:                       56963.
+Pages tag-storage:                             65536.
+Pages tag-storage holding tags:                 5949.
+Pages tag-storage free:                         2312.
+Pages tag-storage non-tag pageable:            57144.
+Pages tag-storage non-tag wired:                 100.
+Bytes of compressed tags:                    9136448.
+Tagged compressions:                        13225300.
+Tagged decompressions:                      11784171.
+1798495785.820277
+The system has 34359738368 (2097152 pages with a page size of 16384).
+System-wide memory free percentage: 20%
+vm.swapusage: total = 2048.00M  used = 526.56M  free = 1521.44M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                    48650.
+Pages active:                                 192785.
+Pages inactive:                               322559.
+Pages speculative:                              7443.
+Pages throttled:                                   0.
+Pages wired down:                            1428709.
+Pages purgeable:                               23280.
+"Translation faults":                     1718598422.
+Pages copy-on-write:                        42929659.
+Pages zero filled:                        2551483306.
+Pages reactivated:                         391146556.
+Pages purged:                              329476446.
+File-backed pages:                            124294.
+Anonymous pages:                              398493.
+Pages stored in compressor:                   410365.
+Pages occupied by compressor:                 195013.
+Decompressions:                           2641169436.
+Compressions:                             2976416070.
+Pageins:                                    79250778.
+Pageouts:                                     136106.
+Swapins:                                   566573507.
+Swapouts:                                  621026080.
+Pages tagged:                                 149193.
+Pages tagged resident:                         94391.
+Pages tagged compressed:                       54802.
+Pages tag-storage:                             65536.
+Pages tag-storage holding tags:                 6012.
+Pages tag-storage free:                          172.
+Pages tag-storage non-tag pageable:            59213.
+Pages tag-storage non-tag wired:                 107.
+Bytes of compressed tags:                    8727872.
+Tagged compressions:                        13225300.
+Tagged decompressions:                      11786323.
+1798495800.844537
+The system has 34359738368 (2097152 pages with a page size of 16384).
+System-wide memory free percentage: 19%
+vm.swapusage: total = 2048.00M  used = 526.56M  free = 1521.44M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                    94134.
+Pages active:                                 157493.
+Pages inactive:                               293655.
+Pages speculative:                               267.
+Pages throttled:                                   0.
+Pages wired down:                            1429599.
+Pages purgeable:                               35396.
+"Translation faults":                     1718638205.
+Pages copy-on-write:                        42930145.
+Pages zero filled:                        2551704923.
+Pages reactivated:                         391185575.
+Pages purged:                              329500230.
+File-backed pages:                            110637.
+Anonymous pages:                              340778.
+Pages stored in compressor:                   441266.
+Pages occupied by compressor:                 220011.
+Decompressions:                           2641180486.
+Compressions:                             2976458288.
+Pageins:                                    79257539.
+Pageouts:                                     136118.
+Swapins:                                   566573507.
+Swapouts:                                  621026080.
+Pages tagged:                                 147927.
+Pages tagged resident:                         93081.
+Pages tagged compressed:                       54846.
+Pages tag-storage:                             65536.
+Pages tag-storage holding tags:                 6007.
+Pages tag-storage free:                          465.
+Pages tag-storage non-tag pageable:            58922.
+Pages tag-storage non-tag wired:                 105.
+Bytes of compressed tags:                    8659520.
+Tagged compressions:                        13226888.
+Tagged decompressions:                      11787860.
+1798495815.86699
+The system has 34359738368 (2097152 pages with a page size of 16384).
+System-wide memory free percentage: 19%
+vm.swapusage: total = 2048.00M  used = 526.56M  free = 1521.44M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                    58741.
+Pages active:                                 175269.
+Pages inactive:                               308645.
+Pages speculative:                               474.
+Pages throttled:                                   0.
+Pages wired down:                            1432970.
+Pages purgeable:                               51265.
+"Translation faults":                     1718664305.
+Pages copy-on-write:                        42931514.
+Pages zero filled:                        2551796408.
+Pages reactivated:                         391185578.
+Pages purged:                              329500774.
+File-backed pages:                            116101.
+Anonymous pages:                              368287.
+Pages stored in compressor:                   436695.
+Pages occupied by compressor:                 219060.
+Decompressions:                           2641184738.
+Compressions:                             2976458288.
+Pageins:                                    79257764.
+Pageouts:                                     136118.
+Swapins:                                   566573507.
+Swapouts:                                  621026080.
+Pages tagged:                                 148383.
+Pages tagged resident:                         93752.
+Pages tagged compressed:                       54631.
+Pages tag-storage:                             65536.
+Pages tag-storage holding tags:                 6007.
+Pages tag-storage free:                          130.
+Pages tag-storage non-tag pageable:            59268.
+Pages tag-storage non-tag wired:                  94.
+Bytes of compressed tags:                    8632512.
+Tagged compressions:                        13226888.
+Tagged decompressions:                      11788030.
+1798495830.8926
+The system has 34359738368 (2097152 pages with a page size of 16384).
+System-wide memory free percentage: 17%
+vm.swapusage: total = 2048.00M  used = 526.56M  free = 1521.44M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                    16055.
+Pages active:                                 170560.
+Pages inactive:                               306322.
+Pages speculative:                              1009.
+Pages throttled:                                   0.
+Pages wired down:                            1494755.
+Pages purgeable:                               26754.
+"Translation faults":                     1718796964.
+Pages copy-on-write:                        43010244.
+Pages zero filled:                        2552024049.
+Pages reactivated:                         391264598.
+Pages purged:                              329508861.
+File-backed pages:                            122587.
+Anonymous pages:                              355304.
+Pages stored in compressor:                   439011.
+Pages occupied by compressor:                 206458.
+Decompressions:                           2641239584.
+Compressions:                             2976526778.
+Pageins:                                    79297664.
+Pageouts:                                     136120.
+Swapins:                                   566573519.
+Swapouts:                                  621026080.
+Pages tagged:                                 148084.
+Pages tagged resident:                         91376.
+Pages tagged compressed:                       56708.
+Pages tag-storage:                             65536.
+Pages tag-storage holding tags:                 5987.
+Pages tag-storage free:                          488.
+Pages tag-storage non-tag pageable:            58904.
+Pages tag-storage non-tag wired:                  99.
+Bytes of compressed tags:                    9021056.
+Tagged compressions:                        13231937.
+Tagged decompressions:                      11790997.
+1798495845.911697
+The system has 34359738368 (2097152 pages with a page size of 16384).
+System-wide memory free percentage: 16%
+vm.swapusage: total = 2048.00M  used = 526.56M  free = 1521.44M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                    36945.
+Pages active:                                 153443.
+Pages inactive:                               297734.
+Pages speculative:                              1163.
+Pages throttled:                                   0.
+Pages wired down:                            1492127.
+Pages purgeable:                               13623.
+"Translation faults":                     1718855962.
+Pages copy-on-write:                        43147254.
+Pages zero filled:                        2552358407.
+Pages reactivated:                         391290195.
+Pages purged:                              329519655.
+File-backed pages:                            124290.
+Anonymous pages:                              328050.
+Pages stored in compressor:                   448925.
+Pages occupied by compressor:                 213747.
+Decompressions:                           2641253594.
+Compressions:                             2976564954.
+Pageins:                                    79305335.
+Pageouts:                                     136131.
+Swapins:                                   566573519.
+Swapouts:                                  621026080.
+Pages tagged:                                 148376.
+Pages tagged resident:                         86923.
+Pages tagged compressed:                       61453.
+Pages tag-storage:                             65536.
+Pages tag-storage holding tags:                 5961.
+Pages tag-storage free:                          123.
+Pages tag-storage non-tag pageable:            59269.
+Pages tag-storage non-tag wired:                  99.
+Bytes of compressed tags:                   10050368.
+Tagged compressions:                        13238538.
+Tagged decompressions:                      11792850.
+1798495860.9358048
+The system has 34359738368 (2097152 pages with a page size of 16384).
+System-wide memory free percentage: 17%
+vm.swapusage: total = 2048.00M  used = 526.56M  free = 1521.44M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                    31085.
+Pages active:                                 164557.
+Pages inactive:                               308836.
+Pages speculative:                               856.
+Pages throttled:                                   0.
+Pages wired down:                            1477868.
+Pages purgeable:                               11738.
+"Translation faults":                     1718880993.
+Pages copy-on-write:                        43280055.
+Pages zero filled:                        2552564753.
+Pages reactivated:                         391290384.
+Pages purged:                              329519686.
+File-backed pages:                            134023.
+Anonymous pages:                              340226.
+Pages stored in compressor:                   443566.
+Pages occupied by compressor:                 211957.
+Decompressions:                           2641258712.
+Compressions:                             2976565141.
+Pageins:                                    79305415.
+Pageouts:                                     136131.
+Swapins:                                   566573519.
+Swapouts:                                  621026080.
+Pages tagged:                                 148194.
+Pages tagged resident:                         87762.
+Pages tagged compressed:                       60432.
+Pages tag-storage:                             65536.
+Pages tag-storage holding tags:                 5961.
+Pages tag-storage free:                          125.
+Pages tag-storage non-tag pageable:            59261.
+Pages tag-storage non-tag wired:                 105.
+Bytes of compressed tags:                    9824896.
+Tagged compressions:                        13238601.
+Tagged decompressions:                      11793853.
+1798495875.959209
+The system has 34359738368 (2097152 pages with a page size of 16384).
+System-wide memory free percentage: 17%
+vm.swapusage: total = 2048.00M  used = 526.56M  free = 1521.44M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                     7757.
+Pages active:                                 179135.
+Pages inactive:                               315849.
+Pages speculative:                              1723.
+Pages throttled:                                   0.
+Pages wired down:                            1479365.
+Pages purgeable:                               14936.
+"Translation faults":                     1718937815.
+Pages copy-on-write:                        43411554.
+Pages zero filled:                        2552853681.
+Pages reactivated:                         391290390.
+Pages purged:                              329519688.
+File-backed pages:                            141213.
+Anonymous pages:                              355494.
+Pages stored in compressor:                   441465.
+Pages occupied by compressor:                 211330.
+Decompressions:                           2641260814.
+Compressions:                             2976565141.
+Pageins:                                    79317467.
+Pageouts:                                     136131.
+Swapins:                                   566573519.
+Swapouts:                                  621026080.
+Pages tagged:                                 148088.
+Pages tagged resident:                         87693.
+Pages tagged compressed:                       60395.
+Pages tag-storage:                             65536.
+Pages tag-storage holding tags:                 5961.
+Pages tag-storage free:                           41.
+Pages tag-storage non-tag pageable:            59353.
+Pages tag-storage non-tag wired:                  97.
+Bytes of compressed tags:                    9820352.
+Tagged compressions:                        13238601.
+Tagged decompressions:                      11793889.
+1798495890.9847438
+The system has 34359738368 (2097152 pages with a page size of 16384).
+System-wide memory free percentage: 17%
+vm.swapusage: total = 2048.00M  used = 526.56M  free = 1521.44M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                     7292.
+Pages active:                                 176903.
+Pages inactive:                               313462.
+Pages speculative:                               200.
+Pages throttled:                                   0.
+Pages wired down:                            1497186.
+Pages purgeable:                               12675.
+"Translation faults":                     1719010398.
+Pages copy-on-write:                        43551733.
+Pages zero filled:                        2553149934.
+Pages reactivated:                         391290413.
+Pages purged:                              329523409.
+File-backed pages:                            120435.
+Anonymous pages:                              370130.
+Pages stored in compressor:                   414195.
+Pages occupied by compressor:                 200116.
+Decompressions:                           2641286394.
+Compressions:                             2976565141.
+Pageins:                                    79317916.
+Pageouts:                                     136131.
+Swapins:                                   566573519.
+Swapouts:                                  621026080.
+Pages tagged:                                 148003.
+Pages tagged resident:                         88239.
+Pages tagged compressed:                       59764.
+Pages tag-storage:                             65536.
+Pages tag-storage holding tags:                 5962.
+Pages tag-storage free:                           50.
+Pages tag-storage non-tag pageable:            59340.
+Pages tag-storage non-tag wired:                 101.
+Bytes of compressed tags:                    9678592.
+Tagged compressions:                        13238601.
+Tagged decompressions:                      11794502.
+1798495906.0072472
+The system has 34359738368 (2097152 pages with a page size of 16384).
+System-wide memory free percentage: 19%
+vm.swapusage: total = 2048.00M  used = 526.56M  free = 1521.44M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                    54604.
+Pages active:                                 176973.
+Pages inactive:                               317325.
+Pages speculative:                               261.
+Pages throttled:                                   0.
+Pages wired down:                            1451685.
+Pages purgeable:                               14104.
+"Translation faults":                     1719041811.
+Pages copy-on-write:                        43702760.
+Pages zero filled:                        2553395811.
+Pages reactivated:                         391290414.
+Pages purged:                              329523874.
+File-backed pages:                            106566.
+Anonymous pages:                              387993.
+Pages stored in compressor:                   402972.
+Pages occupied by compressor:                 194311.
+Decompressions:                           2641292972.
+Compressions:                             2976565141.
+Pageins:                                    79317991.
+Pageouts:                                     136131.
+Swapins:                                   566573519.
+Swapouts:                                  621026080.
+Pages tagged:                                 148120.
+Pages tagged resident:                         88696.
+Pages tagged compressed:                       59424.
+Pages tag-storage:                             65536.
+Pages tag-storage holding tags:                 5962.
+Pages tag-storage free:                          437.
+Pages tag-storage non-tag pageable:            58958.
+Pages tag-storage non-tag wired:                  96.
+Bytes of compressed tags:                    9618368.
+Tagged compressions:                        13238601.
+Tagged decompressions:                      11794839.
+1798495921.031764
+The system has 34359738368 (2097152 pages with a page size of 16384).
+System-wide memory free percentage: 19%
+vm.swapusage: total = 2048.00M  used = 526.56M  free = 1521.44M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                    81428.
+Pages active:                                 160202.
+Pages inactive:                               298752.
+Pages speculative:                              2165.
+Pages throttled:                                   0.
+Pages wired down:                            1443753.
+Pages purgeable:                               15020.
+"Translation faults":                     1719102262.
+Pages copy-on-write:                        43830368.
+Pages zero filled:                        2553619147.
+Pages reactivated:                         391330126.
+Pages purged:                              329526927.
+File-backed pages:                            121420.
+Anonymous pages:                              339699.
+Pages stored in compressor:                   437315.
+Pages occupied by compressor:                 208859.
+Decompressions:                           2641293569.
+Compressions:                             2976601203.
+Pageins:                                    79333691.
+Pageouts:                                     136131.
+Swapins:                                   566573519.
+Swapouts:                                  621026080.
+Pages tagged:                                 147501.
+Pages tagged resident:                         83619.
+Pages tagged compressed:                       63882.
+Pages tag-storage:                             65536.
+Pages tag-storage holding tags:                 5947.
+Pages tag-storage free:                          333.
+Pages tag-storage non-tag pageable:            59056.
+Pages tag-storage non-tag wired:                 101.
+Bytes of compressed tags:                   10478080.
+Tagged compressions:                        13243126.
+Tagged decompressions:                      11794906.
+1798495936.056959
+The system has 34359738368 (2097152 pages with a page size of 16384).
+System-wide memory free percentage: 17%
+vm.swapusage: total = 2048.00M  used = 526.56M  free = 1521.44M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                    36152.
+Pages active:                                 165426.
+Pages inactive:                               300633.
+Pages speculative:                              2449.
+Pages throttled:                                   0.
+Pages wired down:                            1481762.
+Pages purgeable:                               10507.
+"Translation faults":                     1719107356.
+Pages copy-on-write:                        43955403.
+Pages zero filled:                        2553752658.
+Pages reactivated:                         391330129.
+Pages purged:                              329526959.
+File-backed pages:                            122157.
+Anonymous pages:                              346351.
+Pages stored in compressor:                   436804.
+Pages occupied by compressor:                 208737.
+Decompressions:                           2641294082.
+Compressions:                             2976601203.
+Pageins:                                    79334197.
+Pageouts:                                     136131.
+Swapins:                                   566573519.
+Swapouts:                                  621026080.
+Pages tagged:                                 147903.
+Pages tagged resident:                         84043.
+Pages tagged compressed:                       63860.
+Pages tag-storage:                             65536.
+Pages tag-storage holding tags:                 5947.
+Pages tag-storage free:                          194.
+Pages tag-storage non-tag pageable:            59197.
+Pages tag-storage non-tag wired:                  98.
+Bytes of compressed tags:                   10475648.
+Tagged compressions:                        13243126.
+Tagged decompressions:                      11794925.
+1798495951.082073
+The system has 34359738368 (2097152 pages with a page size of 16384).
+System-wide memory free percentage: 16%
+vm.swapusage: total = 2048.00M  used = 526.56M  free = 1521.44M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                     8945.
+Pages active:                                 166441.
+Pages inactive:                               301364.
+Pages speculative:                              1503.
+Pages throttled:                                   0.
+Pages wired down:                            1509680.
+Pages purgeable:                               12804.
+"Translation faults":                     1719141434.
+Pages copy-on-write:                        44094976.
+Pages zero filled:                        2554019612.
+Pages reactivated:                         391330139.
+Pages purged:                              329527004.
+File-backed pages:                            109938.
+Anonymous pages:                              359370.
+Pages stored in compressor:                   430634.
+Pages occupied by compressor:                 207226.
+Decompressions:                           2641300323.
+Compressions:                             2976601203.
+Pageins:                                    79338897.
+Pageouts:                                     136131.
+Swapins:                                   566573519.
+Swapouts:                                  621026080.
+Pages tagged:                                 147917.
+Pages tagged resident:                         85292.
+Pages tagged compressed:                       62625.
+Pages tag-storage:                             65536.
+Pages tag-storage holding tags:                 5947.
+Pages tag-storage free:                          139.
+Pages tag-storage non-tag pageable:            59251.
+Pages tag-storage non-tag wired:                  97.
+Bytes of compressed tags:                   10295744.
+Tagged compressions:                        13243126.
+Tagged decompressions:                      11796155.
+1798495966.102168
+The system has 34359738368 (2097152 pages with a page size of 16384).
+System-wide memory free percentage: 16%
+vm.swapusage: total = 2048.00M  used = 526.56M  free = 1521.44M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                    22216.
+Pages active:                                 160532.
+Pages inactive:                               300429.
+Pages speculative:                               312.
+Pages throttled:                                   0.
+Pages wired down:                            1502472.
+Pages purgeable:                               12480.
+"Translation faults":                     1719179812.
+Pages copy-on-write:                        44234253.
+Pages zero filled:                        2554274977.
+Pages reactivated:                         391349224.
+Pages purged:                              329527026.
+File-backed pages:                            122523.
+Anonymous pages:                              338750.
+Pages stored in compressor:                   438942.
+Pages occupied by compressor:                 209198.
+Decompressions:                           2641310308.
+Compressions:                             2976620080.
+Pageins:                                    79362557.
+Pageouts:                                     136134.
+Swapins:                                   566573519.
+Swapouts:                                  621026080.
+Pages tagged:                                 147608.
+Pages tagged resident:                         83955.
+Pages tagged compressed:                       63653.
+Pages tag-storage:                             65536.
+Pages tag-storage holding tags:                 5945.
+Pages tag-storage free:                          137.
+Pages tag-storage non-tag pageable:            59253.
+Pages tag-storage non-tag wired:                  97.
+Bytes of compressed tags:                   10517440.
+Tagged compressions:                        13244371.
+Tagged decompressions:                      11796366.
+1798495981.124856
+The system has 34359738368 (2097152 pages with a page size of 16384).
+System-wide memory free percentage: 18%
+vm.swapusage: total = 2048.00M  used = 526.56M  free = 1521.44M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                    62799.
+Pages active:                                 164300.
+Pages inactive:                               302374.
+Pages speculative:                               408.
+Pages throttled:                                   0.
+Pages wired down:                            1456469.
+Pages purgeable:                               11621.
+"Translation faults":                     1719198662.
+Pages copy-on-write:                        44378800.
+Pages zero filled:                        2554514015.
+Pages reactivated:                         391349241.
+Pages purged:                              329527491.
+File-backed pages:                            125397.
+Anonymous pages:                              341685.
+Pages stored in compressor:                   437885.
+Pages occupied by compressor:                 208809.
+Decompressions:                           2641311377.
+Compressions:                             2976620080.
+Pageins:                                    79362833.
+Pageouts:                                     136134.
+Swapins:                                   566573519.
+Swapouts:                                  621026080.
+Pages tagged:                                 147629.
+Pages tagged resident:                         84140.
+Pages tagged compressed:                       63489.
+Pages tag-storage:                             65536.
+Pages tag-storage holding tags:                 5945.
+Pages tag-storage free:                          133.
+Pages tag-storage non-tag pageable:            59257.
+Pages tag-storage non-tag wired:                  97.
+Bytes of compressed tags:                   10494016.
+Tagged compressions:                        13244371.
+Tagged decompressions:                      11796529.
+1798495996.1495411
+The system has 34359738368 (2097152 pages with a page size of 16384).
+System-wide memory free percentage: 15%
+vm.swapusage: total = 2048.00M  used = 526.56M  free = 1521.44M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                    19732.
+Pages active:                                 153684.
+Pages inactive:                               289813.
+Pages speculative:                              4284.
+Pages throttled:                                   0.
+Pages wired down:                            1509081.
+Pages purgeable:                               10742.
+"Translation faults":                     1719249595.
+Pages copy-on-write:                        44505103.
+Pages zero filled:                        2554744283.
+Pages reactivated:                         391392977.
+Pages purged:                              329528754.
+File-backed pages:                            132857.
+Anonymous pages:                              314924.
+Pages stored in compressor:                   463166.
+Pages occupied by compressor:                 218565.
+Decompressions:                           2641314757.
+Compressions:                             2976649721.
+Pageins:                                    79385524.
+Pageouts:                                     136144.
+Swapins:                                   566573519.
+Swapouts:                                  621026080.
+Pages tagged:                                 147039.
+Pages tagged resident:                         79224.
+Pages tagged compressed:                       67815.
+Pages tag-storage:                             65536.
+Pages tag-storage holding tags:                 5872.
+Pages tag-storage free:                          318.
+Pages tag-storage non-tag pageable:            59138.
+Pages tag-storage non-tag wired:                  98.
+Bytes of compressed tags:                   11303424.
+Tagged compressions:                        13249212.
+Tagged decompressions:                      11797029.
+1798496011.176983
+The system has 34359738368 (2097152 pages with a page size of 16384).
+System-wide memory free percentage: 17%
+vm.swapusage: total = 2048.00M  used = 526.56M  free = 1521.44M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                    59408.
+Pages active:                                 153225.
+Pages inactive:                               285535.
+Pages speculative:                              4097.
+Pages throttled:                                   0.
+Pages wired down:                            1476864.
+Pages purgeable:                                9219.
+"Translation faults":                     1719285594.
+Pages copy-on-write:                        44630565.
+Pages zero filled:                        2554938633.
+Pages reactivated:                         391393094.
+Pages purged:                              329528775.
+File-backed pages:                            112475.
+Anonymous pages:                              330382.
+Pages stored in compressor:                   453266.
+Pages occupied by compressor:                 216030.
+Decompressions:                           2641326285.
+Compressions:                             2976651384.
+Pageins:                                    79386137.
+Pageouts:                                     136156.
+Swapins:                                   566573519.
+Swapouts:                                  621026080.
+Pages tagged:                                 147240.
+Pages tagged resident:                         80150.
+Pages tagged compressed:                       67090.
+Pages tag-storage:                             65536.
+Pages tag-storage holding tags:                 5872.
+Pages tag-storage free:                           94.
+Pages tag-storage non-tag pageable:            59360.
+Pages tag-storage non-tag wired:                 100.
+Bytes of compressed tags:                   11143104.
+Tagged compressions:                        13249279.
+Tagged decompressions:                      11797807.
+1798496026.202396
+The system has 34359738368 (2097152 pages with a page size of 16384).
+System-wide memory free percentage: 19%
+vm.swapusage: total = 2048.00M  used = 526.56M  free = 1521.44M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                    89540.
+Pages active:                                 156717.
+Pages inactive:                               286271.
+Pages speculative:                              6878.
+Pages throttled:                                   0.
+Pages wired down:                            1441392.
+Pages purgeable:                                8071.
+"Translation faults":                     1719341552.
+Pages copy-on-write:                        44758067.
+Pages zero filled:                        2555155727.
+Pages reactivated:                         391393097.
+Pages purged:                              329529233.
+File-backed pages:                            108579.
+Anonymous pages:                              341287.
+Pages stored in compressor:                   447439.
+Pages occupied by compressor:                 214361.
+Decompressions:                           2641332055.
+Compressions:                             2976651384.
+Pageins:                                    79412166.
+Pageouts:                                     136156.
+Swapins:                                   566573519.
+Swapouts:                                  621026080.
+Pages tagged:                                 147052.
+Pages tagged resident:                         81068.
+Pages tagged compressed:                       65984.
+Pages tag-storage:                             65536.
+Pages tag-storage holding tags:                 5872.
+Pages tag-storage free:                          169.
+Pages tag-storage non-tag pageable:            59287.
+Pages tag-storage non-tag wired:                  98.
+Bytes of compressed tags:                   10890304.
+Tagged compressions:                        13249279.
+Tagged decompressions:                      11798911.
+1798496041.227367
+The system has 34359738368 (2097152 pages with a page size of 16384).
+System-wide memory free percentage: 20%
+vm.swapusage: total = 2048.00M  used = 526.56M  free = 1521.44M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                   113734.
+Pages active:                                 156383.
+Pages inactive:                               288436.
+Pages speculative:                              7306.
+Pages throttled:                                   0.
+Pages wired down:                            1415423.
+Pages purgeable:                               10829.
+"Translation faults":                     1719353134.
+Pages copy-on-write:                        44890871.
+Pages zero filled:                        2555303169.
+Pages reactivated:                         391393107.
+Pages purged:                              329529233.
+File-backed pages:                            111192.
+Anonymous pages:                              340933.
+Pages stored in compressor:                   446083.
+Pages occupied by compressor:                 213876.
+Decompressions:                           2641333377.
+Compressions:                             2976651384.
+Pageins:                                    79412728.
+Pageouts:                                     136156.
+Swapins:                                   566573519.
+Swapouts:                                  621026080.
+Pages tagged:                                 147038.
+Pages tagged resident:                         81713.
+Pages tagged compressed:                       65325.
+Pages tag-storage:                             65536.
+Pages tag-storage holding tags:                 5876.
+Pages tag-storage free:                          102.
+Pages tag-storage non-tag pageable:            59354.
+Pages tag-storage non-tag wired:                  98.
+Bytes of compressed tags:                   10755456.
+Tagged compressions:                        13249279.
+Tagged decompressions:                      11799567.
+1798496056.248034
+The system has 34359738368 (2097152 pages with a page size of 16384).
+System-wide memory free percentage: 17%
+vm.swapusage: total = 2048.00M  used = 526.56M  free = 1521.44M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                    52058.
+Pages active:                                 156879.
+Pages inactive:                               290254.
+Pages speculative:                              7333.
+Pages throttled:                                   0.
+Pages wired down:                            1474866.
+Pages purgeable:                               11072.
+"Translation faults":                     1719358455.
+Pages copy-on-write:                        45015902.
+Pages zero filled:                        2555466581.
+Pages reactivated:                         391393108.
+Pages purged:                              329529233.
+File-backed pages:                            111277.
+Anonymous pages:                              343189.
+Pages stored in compressor:                   445770.
+Pages occupied by compressor:                 213769.
+Decompressions:                           2641333693.
+Compressions:                             2976651384.
+Pageins:                                    79412775.
+Pageouts:                                     136156.
+Swapins:                                   566573519.
+Swapouts:                                  621026080.
+Pages tagged:                                 147201.
+Pages tagged resident:                         81976.
+Pages tagged compressed:                       65225.
+Pages tag-storage:                             65536.
+Pages tag-storage holding tags:                 5876.
+Pages tag-storage free:                           59.
+Pages tag-storage non-tag pageable:            59397.
+Pages tag-storage non-tag wired:                  98.
+Bytes of compressed tags:                   10737216.
+Tagged compressions:                        13249279.
+Tagged decompressions:                      11799664.
+1798496071.267305
+The system has 34359738368 (2097152 pages with a page size of 16384).
+System-wide memory free percentage: 21%
+vm.swapusage: total = 2048.00M  used = 526.56M  free = 1521.44M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                   128417.
+Pages active:                                 154425.
+Pages inactive:                               286423.
+Pages speculative:                              9107.
+Pages throttled:                                   0.
+Pages wired down:                            1413723.
+Pages purgeable:                               11934.
+"Translation faults":                     1719391015.
+Pages copy-on-write:                        45153114.
+Pages zero filled:                        2555652976.
+Pages reactivated:                         391393121.
+Pages purged:                              329529233.
+File-backed pages:                            116059.
+Anonymous pages:                              333896.
+Pages stored in compressor:                   422563.
+Pages occupied by compressor:                 203064.
+Decompressions:                           2641343838.
+Compressions:                             2976651384.
+Pageins:                                    79415153.
+Pageouts:                                     136156.
+Swapins:                                   566573519.
+Swapouts:                                  621026080.
+Pages tagged:                                 147520.
+Pages tagged resident:                         85323.
+Pages tagged compressed:                       62197.
+Pages tag-storage:                             65536.
+Pages tag-storage holding tags:                 5924.
+Pages tag-storage free:                          298.
+Pages tag-storage non-tag pageable:            59158.
+Pages tag-storage non-tag wired:                  98.
+Bytes of compressed tags:                   10114944.
+Tagged compressions:                        13249279.
+Tagged decompressions:                      11802688.
+1798496086.290271
+The system has 34359738368 (2097152 pages with a page size of 16384).
+System-wide memory free percentage: 20%
+vm.swapusage: total = 2048.00M  used = 526.56M  free = 1521.44M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                    66403.
+Pages active:                                 181213.
+Pages inactive:                               316668.
+Pages speculative:                              1175.
+Pages throttled:                                   0.
+Pages wired down:                            1426820.
+Pages purgeable:                               13998.
+"Translation faults":                     1719430648.
+Pages copy-on-write:                        45292210.
+Pages zero filled:                        2555866724.
+Pages reactivated:                         391393130.
+Pages purged:                              329529690.
+File-backed pages:                            132233.
+Anonymous pages:                              366823.
+Pages stored in compressor:                   422059.
+Pages occupied by compressor:                 202880.
+Decompressions:                           2641344368.
+Compressions:                             2976651384.
+Pageins:                                    79438597.
+Pageouts:                                     136156.
+Swapins:                                   566573519.
+Swapouts:                                  621026080.
+Pages tagged:                                 147914.
+Pages tagged resident:                         85736.
+Pages tagged compressed:                       62178.
+Pages tag-storage:                             65536.
+Pages tag-storage holding tags:                 5930.
+Pages tag-storage free:                          207.
+Pages tag-storage non-tag pageable:            59242.
+Pages tag-storage non-tag wired:                  97.
+Bytes of compressed tags:                   10112384.
+Tagged compressions:                        13249279.
+Tagged decompressions:                      11802706.
+1798496101.3147578
+The system has 34359738368 (2097152 pages with a page size of 16384).
+System-wide memory free percentage: 20%
+vm.swapusage: total = 2048.00M  used = 526.56M  free = 1521.44M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                    49763.
+Pages active:                                 183903.
+Pages inactive:                               319494.
+Pages speculative:                              3329.
+Pages throttled:                                   0.
+Pages wired down:                            1437849.
+Pages purgeable:                                8636.
+"Translation faults":                     1719455315.
+Pages copy-on-write:                        45418134.
+Pages zero filled:                        2556001187.
+Pages reactivated:                         391393144.
+Pages purged:                              329529690.
+File-backed pages:                            138071.
+Anonymous pages:                              368655.
+Pages stored in compressor:                   415778.
+Pages occupied by compressor:                 200821.
+Decompressions:                           2641350695.
+Compressions:                             2976651384.
+Pageins:                                    79442222.
+Pageouts:                                     136156.
+Swapins:                                   566573519.
+Swapouts:                                  621026080.
+Pages tagged:                                 147837.
+Pages tagged resident:                         87121.
+Pages tagged compressed:                       60716.
+Pages tag-storage:                             65536.
+Pages tag-storage holding tags:                 5944.
+Pages tag-storage free:                          201.
+Pages tag-storage non-tag pageable:            59244.
+Pages tag-storage non-tag wired:                 100.
+Bytes of compressed tags:                    9825536.
+Tagged compressions:                        13249279.
+Tagged decompressions:                      11804167.
+1798496116.337548
+The system has 34359738368 (2097152 pages with a page size of 16384).
+System-wide memory free percentage: 20%
+vm.swapusage: total = 2048.00M  used = 526.56M  free = 1521.44M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                    58284.
+Pages active:                                 188222.
+Pages inactive:                               321301.
+Pages speculative:                              3445.
+Pages throttled:                                   0.
+Pages wired down:                            1423180.
+Pages purgeable:                                8965.
+"Translation faults":                     1719465911.
+Pages copy-on-write:                        45552303.
+Pages zero filled:                        2556134301.
+Pages reactivated:                         391393147.
+Pages purged:                              329530138.
+File-backed pages:                            140045.
+Anonymous pages:                              372923.
+Pages stored in compressor:                   415501.
+Pages occupied by compressor:                 200708.
+Decompressions:                           2641350984.
+Compressions:                             2976651384.
+Pageins:                                    79442502.
+Pageouts:                                     136156.
+Swapins:                                   566573519.
+Swapouts:                                  621026080.
+Pages tagged:                                 147755.
+Pages tagged resident:                         87051.
+Pages tagged compressed:                       60704.
+Pages tag-storage:                             65536.
+Pages tag-storage holding tags:                 5949.
+Pages tag-storage free:                          168.
+Pages tag-storage non-tag pageable:            59275.
+Pages tag-storage non-tag wired:                  97.
+Bytes of compressed tags:                    9824384.
+Tagged compressions:                        13249279.
+Tagged decompressions:                      11804179.
+1798496131.354742
+The system has 34359738368 (2097152 pages with a page size of 16384).
+System-wide memory free percentage: 21%
+vm.swapusage: total = 2048.00M  used = 526.56M  free = 1521.44M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                    60029.
+Pages active:                                 188051.
+Pages inactive:                               325945.
+Pages speculative:                              3588.
+Pages throttled:                                   0.
+Pages wired down:                            1417376.
+Pages purgeable:                               12614.
+"Translation faults":                     1719482021.
+Pages copy-on-write:                        45699804.
+Pages zero filled:                        2556310924.
+Pages reactivated:                         391393164.
+Pages purged:                              329530142.
+File-backed pages:                            141749.
+Anonymous pages:                              375835.
+Pages stored in compressor:                   414261.
+Pages occupied by compressor:                 200170.
+Decompressions:                           2641352254.
+Compressions:                             2976651384.
+Pageins:                                    79442823.
+Pageouts:                                     136156.
+Swapins:                                   566573519.
+Swapouts:                                  621026080.
+Pages tagged:                                 147823.
+Pages tagged resident:                         87319.
+Pages tagged compressed:                       60504.
+Pages tag-storage:                             65536.
+Pages tag-storage holding tags:                 5951.
+Pages tag-storage free:                          109.
+Pages tag-storage non-tag pageable:            59334.
+Pages tag-storage non-tag wired:                  97.
+Bytes of compressed tags:                    9785472.
+Tagged compressions:                        13249279.
+Tagged decompressions:                      11804377.
+1798496146.376364
+The system has 34359738368 (2097152 pages with a page size of 16384).
+System-wide memory free percentage: 20%
+vm.swapusage: total = 2048.00M  used = 526.56M  free = 1521.44M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                    54074.
+Pages active:                                 183462.
+Pages inactive:                               323831.
+Pages speculative:                               786.
+Pages throttled:                                   0.
+Pages wired down:                            1433448.
+Pages purgeable:                               13724.
+"Translation faults":                     1719498391.
+Pages copy-on-write:                        45837899.
+Pages zero filled:                        2556504427.
+Pages reactivated:                         391393167.
+Pages purged:                              329530597.
+File-backed pages:                            130724.
+Anonymous pages:                              377355.
+Pages stored in compressor:                   412587.
+Pages occupied by compressor:                 199558.
+Decompressions:                           2641353954.
+Compressions:                             2976651384.
+Pageins:                                    79443430.
+Pageouts:                                     136156.
+Swapins:                                   566573519.
+Swapouts:                                  621026080.
+Pages tagged:                                 147799.
+Pages tagged resident:                         87579.
+Pages tagged compressed:                       60220.
+Pages tag-storage:                             65536.
+Pages tag-storage holding tags:                 5950.
+Pages tag-storage free:                          104.
+Pages tag-storage non-tag pageable:            59339.
+Pages tag-storage non-tag wired:                  97.
+Bytes of compressed tags:                    9733184.
+Tagged compressions:                        13249279.
+Tagged decompressions:                      11804660.

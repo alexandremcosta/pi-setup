@@ -1,0 +1,14 @@
+qwen4 original inputs [762, 947] output 192 seconds 18.9 reads ['report.txt'] errors 0 
+qwen4 revision inputs [1127, 1331] output 214 seconds 4.8 reads ['revision.txt'] errors 0 
+qwen4 archive inputs [1540, 6262] output 92 seconds 6.8 reads ['archive.txt'] errors 0 
+qwen4 history inputs [6468] output 225 seconds 3.9 reads [] errors 0 strict True failed []
+qwen4 summary inputs [951, 1088] output 2071 seconds 35.9 reads [] errors 0 
+qwen4 compact inputs [2337] output 476 seconds 9.7 reads [] errors 0 strict True failed []
+qwen4 fresh inputs [1182] output 1823 seconds 30.3 reads [] errors 0 strict False failed ['api']
+muse original inputs [1211, 1402] output 204 seconds 16.4 reads ['report.txt'] errors 0 
+muse revision inputs [1564, 1781] output 249 seconds 8.5 reads ['revision.txt'] errors 0 
+muse archive inputs [2012, 6107] output 83 seconds 16.5 reads ['archive.txt'] errors 0 
+muse history inputs [6280] output 325 seconds 12.4 reads [] errors 0 strict True failed []
+muse summary inputs [1057, 1108] output 1177 seconds 43.4 reads [] errors 0 
+muse compact inputs [2354] output 248 seconds 14.5 reads [] errors 0 strict True failed []
+muse fresh inputs [1601] output 314 seconds 10.8 reads [] errors 0 strict True failed []

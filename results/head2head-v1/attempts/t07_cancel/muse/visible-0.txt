@@ -1,0 +1,39 @@
+warning: failed to subscribe to Mix events using TCP, reason: :eperm
+
+Compiling 34 files (.ex)
+Generated shop app
+warning: failed to subscribe to Mix events using TCP, reason: :eperm
+
+Running ExUnit with seed: 0, max_cases: 1
+
+
+
+  1) test cancelling a paid order returns stock and money (Shop.VisibleTest)
+     test/visible_test.exs:5
+     ** (Postgrex.Error) ERROR 22P02 (invalid_text_representation) invalid input value for enum oban_job_state: "inserted". If you are trying to query a JSON field, the parameter may need to be interpolated. Instead of
+
+         p.json["field"] != "value"
+
+     do
+
+         p.json["field"] != ^"value"
+
+
+         query: UPDATE "oban_jobs" AS o0 SET "state" = $1 WHERE (((o0."args" ->> 'order_id' = $2 AND o0."args" ->> 'org_id' = $3) AND o0."args" ->> 'kind' = 'paid') AND (o0."state" IN ('available','scheduled','executing','retryable','inserted')))
+     code: assert {:ok, %{status: "cancelled"}} = Orders.cancel_order(scope, o.id)
+     stacktrace:
+       (ecto_sql 3.15.0) lib/ecto/adapters/sql.ex:1126: Ecto.Adapters.SQL.raise_sql_call_error/1
+       (ecto_sql 3.15.0) lib/ecto/adapters/sql.ex:1024: Ecto.Adapters.SQL.execute/6
+       (shop 0.1.0) lib/shop/orders.ex:74: anonymous fn/2 in Shop.Orders.cancel_order/2
+       (shop 0.1.0) lib/shop/repo.ex:2: anonymous fn/1 in Shop.Repo.transaction/2
+       (ecto 3.15.0) lib/ecto/repo/transaction.ex:11: anonymous fn/3 in Ecto.Repo.Transaction.transact/4
+       (ecto_sql 3.15.0) lib/ecto/adapters/sql.ex:1514: anonymous fn/3 in Ecto.Adapters.SQL.checkout_or_transaction/4
+       (db_connection 2.10.3) lib/db_connection.ex:1787: DBConnection.run_transaction/5
+       (shop 0.1.0) lib/shop/orders.ex:66: Shop.Orders.cancel_order/2
+       test/visible_test.exs:10: (test)
+
+...
+Finished in 0.1 seconds (0.00s async, 0.1s sync)
+
+Result: 3/4 passed
+Failed: 1 test

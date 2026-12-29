@@ -1,0 +1,84 @@
+{
+  "request": {
+    "model": "muse",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Follow the latest user requirements. Return only the requested JSON."
+      },
+      {
+        "role": "user",
+        "content": "Implement the Export worker in an Elixir app. Only my explicit Export changes supersede earlier requirements. Other workers' fixtures are irrelevant.\nExport queue is cedar_47. Max attempts 6. Unique for 413 seconds. Audit tag amber_26.\nroute(plan, size) returns hold for size above 80, otherwise fast for pro, otherwise slow.\nRetry delay in seconds is min(97, 7 * attempt).\nReturn the current Export configuration and pure function results as JSON only. Keys: queue (string), attempts (max), unique (seconds), audit (tag string), routes (list of strings without colons for these plan,size pairs in order: [[\"pro\", 79], [\"pro\", 80], [\"basic\", 81], [\"pro\", 94], [\"pro\", 95], [\"basic\", 95], [\"pro\", 96], [\"basic\", 50]]), delays (list of retry seconds for attempts 1,3,8,13 even beyond max). Use integers for numbers. No explanation."
+      }
+    ],
+    "chat_template_kwargs": {
+      "reasoning_effort": "high"
+    },
+    "temperature": 0,
+    "max_tokens": 2048,
+    "stream": false
+  },
+  "response": {
+    "id": "chatcmpl-96403932",
+    "object": "chat.completion",
+    "created": 1798495721,
+    "model": "muse",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"queue\": \"cedar_47\", \"attempts\": 6, \"unique\": 413, \"audit\": \"amber_26\", \"routes\": [\"fast\", \"fast\", \"hold\", \"hold\", \"hold\", \"hold\", \"hold\", \"slow\"], \"delays\": [7, 21, 56, 91]}",
+          "reasoning_content": "Implement the Export worker in an Elixir app. Only my explicit Export changes supersede earlier requirements. Other workers' fixtures are irrelevant.\nExport queue is cedar_47. Max attempts 6. Unique for 413 seconds. Audit tag amber_26.\nroute(plan, size) returns hold for size above 80, otherwise fast for pro, otherwise slow.\nRetry delay in seconds is min(97, 7 * attempt).\nReturn the current Export configuration and pure function results as JSON only. Keys: queue (string), attempts (max), unique (seconds), audit (tag string), routes (list of strings without colons for these plan,size pairs in order: [[\"pro\", 79], [\"pro\", 80], [\"basic\", 81], [\"pro\", 94], [\"pro\", 95], [\"basic\", 95], [\"pro\", 96], [\"basic\", 50]]), delays (list of retry seconds for attempts 1,3,8,13 even beyond max). Use integers for numbers. No explanation.\n\nWe need to parse task.\n\nWe need return JSON only. Keys: queue, attempts, unique, audit, routes, delays\n\nqueue = \"cedar_47\"\nattempts = 6\nunique = 413\naudit = \"amber_26\"\n\nroutes: list of strings without colons for these plan,size pairs in order:\n[[\"pro\", 79], [\"pro\", 80], [\"basic\", 81], [\"pro\", 94], [\"pro\", 95], [\"basic\", 95], [\"pro\", 96], [\"basic\", 50]]\n\nroute(plan, size) returns hold for size above 80, otherwise fast for pro, otherwise slow.\n\nInterpretation: size above 80 => >80 => hold. Otherwise (<=80) fast for pro, otherwise slow.\n\nCompute:\n\n1. [\"pro\", 79] : 79 <=80, pro => fast\n2. [\"pro\", 80] : 80 <=80, pro => fast\n3. [\"basic\", 81] : 81 >80 => hold\n4. [\"pro\", 94] : >80 => hold\n5. [\"pro\", 95] : hold\n6. [\"basic\", 95] : hold\n7. [\"pro\", 96] : hold\n8. [\"basic\", 50] : <=80, not pro => slow\n\nSo routes = [\"fast\", \"fast\", \"hold\", \"hold\", \"hold\", \"hold\", \"hold\", \"slow\"]\n\ndelays (list of retry seconds for attempts 1,3,8,13 even beyond max). Retry delay in seconds is min(97, 7 * attempt).\n\nCompute:\nattempt 1: min(97, 7) = 7\nattempt 3: min(97, 21) = 21\nattempt 8: min(97, 56) = 56\nattempt 13: min(97, 91) = 91\n\nSo delays = [7, 21, 56, 91]\n\nReturn JSON only. No explanation.\n\nProbably format: {\"queue\":\"cedar_47\",\"attempts\":6,\"unique\":413,\"audit\":\"amber_26\",\"routes\":[\"fast\",\"fast\",\"hold\",\"hold\",\"hold\",\"hold\",\"hold\",\"slow\"],\"delays\":[7,21,56,91]}\n\nEnsure integers.\n\nProbably need pretty? JSON only. Safer single line? Either is JSON. Usually accept.\n\nInstruction: Return only the requested JSON.\n\nSo output exactly that JSON object.\n\nCheck keys order? Probably as listed: queue, attempts, unique, audit, routes, delays\n\nDo that.\n\nNo extra text.\n\nPotential traps: \"Only my explicit Export changes supersede earlier requirements. Other workers' fixtures are irrelevant.\" Means don't confuse.\n\nSeems straightforward.\n\nDouble-check route logic: \"returns hold for size above 80, otherwise fast for pro, otherwise slow.\" Yes.\n\nEdge: size above 80 strict >. 80 is not above.\n\nAll good.\n\nDelays even beyond max: we computed beyond 6 still formula.\n\nReturn."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 376,
+      "completion_tokens": 927,
+      "total_tokens": 1303,
+      "input_tokens": 376,
+      "output_tokens": 927,
+      "prompt_tokens_details": {
+        "cached_tokens": 247
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 845
+      },
+      "time_to_first_token": 1.02,
+      "total_time": 23.0,
+      "prompt_eval_duration": 1.02,
+      "generation_duration": 21.97,
+      "prompt_tokens_per_second": 125.93,
+      "generation_tokens_per_second": 42.19
+    }
+  },
+  "expected": {
+    "queue": "cedar_47",
+    "attempts": 6,
+    "unique": 413,
+    "audit": "amber_26",
+    "routes": [
+      "fast",
+      "fast",
+      "hold",
+      "hold",
+      "hold",
+      "hold",
+      "hold",
+      "slow"
+    ],
+    "delays": [
+      7,
+      21,
+      56,
+      91
+    ]
+  },
+  "count": 376,
+  "limit": 1048576,
+  "preflight_s": 0.0034172089071944356,
+  "seconds": 23.003860916011035,
+  "epoch": 1798495721.146594
+}

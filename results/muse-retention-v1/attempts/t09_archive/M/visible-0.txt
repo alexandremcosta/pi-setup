@@ -1,0 +1,24 @@
+warning: failed to subscribe to Mix events using TCP, reason: :eperm
+
+Compiling 35 files (.ex)
+Generated shop app
+** (SyntaxError) invalid syntax found on priv/repo/migrations/20260102000000_add_archived_at.exs:3:56:
+    error: unexpected expression after keyword list. Keyword lists must always come as the last argument. Therefore, this is not allowed:
+
+        function_call(1, some: :option, 2)
+
+    Instead, wrap the keyword in brackets:
+
+        function_call(1, [some: :option], 2)
+
+    Syntax error after: ','
+    │
+  3 │   def up, do: alter table(:products), add: :archived_at, :utc_datetime_usec
+    │                                                        ^
+    │
+    └─ priv/repo/migrations/20260102000000_add_archived_at.exs:3:56
+    (ecto_sql 3.15.0) lib/ecto/migrator.ex:762: Ecto.Migrator.load_migration!/1
+    (elixir 1.20.0) lib/enum.ex:1725: Enum."-map/2-lists^map/1-1-"/2
+    (elixir 1.20.0) lib/enum.ex:1725: Enum."-map/2-lists^map/1-1-"/2
+    (ecto_sql 3.15.0) lib/ecto/migrator.ex:485: Ecto.Migrator.run/4
+    (ecto_sql 3.15.0) lib/ecto/migrator.ex:169: Ecto.Migrator.with_repo/3

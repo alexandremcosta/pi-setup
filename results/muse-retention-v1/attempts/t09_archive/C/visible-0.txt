@@ -1,0 +1,118 @@
+warning: failed to subscribe to Mix events using TCP, reason: :eperm
+
+Compiling 35 files (.ex)
+    warning: incompatible types given to DateTime.truncate/2:
+
+        DateTime.truncate(DateTime.utc_now(), :usec)
+
+    given types:
+
+        dynamic(%DateTime{}), :usec
+
+    but expected one of:
+
+        #1
+        %DateTime{}, :microsecond or :millisecond or :second
+
+        #2
+        (
+          %{
+            ...,
+            day: term(),
+            hour: term(),
+            microsecond: term(),
+            minute: term(),
+            month: term(),
+            second: term(),
+            std_offset: term(),
+            time_zone: term(),
+            utc_offset: term(),
+            year: term(),
+            zone_abbr: term()
+          } and not %DateTime{},
+          term()
+        )
+
+    type warning found at:
+    │
+ 77 │         archived_at = if archive?, do: DateTime.utc_now() |> DateTime.truncate(:usec), else: nil
+    │                                                                       ~
+    │
+    └─ lib/shop/catalog.ex:77:71: Shop.Catalog.toggle_archived/3
+
+Generated shop app
+warning: failed to subscribe to Mix events using TCP, reason: :eperm
+
+    warning: incompatible types given to DateTime.truncate/2:
+
+        DateTime.truncate(DateTime.utc_now(), :usec)
+
+    given types:
+
+        dynamic(%DateTime{}), :usec
+
+    but expected one of:
+
+        #1
+        %DateTime{}, :microsecond or :millisecond or :second
+
+        #2
+        (
+          %{
+            ...,
+            day: term(),
+            hour: term(),
+            microsecond: term(),
+            minute: term(),
+            month: term(),
+            second: term(),
+            std_offset: term(),
+            time_zone: term(),
+            utc_offset: term(),
+            year: term(),
+            zone_abbr: term()
+          } and not %DateTime{},
+          term()
+        )
+
+    type warning found at:
+    │
+ 77 │         archived_at = if archive?, do: DateTime.utc_now() |> DateTime.truncate(:usec), else: nil
+    │                                                                       ~
+    │
+    └─ lib/shop/catalog.ex:77:71: Shop.Catalog.toggle_archived/3
+
+Running ExUnit with seed: 0, max_cases: 1
+
+
+
+  1) test an archived product is hidden and cannot be ordered (Shop.VisibleTest)
+     test/visible_test.exs:5
+     ** (FunctionClauseError) no function clause matching in Calendar.truncate/2
+
+     The following arguments were given to Calendar.truncate/2:
+
+         # 1
+         {797690, 6}
+
+         # 2
+         :usec
+
+     Attempted function clauses (showing 3 out of 3):
+
+         def truncate(microsecond_tuple, -:microsecond-)
+         def truncate({microsecond, precision}, -:millisecond-)
+         def truncate(_, -:second-)
+
+     code: assert {:ok, _} = Catalog.archive_product(scope, p.id)
+     stacktrace:
+       (elixir 1.20.0) lib/calendar.ex:435: Calendar.truncate/2
+       (elixir 1.20.0) lib/calendar/datetime.ex:1929: DateTime.truncate/2
+       (shop 0.1.0) lib/shop/catalog.ex:77: Shop.Catalog.toggle_archived/3
+       test/visible_test.exs:8: (test)
+
+...
+Finished in 0.1 seconds (0.00s async, 0.1s sync)
+
+Result: 3/4 passed
+Failed: 1 test

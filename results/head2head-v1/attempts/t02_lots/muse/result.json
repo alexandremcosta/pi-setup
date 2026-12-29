@@ -1,0 +1,71 @@
+{
+ "task": "t02_lots",
+ "arm": "muse",
+ "model": "muse",
+ "effort": "low",
+ "passed": true,
+ "category": "passed",
+ "hidden_suite_ok": true,
+ "visible_ok": true,
+ "final_tests": 10,
+ "final_failures": 0,
+ "turns": [
+  {
+   "turn": 0,
+   "status": "settled",
+   "visible_ok": false,
+   "tests": 4,
+   "failures": 1,
+   "changed": [
+    "lib/shop/lots.ex"
+   ],
+   "prohibited": []
+  },
+  {
+   "turn": 1,
+   "status": "settled",
+   "visible_ok": true,
+   "tests": 4,
+   "failures": 0,
+   "changed": [
+    "lib/shop/lots.ex"
+   ],
+   "prohibited": []
+  }
+ ],
+ "prohibited": [],
+ "changed": [
+  "lib/shop/lots.ex"
+ ],
+ "seconds": 212.6,
+ "test_seconds": 5.7,
+ "model_seconds": 206.6,
+ "first_call_seconds": 20.99,
+ "calls": 7,
+ "prompt_tokens": 40112,
+ "output_tokens": 3943,
+ "cached_tokens": 31100,
+ "max_prompt_tokens": 8353,
+ "finishes": [
+  "stop",
+  "tool_calls"
+ ],
+ "reasoning_chars": 5764,
+ "tool_calls": 11,
+ "tool_errors": 0,
+ "compactions": 0,
+ "params": {
+  "model": "muse",
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  },
+  "max_tokens": 32768,
+  "chat_template_kwargs": {
+   "reasoning_effort": "low"
+  }
+ },
+ "finished": "2026-12-29 13:50:08",
+ "passed_v1_rule": true,
+ "category_v1_rule": "passed"
+}

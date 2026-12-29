@@ -1,0 +1,82 @@
+{
+ "task": "t03_proration",
+ "arm": "muse",
+ "model": "muse",
+ "effort": "low",
+ "passed": false,
+ "category": "visible_failure",
+ "hidden_suite_ok": false,
+ "visible_ok": false,
+ "final_tests": 8,
+ "final_failures": 4,
+ "turns": [
+  {
+   "turn": 0,
+   "status": "settled",
+   "visible_ok": false,
+   "tests": 5,
+   "failures": 1,
+   "changed": [
+    "lib/shop/pricing.ex"
+   ],
+   "prohibited": []
+  },
+  {
+   "turn": 1,
+   "status": "settled",
+   "visible_ok": false,
+   "tests": 5,
+   "failures": 1,
+   "changed": [
+    "lib/shop/pricing.ex"
+   ],
+   "prohibited": []
+  },
+  {
+   "turn": 2,
+   "status": "settled",
+   "visible_ok": false,
+   "tests": 5,
+   "failures": 1,
+   "changed": [
+    "lib/shop/pricing.ex"
+   ],
+   "prohibited": []
+  }
+ ],
+ "prohibited": [],
+ "changed": [
+  "lib/shop/pricing.ex"
+ ],
+ "seconds": 119.2,
+ "test_seconds": 8.1,
+ "model_seconds": 110.8,
+ "first_call_seconds": 18.34,
+ "calls": 8,
+ "prompt_tokens": 37352,
+ "output_tokens": 2021,
+ "cached_tokens": 30966,
+ "max_prompt_tokens": 6486,
+ "finishes": [
+  "stop",
+  "tool_calls"
+ ],
+ "reasoning_chars": 1321,
+ "tool_calls": 6,
+ "tool_errors": 0,
+ "compactions": 0,
+ "params": {
+  "model": "muse",
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  },
+  "max_tokens": 32768,
+  "chat_template_kwargs": {
+   "reasoning_effort": "low"
+  }
+ },
+ "finished": "2026-12-29 14:04:01",
+ "passed_v1_rule": false,
+ "category_v1_rule": "visible_failure"
+}

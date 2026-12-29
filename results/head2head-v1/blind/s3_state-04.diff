@@ -1,0 +1,17 @@
+--- a/lib/shop/orders/state.ex
++++ b/lib/shop/orders/state.ex
+@@ -10,4 +10,14 @@
+ 
+   def statuses, do: ~w(pending paid shipped cancelled)
+   def allowed?(from, to), do: to in Map.get(@transitions, from, [])
++
++  @doc """
++  Statuses an order may move to from `status`. Empty list for unknown statuses.
++  """
++  def next(status), do: Map.get(@transitions, status, [])
++
++  @doc """
++  True only for a known status that cannot move anywhere.
++  """
++  def terminal?(status), do: Map.has_key?(@transitions, status) and next(status) == []
+ end

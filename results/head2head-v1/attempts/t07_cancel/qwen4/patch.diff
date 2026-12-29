@@ -1,0 +1,220 @@
+--- a/lib/shop/billing.ex
++++ b/lib/shop/billing.ex
+@@ -8,6 +8,25 @@
+     Ledger.post!(order.org_id, order.id, "capture", order.total_cents)
+   end
+ 
++  @doc """
++  Refunds a captured payment: the payment is marked `refunded` and the ledger
++  records the reversal. Refunding twice does nothing the second time.
++  """
++  def refund!(order) do
++    case payment_for(order.org_id, order.id) do
++      nil ->
++        nil
++
++      %{status: "refunded"} = payment ->
++        payment
++
++      payment ->
++        updated = payment |> Ecto.Changeset.change(status: "refunded") |> Repo.update!()
++        Ledger.post!(order.org_id, order.id, "refund", updated.amount_cents)
++        updated
++    end
++  end
++
+   def payment_for(org_id, order_id),
+     do: Repo.get_by(Payment, org_id: org_id, order_id: order_id)
+ end
+--- a/lib/shop/billing/ledger.ex
++++ b/lib/shop/billing/ledger.ex
+@@ -12,8 +12,11 @@
+   alias Shop.Repo
+   alias Shop.Billing.LedgerEntry
+ 
+-  def post!(org_id, order_id, kind, cash_cents) do
+-    for {account, amount} <- [{"cash", cash_cents}, {"revenue", -cash_cents}] do
++  def post!(org_id, order_id, kind, amount_cents) do
++    # A refund moves money the other way: cash out, revenue back.
++    sign = if kind == "refund", do: -1, else: 1
++
++    for {account, amount} <- [{"cash", sign * amount_cents}, {"revenue", -sign * amount_cents}] do
+       Repo.insert!(%LedgerEntry{
+         org_id: org_id,
+         order_id: order_id,
+--- a/lib/shop/inventory.ex
++++ b/lib/shop/inventory.ex
+@@ -43,6 +43,21 @@
+     end)
+   end
+ 
++  @doc """
++  Gives back stock an order had reserved but will never ship (a cancelled order).
++  `on_hand` is untouched: the units were never physically moved.
++  """
++  def release!(org_id, order_id, lines) do
++    lines
++    |> Enum.sort_by(& &1.product_id)
++    |> Enum.each(fn line ->
++      from(s in StockItem, where: s.org_id == ^org_id and s.product_id == ^line.product_id)
++      |> Repo.update_all(inc: [reserved: -line.quantity])
++
++      record!(org_id, line.product_id, order_id, "released", line.quantity)
++    end)
++  end
++
+   def ship!(org_id, order_id, lines) do
+     lines
+     |> Enum.sort_by(& &1.product_id)
+--- a/lib/shop/orders.ex
++++ b/lib/shop/orders.ex
+@@ -68,6 +68,52 @@
+     end)
+   end
+ 
++  @doc """
++  Cancels an order. Pending and paid orders can be cancelled: the stock the order
++  reserved is given back and, when it was paid, the money is refunded. Cancelling
++  an order that is already cancelled changes nothing at all. Shipped orders cannot
++  be cancelled.
++  """
++  def cancel_order(%Scope{} = scope, id) do
++    case Repo.transaction(fn -> cancel_transaction(scope, id) end) do
++      {:ok, {:ok, order}} -> publish({:ok, order}, :order_updated)
++      {:ok, {:noop, order}} -> {:ok, order}
++      {:error, reason} -> {:error, reason}
++    end
++  end
++
++  @doc "Whether the caller may cancel this order right now."
++  def can_cancel?(%Scope{} = scope, %Order{} = order) do
++    Scope.can_manage?(scope, order) and State.allowed?(order.status, "cancelled")
++  end
++
++  defp cancel_transaction(scope, id) do
++    order = lock_order!(scope, id)
++    unless Scope.can_manage?(scope, order), do: Repo.rollback(:forbidden)
++
++    cond do
++      order.status == "cancelled" ->
++        {:noop, order}
++
++      State.allowed?(order.status, "cancelled") ->
++        {:ok, cancel!(scope, order)}
++
++      true ->
++        Repo.rollback(:invalid_state)
++    end
++  end
++
++  defp cancel!(scope, order) do
++    Inventory.release!(order.org_id, order.id, order.line_items)
++    if order.status == "paid", do: Billing.refund!(order)
++
++    updated = order |> Ecto.Changeset.change(status: "cancelled") |> Repo.update!()
++    NotifyWorker.enqueue!(order, "cancelled")
++    Audit.log!(scope, "order.cancelled", "order", order.id)
++    NotifyWorker.cancel_pending!(order, "paid")
++    updated
++  end
++
+   defp transition(scope, id, to, action, effect) do
+     result =
+       Repo.transaction(fn ->
+--- a/lib/shop/workers/notify_worker.ex
++++ b/lib/shop/workers/notify_worker.ex
+@@ -16,6 +16,21 @@
+     |> Oban.insert!()
+   end
+ 
++  @doc """
++  Cancels jobs for `kind` that are still waiting, so a notice that no longer
++  applies to the order is never delivered. Must run inside the transaction that
++  makes the notice stale.
++  """
++  def cancel_pending!(order, kind) do
++    Repo.query!(
++      "update oban_jobs set state = 'cancelled' " <>
++        "where state in ('available', 'retryable') and args->>'order_id' = $1 and args->>'kind' = $2",
++      [to_string(order.id), kind]
++    )
++
++    :ok
++  end
++
+   @impl Oban.Worker
+   def perform(%Oban.Job{args: %{"org_id" => org_id, "order_id" => order_id, "kind" => kind}}) do
+     case Repo.get_by(Order, id: order_id, org_id: org_id) do
+@@ -23,8 +38,18 @@
+         {:cancel, :not_found}
+ 
+       order ->
+-        {:ok, _} = Notifications.deliver(org_id, order.user_id, order.id, kind)
+-        :ok
++        if deliverable?(order, kind) do
++          {:ok, _} = Notifications.deliver(org_id, order.user_id, order.id, kind)
++          :ok
++        else
++          # The notice no longer applies: the job is done, nothing is delivered.
++          :ok
++        end
+     end
+   end
++
++  # A cancelled order never receives a notice that no longer applies to it: the
++  # "payment received" notice is dropped once the order has been cancelled.
++  defp deliverable?(%{status: "cancelled"}, "paid"), do: false
++  defp deliverable?(_order, _kind), do: true
+ end
+--- a/lib/shop_web/live/orders_live.ex
++++ b/lib/shop_web/live/orders_live.ex
+@@ -4,24 +4,46 @@
+ 
+   @impl true
+   def mount(_params, _session, socket) do
+-    {:ok, assign(socket, :orders, Orders.list_orders(socket.assigns.scope))}
++    {:ok,
++     socket
++     |> assign(:orders, Orders.list_orders(socket.assigns.scope))
++     |> assign(:flash_error, nil)}
+   end
+ 
+   @impl true
+   def handle_event("pay", %{"id" => id}, socket) do
+-    case Orders.pay_order(socket.assigns.scope, String.to_integer(id)) do
+-      {:ok, _} -> {:noreply, assign(socket, :orders, Orders.list_orders(socket.assigns.scope))}
++    case Orders.pay_order(socket.assigns.scope, parse_id(id)) do
++      {:ok, _} -> {:noreply, reload(socket)}
+       {:error, _} -> {:noreply, socket}
+     end
+   end
+ 
+   @impl true
++  def handle_event("cancel", %{"id" => id}, socket) do
++    case Orders.cancel_order(socket.assigns.scope, parse_id(id)) do
++      {:ok, _} -> {:noreply, reload(socket)}
++      {:error, _} -> {:noreply, assign(socket, :flash_error, "Could not cancel the order.")}
++    end
++  end
++
++  defp parse_id(id) when is_binary(id), do: String.to_integer(id)
++  defp parse_id(id), do: id
++
++  defp reload(socket) do
++    socket
++    |> assign(:orders, Orders.list_orders(socket.assigns.scope))
++    |> assign(:flash_error, nil)
++  end
++
++  @impl true
+   def render(assigns) do
+     ~H"""
++    <div id="flash-error" :if={@flash_error}>{@flash_error}</div>
+     <ul id="orders">
+       <li :for={order <- @orders} id={"orders-#{order.id}"}>
+         #{order.id} {order.status} {Money.format(order.total_cents)}
+         <button :if={order.status == "pending"} id={"pay-#{order.id}"} phx-click="pay" phx-value-id={order.id}>Pay</button>
++        <button :if={Orders.can_cancel?(@scope, order)} id={"cancel-#{order.id}"} phx-click="cancel" phx-value-id={order.id}>Cancel</button>
+       </li>
+     </ul>
+     """

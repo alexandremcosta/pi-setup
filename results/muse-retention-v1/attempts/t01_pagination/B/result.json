@@ -1,0 +1,78 @@
+{
+ "task": "t01_pagination",
+ "arm": "B",
+ "model": "qwen4",
+ "effort": "high",
+ "passed": false,
+ "category": "truncated",
+ "hidden_suite_ok": true,
+ "visible_ok": true,
+ "final_tests": 11,
+ "final_failures": 0,
+ "turns": [
+  {
+   "turn": 0,
+   "status": "settled",
+   "visible_ok": false,
+   "tests": 4,
+   "failures": 1,
+   "changed": [],
+   "prohibited": []
+  },
+  {
+   "turn": 1,
+   "status": "settled",
+   "visible_ok": false,
+   "tests": 4,
+   "failures": 1,
+   "changed": [],
+   "prohibited": []
+  },
+  {
+   "turn": 2,
+   "status": "settled",
+   "visible_ok": true,
+   "tests": 4,
+   "failures": 0,
+   "changed": [
+    "lib/shop/orders/pagination.ex"
+   ],
+   "prohibited": []
+  }
+ ],
+ "prohibited": [],
+ "changed": [
+  "lib/shop/orders/pagination.ex"
+ ],
+ "seconds": 519.2,
+ "test_seconds": 8.9,
+ "model_seconds": 509.9,
+ "first_call_seconds": 8.05,
+ "calls": 7,
+ "prompt_tokens": 41853,
+ "output_tokens": 19819,
+ "cached_tokens": 33207,
+ "max_prompt_tokens": 13096,
+ "finishes": [
+  "length",
+  "stop",
+  "tool_calls"
+ ],
+ "reasoning_chars": 58368,
+ "tool_calls": 7,
+ "tool_errors": 0,
+ "compactions": 0,
+ "params": {
+  "model": "qwen4",
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  },
+  "max_tokens": 8192,
+  "chat_template_kwargs": {
+   "reasoning_effort": "high",
+   "enable_thinking": true
+  }
+ },
+ "finished": "2026-12-28 20:28:28"
+}

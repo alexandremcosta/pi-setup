@@ -1,0 +1,62 @@
+Implement expiry-based lot picking in `Shop.Lots`. The tables and schemas exist; the current functions are wrong.
+
+`Shop.Lots.allocate(scope, order_id, lines, opts \\ [])` where `lines` is `[{product_id, quantity}]`
+- The order must belong to the caller's organization, else `{:error, :not_found}`. Only lots of that organization are used.
+- Every quantity must be a positive integer and `lines` non-empty, else `{:error, :invalid_quantity}`. A product listed several times needs the sum.
+- A lot is usable when `expires_on` is nil or `expires_on >= today`; `today` is `opts[:today]`, default `Date.utc_today()`.
+- Take from usable lots with the earliest `expires_on` first, lots without expiry last, ties by lower lot id.
+- All or nothing: if any product cannot be covered, return `{:error, :out_of_stock}` and change nothing.
+- On success decrease `remaining`, record allocations and return `{:ok, allocations}`: maps (or structs) with `:product_id`, `:lot_id`, `:quantity`, one per lot used, ordered by `product_id`, then pick order.
+- If the order already has allocations, return them again (same order) and change nothing, whatever `lines` says. This also holds for concurrent calls.
+- Concurrent calls never take more from a lot than it has, and never deadlock.
+
+`Shop.Lots.release(scope, order_id)` returns every allocated unit to the lot it came from and removes the order's allocations. Returns `{:ok, units_returned}`; a second call returns `{:ok, 0}`. Unknown or foreign order: `{:error, :not_found}`. Afterwards the order can be allocated again.
+
+You are working in an Elixir project (Phoenix LiveView, Ecto, PostgreSQL, Oban). Your tools are read, edit and write; you cannot run commands. The tests are run for you after you finish, and you get the output if they fail. Do not modify anything under test/ or config/, or mix.exs. Make the change in lib/ and, if needed, priv/.
+
+Project files:
+config/config.exs
+lib/shop/accounts/organization.ex
+lib/shop/accounts/user.ex
+lib/shop/application.ex
+lib/shop/audit.ex
+lib/shop/audit/entry.ex
+lib/shop/billing.ex
+lib/shop/billing/ledger.ex
+lib/shop/billing/ledger_entry.ex
+lib/shop/billing/payment.ex
+lib/shop/catalog.ex
+lib/shop/catalog/product.ex
+lib/shop/events.ex
+lib/shop/inventory.ex
+lib/shop/inventory/movement.ex
+lib/shop/inventory/stock_item.ex
+lib/shop/lots.ex
+lib/shop/lots/allocation.ex
+lib/shop/lots/lot.ex
+lib/shop/money.ex
+lib/shop/notifications.ex
+lib/shop/notifications/notification.ex
+lib/shop/orders.ex
+lib/shop/orders/line_item.ex
+lib/shop/orders/order.ex
+lib/shop/orders/state.ex
+lib/shop/repo.ex
+lib/shop/reports.ex
+lib/shop/scope.ex
+lib/shop/workers/notify_worker.ex
+lib/shop_web/auth.ex
+lib/shop_web/endpoint.ex
+lib/shop_web/live/catalog_live.ex
+lib/shop_web/live/orders_live.ex
+lib/shop_web/router.ex
+mix.exs
+mix.lock
+priv/repo/migrations/20260101000000_init.exs
+priv/repo/migrations/20260102000000_lots.exs
+test/regression_test.exs
+test/support/conn_case.ex
+test/support/data_case.ex
+test/support/fixtures.ex
+test/test_helper.exs
+test/visible_test.exs

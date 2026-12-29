@@ -1,0 +1,30 @@
+warning: failed to subscribe to Mix events using TCP, reason: :eperm
+
+Compiling 35 files (.ex)
+Generated shop app
+warning: failed to subscribe to Mix events using TCP, reason: :eperm
+
+Running ExUnit with seed: 0, max_cases: 1
+
+........
+
+  1) test open catalog page follows changes and search (Shop.HiddenTest)
+     test/hidden_test.exs:78
+     ** (ArgumentError) no "500" html template defined for ShopWeb.ErrorView  (the module does not exist)
+     code: {:ok, view, _} = live(log_in(s), "/catalog")
+     stacktrace:
+       (phoenix_template 1.1.0) lib/phoenix/template.ex:274: Phoenix.Template.render_with_fallback/4
+       (phoenix_template 1.1.0) lib/phoenix/template.ex:152: Phoenix.Template.render_to_iodata/4
+       (phoenix 1.8.19) lib/phoenix/controller.ex:1010: anonymous fn/5 in Phoenix.Controller.template_render_to_iodata/4
+       (telemetry 1.4.3) /Users/alex/Code/pi-setup/retention/base/deps/telemetry/src/telemetry.erl:377: :telemetry.span/3
+       (phoenix 1.8.19) lib/phoenix/controller.ex:976: Phoenix.Controller.render_and_send/4
+       (phoenix 1.8.19) lib/phoenix/endpoint/render_errors.ex:85: Phoenix.Endpoint.RenderErrors.instrument_render_and_send/5
+       (phoenix 1.8.19) lib/phoenix/endpoint/render_errors.ex:62: Phoenix.Endpoint.RenderErrors.__catch__/5
+       (phoenix 1.8.19) lib/phoenix/test/conn_test.ex:225: Phoenix.ConnTest.dispatch/5
+       test/hidden_test.exs:79: (test)
+
+
+Finished in 0.3 seconds (0.00s async, 0.3s sync)
+
+Result: 8/9 passed
+Failed: 1 test

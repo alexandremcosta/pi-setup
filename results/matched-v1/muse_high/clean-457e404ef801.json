@@ -1,0 +1,84 @@
+{
+  "request": {
+    "model": "muse",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Follow the latest user requirements. Return only the requested JSON."
+      },
+      {
+        "role": "user",
+        "content": "Export queue cedar_47. Max attempts 4. Unique for 307 seconds. Audit tag amber_26.\nroute(plan,size) returns hold at or above 95, otherwise fast for pro, otherwise slow.\nRetry delay in seconds is min(79, 11 * attempt).\nReturn the current Export configuration and pure function results as JSON only. Keys: queue (string), attempts (max), unique (seconds), audit (tag string), routes (list of strings without colons for these plan,size pairs in order: [[\"pro\", 79], [\"pro\", 80], [\"basic\", 81], [\"pro\", 94], [\"pro\", 95], [\"basic\", 95], [\"pro\", 96], [\"basic\", 50]]), delays (list of retry seconds for attempts 1,3,8,13 even beyond max). Use integers for numbers. No explanation."
+      }
+    ],
+    "chat_template_kwargs": {
+      "reasoning_effort": "high"
+    },
+    "temperature": 0,
+    "max_tokens": 2048,
+    "stream": false
+  },
+  "response": {
+    "id": "chatcmpl-5d873aaa",
+    "object": "chat.completion",
+    "created": 1798496159,
+    "model": "muse",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"queue\": \"cedar_47\", \"attempts\": 4, \"unique\": 307, \"audit\": \"amber_26\", \"routes\": [\"fast\", \"fast\", \"slow\", \"fast\", \"hold\", \"hold\", \"hold\", \"slow\"], \"delays\": [11, 33, 79, 79]}",
+          "reasoning_content": "Export queue cedar_47. Max attempts 4. Unique for 307 seconds. Audit tag amber_26.\nroute(plan,size) returns hold at or above 95, otherwise fast for pro, otherwise slow.\nRetry delay in seconds is min(79, 11 * attempt).\nReturn the current Export configuration and pure function results as JSON only. Keys: queue (string), attempts (max), unique (seconds), audit (tag string), routes (list of strings without colons for these plan,size pairs in order: [[\"pro\", 79], [\"pro\", 80], [\"basic\", 81], [\"pro\", 94], [\"pro\", 95], [\"basic\", 95], [\"pro\", 96], [\"basic\", 50]]), delays (list of retry seconds for attempts 1,3,8,13 even beyond max). Use integers for numbers. No explanation.\n\nWe need to parse task.\n\nExport queue cedar_47. Max attempts 4. Unique for 307 seconds. Audit tag amber_26.\nroute(plan,size) returns hold at or above 95, otherwise fast for pro, otherwise slow.\nRetry delay in seconds is min(79, 11 * attempt).\nReturn the current Export configuration and pure function results as JSON only. Keys: queue (string), attempts (max), unique (seconds), audit (tag string), routes (list of strings without colons for these plan,size pairs in order: [[\"pro\", 79], [\"pro\", 80], [\"basic\", 81], [\"pro\", 94], [\"pro\", 95], [\"basic\", 95], [\"pro\", 96], [\"basic\", 50]]), delays (list of retry seconds for attempts 1,3,8,13 even beyond max). Use integers for numbers. No explanation.\n\nWe need compute routes:\n\nPairs:\n[\"pro\", 79] -> size <95, plan pro => fast\n[\"pro\", 80] -> fast\n[\"basic\", 81] -> slow (not pro)\n[\"pro\", 94] -> fast\n[\"pro\", 95] -> hold (>=95)\n[\"basic\", 95] -> hold\n[\"pro\", 96] -> hold\n[\"basic\", 50] -> slow\n\nSo routes = [\"fast\",\"fast\",\"slow\",\"fast\",\"hold\",\"hold\",\"hold\",\"slow\"]\n\nDelays: min(79, 11*attempt) for attempts 1,3,8,13\n1: 11\n3: 33\n8: 88 -> min 79 => 79\n13: 143 -> 79\n\nSo delays = [11,33,79,79]\n\nKeys: queue, attempts, unique, audit, routes, delays\n\nqueue: \"cedar_47\"\nattempts: 4\nunique: 307\naudit: \"amber_26\"\n\nReturn JSON only. No explanation.\n\nProbably format:\n\n{\"queue\": \"cedar_47\", \"attempts\": 4, \"unique\": 307, \"audit\": \"amber_26\", \"routes\": [\"fast\", \"fast\", \"slow\", \"fast\", \"hold\", \"hold\", \"hold\", \"slow\"], \"delays\": [11, 33, 79, 79]}\n\nEnsure integers.\n\nNo extra text.\n\nProbably need to follow system? The instruction: Return only the requested JSON.\n\nThus output that.\n\nCheck any nuance: \"list of strings without colons\" Means just fast etc not \"route: fast\". Good.\n\nMake sure order keys as listed? Probably queue, attempts, unique, audit, routes, delays. Use that order.\n\nReturn JSON only.\n\nProbably no trailing newline? Acceptable.\n\nProceed."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 347,
+      "completion_tokens": 843,
+      "total_tokens": 1190,
+      "input_tokens": 347,
+      "output_tokens": 843,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 761
+      },
+      "time_to_first_token": 1.75,
+      "total_time": 24.98,
+      "prompt_eval_duration": 1.75,
+      "generation_duration": 23.23,
+      "prompt_tokens_per_second": 198.54,
+      "generation_tokens_per_second": 36.29
+    }
+  },
+  "expected": {
+    "queue": "cedar_47",
+    "attempts": 4,
+    "unique": 307,
+    "audit": "amber_26",
+    "routes": [
+      "fast",
+      "fast",
+      "slow",
+      "fast",
+      "hold",
+      "hold",
+      "hold",
+      "slow"
+    ],
+    "delays": [
+      11,
+      33,
+      79,
+      79
+    ]
+  },
+  "count": 347,
+  "limit": 1048576,
+  "preflight_s": 0.0038848749827593565,
+  "seconds": 24.983360084006563,
+  "epoch": 1798496159.643842
+}

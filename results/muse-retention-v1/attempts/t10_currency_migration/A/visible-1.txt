@@ -1,0 +1,19 @@
+warning: failed to subscribe to Mix events using TCP, reason: :eperm
+
+Compiling 36 files (.ex)
+Generated shop app
+** (Postgrex.Error) ERROR 42601 (syntax_error) cannot insert multiple commands into a prepared statement
+
+    query: DROP TRIGGER IF EXISTS orders_fill_currency ON orders;
+CREATE TRIGGER orders_fill_currency
+  BEFORE INSERT OR UPDATE ON orders
+  FOR EACH ROW EXECUTE FUNCTION shop_fill_order_currency();
+
+    (ecto_sql 3.15.0) lib/ecto/adapters/sql.ex:1126: Ecto.Adapters.SQL.raise_sql_call_error/1
+    (elixir 1.20.0) lib/enum.ex:1725: Enum."-map/2-lists^map/1-1-"/2
+    (ecto_sql 3.15.0) lib/ecto/adapters/sql.ex:1247: Ecto.Adapters.SQL.execute_ddl/4
+    (ecto_sql 3.15.0) lib/ecto/migration/runner.ex:350: Ecto.Migration.Runner.log_and_execute_ddl/3
+    (elixir 1.20.0) lib/enum.ex:1725: Enum."-map/2-lists^map/1-1-"/2
+    (elixir 1.20.0) lib/enum.ex:1725: Enum."-map/2-lists^map/1-1-"/2
+    (ecto_sql 3.15.0) lib/ecto/migration/runner.ex:313: Ecto.Migration.Runner.perform_operation/3
+    (stdlib 8.0) timer.erl:599: :timer.tc/2

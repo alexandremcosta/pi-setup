@@ -1,0 +1,1 @@
+Add two functions to `Shop.Orders.State`: `next(status)` returns the list of statuses an order may move to from `status` (empty for unknown ones), and `terminal?(status)` is true only for a known status that cannot move anywhere.

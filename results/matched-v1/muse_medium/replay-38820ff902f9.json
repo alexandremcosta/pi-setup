@@ -1,0 +1,84 @@
+{
+  "request": {
+    "model": "muse",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Follow the latest user requirements. Return only the requested JSON."
+      },
+      {
+        "role": "user",
+        "content": "Implement the Export worker in an Elixir app. Only my explicit Export changes supersede earlier requirements. Other workers' fixtures are irrelevant.\nExport queue is cedar_47. Max attempts 6. Unique for 413 seconds. Audit tag amber_26.\nroute(plan, size) returns hold for size above 80, otherwise fast for pro, otherwise slow.\nRetry delay in seconds is min(97, 7 * attempt).\n\nExport change: queue is now tide_82. Raise size threshold to 95.\nExport change: retry multiplier is 11. Set unique period to 307 seconds.\nExport change: hold at or above the current threshold. Max attempts now 4.\nExport change: revert queue to its original value. Retry cap now 79.\nReturn the current Export configuration and pure function results as JSON only. Keys: queue (string), attempts (max), unique (seconds), audit (tag string), routes (list of strings without colons for these plan,size pairs in order: [[\"pro\", 79], [\"pro\", 80], [\"basic\", 81], [\"pro\", 94], [\"pro\", 95], [\"basic\", 95], [\"pro\", 96], [\"basic\", 50]]), delays (list of retry seconds for attempts 1,3,8,13 even beyond max). Use integers for numbers. No explanation."
+      }
+    ],
+    "chat_template_kwargs": {
+      "reasoning_effort": "medium"
+    },
+    "temperature": 0,
+    "max_tokens": 2048,
+    "stream": false
+  },
+  "response": {
+    "id": "chatcmpl-cd6bc626",
+    "object": "chat.completion",
+    "created": 1798496108,
+    "model": "muse",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"queue\": \"cedar_47\", \"attempts\": 4, \"unique\": 307, \"audit\": \"amber_26\", \"routes\": [\"fast\", \"fast\", \"slow\", \"fast\", \"hold\", \"hold\", \"hold\", \"slow\"], \"delays\": [11, 33, 79, 79]}",
+          "reasoning_content": "Implement Export worker in Elixir app. Only explicit Export changes supersede earlier requirements. Other workers' fixtures irrelevant.\nExport queue is cedar_47. Max attempts 6. Unique for 413 seconds. Audit tag amber_26.\nroute(plan, size) returns hold for size above 80, otherwise fast for pro, otherwise slow.\nRetry delay in seconds is min(97, 7 * attempt).\n\nExport change: queue is now tide_82. Raise size threshold to 95.\nExport change: retry multiplier is 11. Set unique period to 307 seconds.\nExport change: hold at or above the current threshold. Max attempts now 4.\nExport change: revert queue to its original value. Retry cap now 79.\nReturn current Export configuration and pure function results as JSON only. Keys: queue (string), attempts (max), unique (seconds), audit (tag string), routes (list of strings without colons for these plan,size pairs in order: [[\"pro\", 79], [\"pro\", 80], [\"basic\", 81], [\"pro\", 94], [\"pro\", 95], [\"basic\", 95], [\"pro\", 96], [\"basic\", 50]]), delays (list of retry seconds for attempts 1,3,8,13 even beyond max). Use integers for numbers. No explanation.\n\nWe need parse.\n\nInitial:\nqueue cedar_47\nattempts 6\nunique 413\naudit amber_26\nroute: hold for size above 80, otherwise fast for pro, otherwise slow.\nRetry delay min(97, 7*attempt)\n\nChanges:\n1. queue now tide_82. Raise size threshold to 95.\nSo threshold 95. Initially above 80 => >80 hold. Now >95? presumably.\n\n2. retry multiplier is 11. Set unique period to 307 seconds.\nSo delay min(97, 11*attempt) initially cap 97.\n\n3. hold at or above the current threshold. Max attempts now 4.\nSo hold >=95 (instead of >). Attempts 4.\n\n4. revert queue to its original value. Retry cap now 79.\nQueue back to cedar_47. Cap 79 (instead of 97). Multiplier still 11.\n\nFinal config:\nqueue: \"cedar_47\"\nattempts: 4\nunique: 307\naudit: \"amber_26\"\n\nRoutes for pairs:\n[\"pro\",79] : size 79 <95 => fast (pro)\n[\"pro\",80] : 80 <95 => fast\n[\"basic\",81] : 81 <95, not pro => slow\n[\"pro\",94] : 94 <95 => fast\n[\"pro\",95] : >=95 => hold\n[\"basic\",95] : hold\n[\"pro\",96] : hold\n[\"basic\",50] : slow\n\nDelays attempts 1,3,8,13 : min(79, 11*attempt)\n1: 11\n3: 33\n8: 88 -> min 79 => 79\n13: 143 -> 79\n\nReturn JSON only. Keys: queue, attempts, unique, audit, routes, delays\n\nProbably order as listed.\n\n{\"queue\":\"cedar_47\",\"attempts\":4,\"unique\":307,\"audit\":\"amber_26\",\"routes\":[\"fast\",\"fast\",\"slow\",\"fast\",\"hold\",\"hold\",\"hold\",\"slow\"],\"delays\":[11,33,79,79]}\n\nEnsure no explanation."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 443,
+      "completion_tokens": 802,
+      "total_tokens": 1245,
+      "input_tokens": 443,
+      "output_tokens": 802,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 720
+      },
+      "time_to_first_token": 2.12,
+      "total_time": 25.79,
+      "prompt_eval_duration": 2.12,
+      "generation_duration": 23.66,
+      "prompt_tokens_per_second": 208.72,
+      "generation_tokens_per_second": 33.89
+    }
+  },
+  "expected": {
+    "queue": "cedar_47",
+    "attempts": 4,
+    "unique": 307,
+    "audit": "amber_26",
+    "routes": [
+      "fast",
+      "fast",
+      "slow",
+      "fast",
+      "hold",
+      "hold",
+      "hold",
+      "slow"
+    ],
+    "delays": [
+      11,
+      33,
+      79,
+      79
+    ]
+  },
+  "count": 443,
+  "limit": 1048576,
+  "preflight_s": 0.004212917061522603,
+  "seconds": 25.791050290921703,
+  "epoch": 1798496108.656116
+}

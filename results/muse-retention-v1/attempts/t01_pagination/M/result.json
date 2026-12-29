@@ -1,0 +1,58 @@
+{
+ "task": "t01_pagination",
+ "arm": "M",
+ "model": "muse",
+ "effort": "low",
+ "passed": true,
+ "category": "passed",
+ "hidden_suite_ok": true,
+ "visible_ok": true,
+ "final_tests": 11,
+ "final_failures": 0,
+ "turns": [
+  {
+   "turn": 0,
+   "status": "settled",
+   "visible_ok": true,
+   "tests": 4,
+   "failures": 0,
+   "changed": [
+    "lib/shop/orders/pagination.ex"
+   ],
+   "prohibited": []
+  }
+ ],
+ "prohibited": [],
+ "changed": [
+  "lib/shop/orders/pagination.ex"
+ ],
+ "seconds": 236.9,
+ "test_seconds": 2.9,
+ "model_seconds": 233.6,
+ "first_call_seconds": 21.87,
+ "calls": 5,
+ "prompt_tokens": 24782,
+ "output_tokens": 3653,
+ "cached_tokens": 17165,
+ "max_prompt_tokens": 7392,
+ "finishes": [
+  "stop",
+  "tool_calls"
+ ],
+ "reasoning_chars": 5874,
+ "tool_calls": 7,
+ "tool_errors": 0,
+ "compactions": 0,
+ "params": {
+  "model": "muse",
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  },
+  "max_tokens": 8192,
+  "chat_template_kwargs": {
+   "reasoning_effort": "low"
+  }
+ },
+ "finished": "2026-12-28 20:43:45"
+}

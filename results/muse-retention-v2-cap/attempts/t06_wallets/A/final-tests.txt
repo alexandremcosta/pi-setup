@@ -1,0 +1,22 @@
+warning: failed to subscribe to Mix events using TCP, reason: :eperm
+
+Compiling 37 files (.ex)
+Generated shop app
+warning: failed to subscribe to Mix events using TCP, reason: :eperm
+
+Running ExUnit with seed: 0, max_cases: 1
+
+.....
+
+  1) test replay and conflict (Shop.HiddenTest)
+     test/hidden_test.exs:36
+     Unexpectedly received message {:wallet_transferred, %Shop.Wallets.Transfer{__meta__: #Ecto.Schema.Metadata<:loaded, "transfers">, id: 1, org_id: 1, key: "k", from_wallet_id: 1, to_wallet_id: 2, amount_cents: 100}} (which matched {:wallet_transferred, _})
+     code: refute_receive {:wallet_transferred, _}, 100
+     stacktrace:
+       test/hidden_test.exs:44: (test)
+
+..
+Finished in 0.2 seconds (0.00s async, 0.2s sync)
+
+Result: 7/8 passed
+Failed: 1 test

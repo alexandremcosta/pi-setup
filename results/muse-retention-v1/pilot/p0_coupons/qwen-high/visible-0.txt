@@ -1,0 +1,44 @@
+warning: failed to subscribe to Mix events using TCP, reason: :eperm
+
+Compiling 36 files (.ex)
+    warning: Shop.Orders.Orders.lock_order!/2 is undefined (module Shop.Orders.Orders is not available or is yet to be defined)
+    │
+ 50 │     order = Orders.lock_order!(scope, id)
+    │                    ~
+    │
+    └─ lib/shop/coupons.ex:50:20: Shop.Coupons.pending_order!/2
+
+Generated shop app
+warning: failed to subscribe to Mix events using TCP, reason: :eperm
+
+    warning: Shop.Orders.Orders.lock_order!/2 is undefined (module Shop.Orders.Orders is not available or is yet to be defined)
+    │
+ 50 │     order = Orders.lock_order!(scope, id)
+    │                    ~
+    │
+    └─ lib/shop/coupons.ex:50:20: Shop.Coupons.pending_order!/2
+
+Running ExUnit with seed: 0, max_cases: 1
+
+
+
+  1) test applies the discount once (Shop.VisibleTest)
+     test/visible_test.exs:5
+     ** (UndefinedFunctionError) function Shop.Orders.Orders.lock_order!/2 is undefined (module Shop.Orders.Orders is not available)
+     code: assert {:ok, %{total_cents: 900}} = Coupons.redeem(scope, o.id, "TEN")
+     stacktrace:
+       Shop.Orders.Orders.lock_order!(%Shop.Scope{org_id: 1, user_id: 1, role: :member}, 1)
+       (shop 0.1.0) lib/shop/coupons.ex:50: Shop.Coupons.pending_order!/2
+       (shop 0.1.0) lib/shop/coupons.ex:35: Shop.Coupons.redeem!/3
+       (shop 0.1.0) lib/shop/repo.ex:2: anonymous fn/1 in Shop.Repo.transaction/2
+       (ecto 3.15.0) lib/ecto/repo/transaction.ex:11: anonymous fn/3 in Ecto.Repo.Transaction.transact/4
+       (ecto_sql 3.15.0) lib/ecto/adapters/sql.ex:1514: anonymous fn/3 in Ecto.Adapters.SQL.checkout_or_transaction/4
+       (db_connection 2.10.3) lib/db_connection.ex:1787: DBConnection.run_transaction/5
+       (shop 0.1.0) lib/shop/coupons.ex:27: Shop.Coupons.redeem/3
+       test/visible_test.exs:10: (test)
+
+...
+Finished in 0.1 seconds (0.00s async, 0.1s sync)
+
+Result: 3/4 passed
+Failed: 1 test

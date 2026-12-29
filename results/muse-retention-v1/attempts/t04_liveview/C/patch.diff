@@ -1,0 +1,82 @@
+--- a/lib/shop_web/live/orders_live.ex
++++ b/lib/shop_web/live/orders_live.ex
+@@ -1,23 +1,69 @@
+ defmodule ShopWeb.OrdersLive do
+   use Phoenix.LiveView
+-  alias Shop.{Money, Orders}
++  alias Shop.{Events, Money, Orders}
++  alias Shop.Orders.State
+ 
+   @impl true
+   def mount(_params, _session, socket) do
+-    {:ok, assign(socket, :orders, Orders.list_orders(socket.assigns.scope))}
++    if connected?(socket), do: Events.subscribe(socket.assigns.scope.org_id, :orders)
++
++    {:ok,
++     socket
++     |> assign(:status, nil)
++     |> assign(:flash_error, nil)
++     |> assign(:orders, [])}
++  end
++
++  @impl true
++  def handle_params(params, _uri, socket) do
++    socket = assign(socket, :status, valid_status(params["status"]))
++    {:noreply, assign(socket, :orders, fetch_orders(socket))}
+   end
+ 
+   @impl true
+   def handle_event("pay", %{"id" => id}, socket) do
+     case Orders.pay_order(socket.assigns.scope, String.to_integer(id)) do
+-      {:ok, _} -> {:noreply, assign(socket, :orders, Orders.list_orders(socket.assigns.scope))}
+-      {:error, _} -> {:noreply, socket}
++      {:ok, _} ->
++        socket = assign(socket, :flash_error, nil)
++        {:noreply, assign(socket, :orders, fetch_orders(socket))}
++
++      {:error, reason} ->
++        {:noreply, assign(socket, :flash_error, error_message(reason))}
+     end
+   end
+ 
+   @impl true
++  def handle_info({_event, order}, socket) when is_struct(order, Shop.Orders.Order) do
++    # Topics are per-org, but never let another organization's data through.
++    if order.org_id == socket.assigns.scope.org_id do
++      {:noreply, assign(socket, :orders, fetch_orders(socket))}
++    else
++      {:noreply, socket}
++    end
++  end
++
++  def handle_info(_msg, socket), do: {:noreply, socket}
++
++  defp fetch_orders(socket) do
++    Orders.list_orders(socket.assigns.scope, %{status: socket.assigns.status})
++  end
++
++  # No parameter, or anything that is not a valid order status, shows all orders.
++  defp valid_status(status), do: Enum.find(State.statuses(), &(&1 == status))
++
++  defp error_message(:not_found), do: "Order not found."
++  defp error_message(:forbidden), do: "You cannot pay this order."
++  defp error_message(:invalid_state), do: "This order cannot be paid."
++  defp error_message(_), do: "Payment failed."
++
++  @impl true
+   def render(assigns) do
+     ~H"""
++    <nav id="filters">
++      <a id="filter-all" href="/orders" data-phx-link="patch" data-phx-link-state="push">All</a>
++      <a :for={status <- State.statuses()} id={"filter-#{status}"} href={"/orders?status=#{status}"} data-phx-link="patch" data-phx-link-state="push">{status}</a>
++    </nav>
++    <div :if={@flash_error} id="flash-error">{@flash_error}</div>
+     <ul id="orders">
+       <li :for={order <- @orders} id={"orders-#{order.id}"}>
+         #{order.id} {order.status} {Money.format(order.total_cents)}
+@@ -26,4 +72,4 @@
+     </ul>
+     """
+   end
+-end
++end

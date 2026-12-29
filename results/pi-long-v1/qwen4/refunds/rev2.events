@@ -1,0 +1,264 @@
+[
+  {
+    "type": "response",
+    "command": "prompt",
+    "success": true,
+    "data": {
+      "disposition": "started"
+    }
+  },
+  {
+    "type": "message_end",
+    "message": {
+      "role": "user",
+      "content": [
+        {
+          "type": "text",
+          "text": "Read rev2.txt using the read tool. Record these requirements for later. Briefly acknowledge only this file in one sentence."
+        }
+      ],
+      "timestamp": 1798498749109
+    }
+  },
+  {
+    "type": "message_end",
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "The user is asking me to read rev2.txt. Let's do that.",
+          "thinkingSignature": "reasoning_content"
+        },
+        {
+          "type": "toolCall",
+          "id": "call_1ec101a9",
+          "name": "read",
+          "arguments": {
+            "path": "rev2.txt"
+          }
+        }
+      ],
+      "api": "openai-completions",
+      "provider": "localbench",
+      "model": "qwen4",
+      "usage": {
+        "input": 82,
+        "output": 42,
+        "cacheRead": 6533,
+        "cacheWrite": 0,
+        "reasoning": 16,
+        "totalTokens": 6657,
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "total": 0,
+          "totalFromProvider": false
+        }
+      },
+      "stopReason": "toolUse",
+      "timestamp": 1798498749111,
+      "responseId": "chatcmpl-0f07b4c3",
+      "rawStopReason": "tool_calls",
+      "durationMs": 1379,
+      "thinkingLevel": "high"
+    }
+  },
+  {
+    "type": "tool_execution_start",
+    "toolCallId": "call_1ec101a9",
+    "toolName": "read",
+    "args": {
+      "path": "rev2.txt"
+    }
+  },
+  {
+    "type": "tool_execution_end",
+    "toolCallId": "call_1ec101a9",
+    "toolName": "read",
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Revision 2. Status now approved. Queue now returns. Max attempts now 4.\nKeep the query API. Break ties by smaller id first.\nKeep the minimum exclusive."
+        }
+      ],
+      "structuredContent": "Revision 2. Status now approved. Queue now returns. Max attempts now 4.\nKeep the query API. Break ties by smaller id first.\nKeep the minimum exclusive."
+    },
+    "isError": false,
+    "durationMs": 2
+  },
+  {
+    "type": "message_end",
+    "message": {
+      "role": "toolResult",
+      "toolCallId": "call_1ec101a9",
+      "toolName": "read",
+      "content": [
+        {
+          "type": "text",
+          "text": "Revision 2. Status now approved. Queue now returns. Max attempts now 4.\nKeep the query API. Break ties by smaller id first.\nKeep the minimum exclusive."
+        }
+      ],
+      "isError": false,
+      "durationMs": 2,
+      "timestamp": 1798498750493
+    }
+  },
+  {
+    "type": "message_end",
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "I've read rev2.txt. I'll briefly confirm.",
+          "thinkingSignature": "reasoning_content"
+        },
+        {
+          "type": "text",
+          "text": "I've read rev2.txt and recorded its requirements for later."
+        }
+      ],
+      "api": "openai-completions",
+      "provider": "localbench",
+      "model": "qwen4",
+      "usage": {
+        "input": 95,
+        "output": 26,
+        "cacheRead": 6611,
+        "cacheWrite": 0,
+        "reasoning": 12,
+        "totalTokens": 6732,
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "total": 0,
+          "totalFromProvider": false
+        }
+      },
+      "stopReason": "stop",
+      "timestamp": 1798498750495,
+      "responseId": "chatcmpl-93c700ea",
+      "rawStopReason": "stop",
+      "durationMs": 1079,
+      "thinkingLevel": "high"
+    }
+  },
+  {
+    "type": "agent_end",
+    "messages": [
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "Read rev2.txt using the read tool. Record these requirements for later. Briefly acknowledge only this file in one sentence."
+          }
+        ],
+        "timestamp": 1798498749109
+      },
+      {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "The user is asking me to read rev2.txt. Let's do that.",
+            "thinkingSignature": "reasoning_content"
+          },
+          {
+            "type": "toolCall",
+            "id": "call_1ec101a9",
+            "name": "read",
+            "arguments": {
+              "path": "rev2.txt"
+            }
+          }
+        ],
+        "api": "openai-completions",
+        "provider": "localbench",
+        "model": "qwen4",
+        "usage": {
+          "input": 82,
+          "output": 42,
+          "cacheRead": 6533,
+          "cacheWrite": 0,
+          "reasoning": 16,
+          "totalTokens": 6657,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "total": 0,
+            "totalFromProvider": false
+          }
+        },
+        "stopReason": "toolUse",
+        "timestamp": 1798498749111,
+        "responseId": "chatcmpl-0f07b4c3",
+        "rawStopReason": "tool_calls",
+        "durationMs": 1379,
+        "thinkingLevel": "high"
+      },
+      {
+        "role": "toolResult",
+        "toolCallId": "call_1ec101a9",
+        "toolName": "read",
+        "content": [
+          {
+            "type": "text",
+            "text": "Revision 2. Status now approved. Queue now returns. Max attempts now 4.\nKeep the query API. Break ties by smaller id first.\nKeep the minimum exclusive."
+          }
+        ],
+        "isError": false,
+        "durationMs": 2,
+        "timestamp": 1798498750493
+      },
+      {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "I've read rev2.txt. I'll briefly confirm.",
+            "thinkingSignature": "reasoning_content"
+          },
+          {
+            "type": "text",
+            "text": "I've read rev2.txt and recorded its requirements for later."
+          }
+        ],
+        "api": "openai-completions",
+        "provider": "localbench",
+        "model": "qwen4",
+        "usage": {
+          "input": 95,
+          "output": 26,
+          "cacheRead": 6611,
+          "cacheWrite": 0,
+          "reasoning": 12,
+          "totalTokens": 6732,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "total": 0,
+            "totalFromProvider": false
+          }
+        },
+        "stopReason": "stop",
+        "timestamp": 1798498750495,
+        "responseId": "chatcmpl-93c700ea",
+        "rawStopReason": "stop",
+        "durationMs": 1079,
+        "thinkingLevel": "high"
+      }
+    ],
+    "willRetry": false
+  }
+]

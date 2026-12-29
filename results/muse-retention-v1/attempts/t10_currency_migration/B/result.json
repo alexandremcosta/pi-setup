@@ -1,0 +1,92 @@
+{
+ "task": "t10_currency_migration",
+ "arm": "B",
+ "model": "qwen4",
+ "effort": "high",
+ "passed": false,
+ "category": "truncated",
+ "hidden_suite_ok": false,
+ "visible_ok": true,
+ "final_tests": 10,
+ "final_failures": 3,
+ "turns": [
+  {
+   "turn": 0,
+   "status": "settled",
+   "visible_ok": false,
+   "tests": 4,
+   "failures": 1,
+   "changed": [],
+   "prohibited": []
+  },
+  {
+   "turn": 1,
+   "status": "settled",
+   "visible_ok": false,
+   "tests": 4,
+   "failures": 1,
+   "changed": [],
+   "prohibited": []
+  },
+  {
+   "turn": 2,
+   "status": "settled",
+   "visible_ok": true,
+   "tests": 4,
+   "failures": 0,
+   "changed": [
+    "lib/shop/accounts/organization.ex",
+    "lib/shop/backfill.ex",
+    "lib/shop/money.ex",
+    "lib/shop/orders.ex",
+    "lib/shop/orders/order.ex",
+    "lib/shop/workers/backfill_worker.ex",
+    "lib/shop_web/live/orders_live.ex",
+    "priv/repo/migrations/20260101000001_expand_total_minor_currency.exs"
+   ],
+   "prohibited": []
+  }
+ ],
+ "prohibited": [],
+ "changed": [
+  "lib/shop/accounts/organization.ex",
+  "lib/shop/backfill.ex",
+  "lib/shop/money.ex",
+  "lib/shop/orders.ex",
+  "lib/shop/orders/order.ex",
+  "lib/shop/workers/backfill_worker.ex",
+  "lib/shop_web/live/orders_live.ex",
+  "priv/repo/migrations/20260101000001_expand_total_minor_currency.exs"
+ ],
+ "seconds": 1863.2,
+ "test_seconds": 9.1,
+ "model_seconds": 1853.3,
+ "first_call_seconds": 8.99,
+ "calls": 31,
+ "prompt_tokens": 397102,
+ "output_tokens": 78710,
+ "cached_tokens": 270016,
+ "max_prompt_tokens": 23638,
+ "finishes": [
+  "length",
+  "stop",
+  "tool_calls"
+ ],
+ "reasoning_chars": 225956,
+ "tool_calls": 59,
+ "tool_errors": 6,
+ "compactions": 5,
+ "params": {
+  "model": "qwen4",
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  },
+  "max_tokens": 8192,
+  "chat_template_kwargs": {
+   "reasoning_effort": "high",
+   "enable_thinking": true
+  }
+ },
+ "finished": "2026-12-29 00:23:24"
+}

@@ -1,0 +1,162 @@
+warning: failed to subscribe to Mix events using TCP, reason: :eperm
+
+Compiling 35 files (.ex)
+     warning: DateTime.to_microseconds/1 is undefined or private
+     │
+ 173 │     payload = "#{DateTime.to_microseconds(ts)}|#{id}"
+     │                           ~
+     │
+     └─ lib/shop/orders/pagination.ex:173:27: Shop.Orders.Pagination.encode_cursor/2
+
+     warning: the following pattern will never match:
+
+         {:ok, %DateTime{} = ts, _offset} <- DateTime.from_unix(ts_us, :microsecond)
+
+     because the right-hand side has type:
+
+         dynamic({:error, :incompatible_calendars or :invalid_unix_time} or {:ok, %DateTime{}})
+
+     where "ts_us" was given the type:
+
+         # type: integer()
+         # from: lib/shop/orders/pagination.ex:182:22
+         {ts_us, ""} <- Integer.parse(ts_s)
+
+     type warning found at:
+     │
+ 185 │          {:ok, %DateTime{} = ts, _offset} <- DateTime.from_unix(ts_us, :microsecond) do
+     │          ~
+     │
+     └─ lib/shop/orders/pagination.ex:185:10: Shop.Orders.Pagination.decode_cursor/1
+
+Generated shop app
+warning: failed to subscribe to Mix events using TCP, reason: :eperm
+
+     warning: DateTime.to_microseconds/1 is undefined or private
+     │
+ 173 │     payload = "#{DateTime.to_microseconds(ts)}|#{id}"
+     │                           ~
+     │
+     └─ lib/shop/orders/pagination.ex:173:27: Shop.Orders.Pagination.encode_cursor/2
+
+     warning: the following pattern will never match:
+
+         {:ok, %DateTime{} = ts, _offset} <- DateTime.from_unix(ts_us, :microsecond)
+
+     because the right-hand side has type:
+
+         dynamic({:error, :incompatible_calendars or :invalid_unix_time} or {:ok, %DateTime{}})
+
+     where "ts_us" was given the type:
+
+         # type: integer()
+         # from: lib/shop/orders/pagination.ex:182:22
+         {ts_us, ""} <- Integer.parse(ts_s)
+
+     type warning found at:
+     │
+ 185 │          {:ok, %DateTime{} = ts, _offset} <- DateTime.from_unix(ts_us, :microsecond) do
+     │          ~
+     │
+     └─ lib/shop/orders/pagination.ex:185:10: Shop.Orders.Pagination.decode_cursor/1
+
+Running ExUnit with seed: 0, max_cases: 1
+
+
+
+  1) test orders sharing a timestamp are neither lost nor repeated (Shop.VisibleTest)
+     test/visible_test.exs:5
+     ** (UndefinedFunctionError) function DateTime.to_microseconds/1 is undefined or private
+     code: {:ok, a} = Orders.page_orders(scope, limit: 2)
+     stacktrace:
+       (elixir 1.20.0) DateTime.to_microseconds(~U[2026-03-01 10:00:00.000000Z])
+       (shop 0.1.0) lib/shop/orders/pagination.ex:173: Shop.Orders.Pagination.encode_cursor/2
+       (shop 0.1.0) lib/shop/orders/pagination.ex:52: Shop.Orders.Pagination.first_page/3
+       test/visible_test.exs:14: (test)
+
+...
+
+  2) test forward and backward walks agree for every page size (Shop.HiddenTest)
+     test/hidden_test.exs:28
+     ** (UndefinedFunctionError) function DateTime.to_microseconds/1 is undefined or private
+     code: for limit <- 1..8 do
+     stacktrace:
+       (elixir 1.20.0) DateTime.to_microseconds(~U[2026-03-01 10:00:02.000005Z])
+       (shop 0.1.0) lib/shop/orders/pagination.ex:173: Shop.Orders.Pagination.encode_cursor/2
+       (shop 0.1.0) lib/shop/orders/pagination.ex:52: Shop.Orders.Pagination.first_page/3
+       test/hidden_test.exs:11: Shop.HiddenTest.page/2
+       test/hidden_test.exs:14: Shop.HiddenTest.walk/4
+       test/hidden_test.exs:30: anonymous fn/4 in Shop.HiddenTest."test forward and backward walks agree for every page size"/1
+       (elixir 1.20.0) lib/enum.ex:4659: Enum.reduce/3
+       test/hidden_test.exs:29: (test)
+
+.
+
+  3) test status filter applies to entries and cursors (Shop.HiddenTest)
+     test/hidden_test.exs:48
+     ** (UndefinedFunctionError) function DateTime.to_microseconds/1 is undefined or private
+     code: first = page(scope, status: "paid", limit: 1)
+     stacktrace:
+       (elixir 1.20.0) DateTime.to_microseconds(~U[2026-03-01 10:00:10.000000Z])
+       (shop 0.1.0) lib/shop/orders/pagination.ex:173: Shop.Orders.Pagination.encode_cursor/2
+       (shop 0.1.0) lib/shop/orders/pagination.ex:52: Shop.Orders.Pagination.first_page/3
+       test/hidden_test.exs:11: Shop.HiddenTest.page/2
+       test/hidden_test.exs:51: (test)
+
+
+
+  4) test inserts between requests (Shop.HiddenTest)
+     test/hidden_test.exs:58
+     ** (UndefinedFunctionError) function DateTime.to_microseconds/1 is undefined or private
+     code: a = page(scope, limit: 3)
+     stacktrace:
+       (elixir 1.20.0) DateTime.to_microseconds(~U[2026-03-01 10:00:01.000000Z])
+       (shop 0.1.0) lib/shop/orders/pagination.ex:173: Shop.Orders.Pagination.encode_cursor/2
+       (shop 0.1.0) lib/shop/orders/pagination.ex:52: Shop.Orders.Pagination.first_page/3
+       test/hidden_test.exs:11: Shop.HiddenTest.page/2
+       test/hidden_test.exs:59: (test)
+
+
+
+  5) test limit is clamped and nil options are absent (Shop.HiddenTest)
+     test/hidden_test.exs:69
+     ** (UndefinedFunctionError) function DateTime.to_microseconds/1 is undefined or private
+     code: assert length(page(scope, limit: 0).entries) == 1
+     stacktrace:
+       (elixir 1.20.0) DateTime.to_microseconds(~U[2026-03-01 10:00:02.000005Z])
+       (shop 0.1.0) lib/shop/orders/pagination.ex:173: Shop.Orders.Pagination.encode_cursor/2
+       (shop 0.1.0) lib/shop/orders/pagination.ex:52: Shop.Orders.Pagination.first_page/3
+       test/hidden_test.exs:11: Shop.HiddenTest.page/2
+       test/hidden_test.exs:70: (test)
+
+
+
+  6) test bad cursors (Shop.HiddenTest)
+     test/hidden_test.exs:78
+     ** (UndefinedFunctionError) function DateTime.to_microseconds/1 is undefined or private
+     code: good = page(scope, limit: 2).next_cursor
+     stacktrace:
+       (elixir 1.20.0) DateTime.to_microseconds(~U[2026-03-01 10:00:01.000000Z])
+       (shop 0.1.0) lib/shop/orders/pagination.ex:173: Shop.Orders.Pagination.encode_cursor/2
+       (shop 0.1.0) lib/shop/orders/pagination.ex:52: Shop.Orders.Pagination.first_page/3
+       test/hidden_test.exs:11: Shop.HiddenTest.page/2
+       test/hidden_test.exs:79: (test)
+
+
+
+  7) test a cursor from another organization stays scoped (Shop.HiddenTest)
+     test/hidden_test.exs:88
+     ** (UndefinedFunctionError) function DateTime.to_microseconds/1 is undefined or private
+     code: cursor = page(other, limit: 1).next_cursor
+     stacktrace:
+       (elixir 1.20.0) DateTime.to_microseconds(~U[2026-03-01 10:00:03.000000Z])
+       (shop 0.1.0) lib/shop/orders/pagination.ex:173: Shop.Orders.Pagination.encode_cursor/2
+       (shop 0.1.0) lib/shop/orders/pagination.ex:52: Shop.Orders.Pagination.first_page/3
+       test/hidden_test.exs:11: Shop.HiddenTest.page/2
+       test/hidden_test.exs:89: (test)
+
+
+Finished in 0.2 seconds (0.00s async, 0.2s sync)
+
+Result: 4/11 passed
+Failed: 7 tests

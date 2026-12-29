@@ -1,0 +1,33 @@
+--- a/lib/shop/catalog/product.ex
++++ b/lib/shop/catalog/product.ex
+@@ -12,9 +12,29 @@
+ 
+   def changeset(product, attrs) do
+     product
+-    |> cast(attrs, [:sku, :name, :price_cents])
++    |> cast(normalize(attrs), [:sku, :name, :price_cents])
+     |> validate_required([:sku, :name, :price_cents])
++    |> validate_present([:sku, :name])
++    |> validate_length(:name, max: 120)
+     |> validate_number(:price_cents, greater_than_or_equal_to: 0)
+     |> unique_constraint([:org_id, :sku])
+   end
++
++  defp normalize(attrs) when is_map(attrs) do
++    Map.new(attrs, fn
++      {:sku, value} when is_binary(value) -> {:sku, String.trim(value) |> String.upcase()}
++      {:name, value} when is_binary(value) -> {:name, String.trim(value)}
++      other -> other
++    end)
++  end
++
++  defp normalize(attrs), do: attrs
++
++  defp validate_present(changeset, fields) do
++    Enum.reduce(fields, changeset, fn field, cs ->
++      validate_change(cs, field, fn ^field, value ->
++        if is_binary(value) and value == "", do: [{field, "can't be blank"}], else: []
++      end)
++    end)
++  end
+ end

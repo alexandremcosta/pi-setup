@@ -1,0 +1,43 @@
+{
+ "start_visible": [
+  {
+   "exit": 2,
+   "tests": 4,
+   "failures": 1,
+   "ok": false,
+   "output": "warning: failed to subscribe to Mix events using TCP, reason: :eperm\n\nCompiling 34 files (.ex)\nGenerated shop app\nwarning: failed to subscribe to Mix events using TCP, reason: :eperm\n\nRunning ExUnit with seed: 0, max_cases: 1\n\n\n\n  1) test filter comes from the URL and new orders appear (Shop.VisibleTest)\n     test/visible_test.exs:5\n     Expected false or nil, got true\n     code: refute has_element?(view, \"#orders-#{a.id}\")\n     arguments:\n\n         # 1\n         #Phoenix.LiveViewTest.View<\n           id: \"phx-GPWPo-08p_b8BwRE\",\n           module: ShopWeb.OrdersLive,\n           pid: #PID<0.350.0>,\n           endpoint: ShopWeb.Endpoint,\n           ...\n         >\n\n         # 2\n         \"#orders-1\"\n\n     stacktrace:\n       test/visible_test.exs:11: (test)\n\n...\nFinished in 0.5 seconds (0.00s async, 0.5s sync)\n\nResult: 3/4 passed\nFailed: 1 test\n"
+  }
+ ],
+ "start_hidden": [
+  {
+   "exit": 2,
+   "tests": 10,
+   "failures": 5,
+   "ok": false,
+   "output": "warning: failed to subscribe to Mix events using TCP, reason: :eperm\n\nCompiling 34 files (.ex)\nGenerated shop app\nwarning: failed to subscribe to Mix events using TCP, reason: :eperm\n\nRunning ExUnit with seed: 0, max_cases: 1\n\n\n\n  1) test filter comes from the URL and new orders appear (Shop.VisibleTest)\n     test/visible_test.exs:5\n     Expected false or nil, got true\n     code: refute has_element?(view, \"#orders-#{a.id}\")\n     arguments:\n\n         # 1\n         #Phoenix.LiveViewTest.View<\n           id: \"phx-GPWPpJ4Aj0Qx6QXB\",\n           module: ShopWeb.OrdersLive,\n           pid: #PID<0.355.0>,\n           endpoint: ShopWeb.Endpoint,\n           ...\n         >\n\n         # 2\n         \"#orders-1\"\n\n     stacktrace:\n       test/visible_test.exs:11: (test)\n\n...\n\n  2) test patching changes the filter without remounting or resubscribing (Shop.HiddenTest)\n     test/hidden_test.exs:15\n     ** (ArgumentError) expected selector \"#filter-paid\" to return a single element, but got none within: \n\n     <ul id=\"orders\"><li id=\"orders-2\">\n         #2 pending 5.00\n         <button id=\"pay-2\" phx-click=\"pay\" phx-value-id=\"2\">Pay</button></li><li id=\"orders-1\">\n         #1 paid 5.00\n         \n       </li></ul>\n     code: for f <- ~w(paid pending all shipped cancelled paid all) do\n     stacktrace:\n       (phoenix_live_view 1.2.18) lib/phoenix_live_view/test/live_view_test.ex:1229: Phoenix.LiveViewTest.call/2\n       test/hidden_test.exs:24: anonymous fn/3 in Shop.HiddenTest.\"test patching changes the filter without remounting or resubscribing\"/1\n       (elixir 1.20.0) lib/enum.ex:2622: Enum.\"-reduce/3-lists^foldl/2-0-\"/3\n       test/hidden_test.exs:23: (test)\n\n.\n\n  3) test rows enter at the right position and leave (Shop.HiddenTest)\n     test/hidden_test.exs:42\n     Assertion with == failed\n     code:  assert shown(paid) == [c.id, a.id]\n     left:  [3, 2, 1]\n     right: [3, 1]\n     stacktrace:\n       test/hidden_test.exs:49: (test)\n\n\n\n  4) test new orders after a patch respect the new filter (Shop.HiddenTest)\n     test/hidden_test.exs:64\n     ** (ArgumentError) expected selector \"#filter-paid\" to return a single element, but got none within: \n\n     <ul id=\"orders\"></ul>\n     code: view |> element(\"#filter-paid\") |> render_click()\n     stacktrace:\n       (phoenix_live_view 1.2.18) lib/phoenix_live_view/test/live_view_test.ex:1229: Phoenix.LiveViewTest.call/2\n       test/hidden_test.exs:66: (test)\n\n.\n\n  5) test paying works and failure is shown (Shop.HiddenTest)\n     test/hidden_test.exs:82\n     Expected truthy, got false\n     code: assert has_element?(mview, \"#flash-error\")\n     arguments:\n\n         # 1\n         #Phoenix.LiveViewTest.View<\n           id: \"phx-GPWPpLhkyiiN3QpB\",\n           module: ShopWeb.OrdersLive,\n           pid: #PID<0.405.0>,\n           endpoint: ShopWeb.Endpoint,\n           ...\n         >\n\n         # 2\n         \"#flash-error\"\n\n     stacktrace:\n       test/hidden_test.exs:93: (test)\n\n\nFinished in 0.5 seconds (0.00s async, 0.5s sync)\n\nResult: 5/10 passed\nFailed: 5 tests\n"
+  }
+ ],
+ "reference": [
+  {
+   "exit": 0,
+   "tests": 10,
+   "failures": 0,
+   "ok": true,
+   "output": "warning: failed to subscribe to Mix events using TCP, reason: :eperm\n\nCompiling 34 files (.ex)\nGenerated shop app\nwarning: failed to subscribe to Mix events using TCP, reason: :eperm\n\nRunning ExUnit with seed: 0, max_cases: 1\n\n..........\nFinished in 0.4 seconds (0.00s async, 0.4s sync)\n\nResult: 10 passed\n"
+  },
+  {
+   "exit": 0,
+   "tests": 10,
+   "failures": 0,
+   "ok": true,
+   "output": "warning: failed to subscribe to Mix events using TCP, reason: :eperm\n\nCompiling 34 files (.ex)\nGenerated shop app\nwarning: failed to subscribe to Mix events using TCP, reason: :eperm\n\nRunning ExUnit with seed: 0, max_cases: 1\n\n..........\nFinished in 0.4 seconds (0.00s async, 0.4s sync)\n\nResult: 10 passed\n"
+  },
+  {
+   "exit": 0,
+   "tests": 10,
+   "failures": 0,
+   "ok": true,
+   "output": "warning: failed to subscribe to Mix events using TCP, reason: :eperm\n\nCompiling 34 files (.ex)\nGenerated shop app\nwarning: failed to subscribe to Mix events using TCP, reason: :eperm\n\nRunning ExUnit with seed: 0, max_cases: 1\n\n..........\nFinished in 0.4 seconds (0.00s async, 0.4s sync)\n\nResult: 10 passed\n"
+  }
+ ]
+}

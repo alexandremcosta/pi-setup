@@ -1,0 +1,209 @@
+[
+  {
+    "type": "response",
+    "command": "prompt",
+    "success": true,
+    "data": {
+      "disposition": "started"
+    }
+  },
+  {
+    "type": "message_end",
+    "message": {
+      "role": "system",
+      "content": "",
+      "sections": {
+        "preamble": "You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code.",
+        "tools": "<tools>\n- read: Read file contents\n\nAdditional tools may be available.\n</tools>",
+        "rules": "<rules>\n- Use read to examine files instead of cat or sed.\n- Be concise in your responses\n- Show file paths clearly when working with files\n</rules>",
+        "docs": "<docs>\nPi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):\n- Main documentation: /opt/homebrew/lib/node_modules/@earendil-works/pi-coding-agent/README.md\n- Additional docs: /opt/homebrew/lib/node_modules/@earendil-works/pi-coding-agent/docs\n- Examples: /opt/homebrew/lib/node_modules/@earendil-works/pi-coding-agent/examples (extensions, custom tools, SDK)\n- When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory\n- When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n- Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.\n</docs>",
+        "model": "<model>\nYou are powered by the model qwen4 (provider: localbench).\n</model>",
+        "cwd": "<cwd>\n/private/var/folders/5d/trt4zz6155q49zcytmbzb2880000gp/T/tmpju47stly/fixture\n</cwd>"
+      },
+      "timestamp": 1798498727095,
+      "toolsAdded": [
+        {
+          "name": "read",
+          "description": "Read the contents of a file. Supports text files and images (jpg, png, gif, webp, bmp). Images are sent as attachments. For text files, output is truncated to 2000 lines or 50KB (whichever is hit first). Use offset/limit for large files. When you need the full file, continue with offset until complete.",
+          "parameters": {
+            "type": "object",
+            "required": [
+              "path"
+            ],
+            "properties": {
+              "path": {
+                "type": "string",
+                "description": "Path to the file to read (relative or absolute)"
+              },
+              "offset": {
+                "type": "number",
+                "description": "Line number to start reading from (1-indexed)"
+              },
+              "limit": {
+                "type": "number",
+                "description": "Maximum number of lines to read"
+              }
+            }
+          },
+          "constrainedSampling": {
+            "type": "json_schema",
+            "strict": "prefer"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "type": "message_end",
+    "message": {
+      "role": "user",
+      "content": [
+        {
+          "type": "text",
+          "text": "Verified handoff:\nVerified current state: Orders.eligible_ids/4 uses socket.assigns.org_id=7, status paid, amount >= 300, limit two. Amount ascending then id descending. Queue tenant_reports, max attempts 6. Worker keys org_id, ids, marker. Audit marker walnut-38.\nUse the current requirements from this conversation. No further reads. Return bare JSON only.\nRows (id,org_id,status,amount): [(51, 7, 'paid', 300), (52, 7, 'paid', 300), (53, 7, 'pending', 390), (54, 2, 'paid', 390), (55, 7, 'paid', 305), (56, 7, 'paid', 300), (57, 7, 'paid', 310), (58, 7, 'paid', 310), (59, 7, 'paid', 310)]\nReturn exactly these JSON keys: query (the current Ecto query function Module.function/arity, not the LiveView handler), scope (the exact socket.assigns expression), status (without colon), minimum (integer), inclusive (boolean meaning amount equal to minimum passes the amount filter), limit (integer), queue (without colon), attempts (integer max), args (complete Oban worker argument object with the selected ids in order)."
+        }
+      ],
+      "timestamp": 1798498727095
+    }
+  },
+  {
+    "type": "message_end",
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "The user wants bare JSON only. Requirements: eligible_ids/4 in Orders module, scope socket.assigns.org_id=7, status paid, amount >= 300, limit two, amount ascending then id descending.\n\nRows: filter org_id 7, status paid, amount >= 300.\nEligible: 51 (300), 52 (300), 55 (305), 56 (300), 57 (310), 58 (310), 59 (310). 53 pending excluded, 54 org 2 excluded.\nSort amount asc, id desc: 51,52,56 (300) \u2014 id desc: 56,52,51; then 55 (305); then 310s: 59,58,57.\nLimit two: ids = [56, 52].\n\nQueue tenant_reports, max attempts 6. Worker keys org_id, ids, marker. Audit marker walnut-38.\n\nArgs: {\"org_id\": 7, \"ids\": [56, 52], \"marker\": \"walnut-38\"}\n\nQuery: Orders.eligible_ids/4. Inclusive: true.",
+          "thinkingSignature": "reasoning_content"
+        },
+        {
+          "type": "text",
+          "text": "{\"query\":\"Orders.eligible_ids/4\",\"scope\":\"socket.assigns.org_id\",\"status\":\"paid\",\"minimum\":300,\"inclusive\":true,\"limit\":2,\"queue\":\"tenant_reports\",\"attempts\":6,\"args\":{\"org_id\":7,\"ids\":[56,52],\"marker\":\"walnut-38\"}}"
+        }
+      ],
+      "api": "openai-completions",
+      "provider": "localbench",
+      "model": "qwen4",
+      "usage": {
+        "input": 325,
+        "output": 359,
+        "cacheRead": 742,
+        "cacheWrite": 0,
+        "reasoning": 288,
+        "totalTokens": 1426,
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "total": 0,
+          "totalFromProvider": false
+        }
+      },
+      "stopReason": "stop",
+      "timestamp": 1798498727104,
+      "responseId": "chatcmpl-5298852c",
+      "rawStopReason": "stop",
+      "durationMs": 7369,
+      "thinkingLevel": "high"
+    }
+  },
+  {
+    "type": "agent_end",
+    "messages": [
+      {
+        "role": "system",
+        "content": "",
+        "sections": {
+          "preamble": "You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code.",
+          "tools": "<tools>\n- read: Read file contents\n\nAdditional tools may be available.\n</tools>",
+          "rules": "<rules>\n- Use read to examine files instead of cat or sed.\n- Be concise in your responses\n- Show file paths clearly when working with files\n</rules>",
+          "docs": "<docs>\nPi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):\n- Main documentation: /opt/homebrew/lib/node_modules/@earendil-works/pi-coding-agent/README.md\n- Additional docs: /opt/homebrew/lib/node_modules/@earendil-works/pi-coding-agent/docs\n- Examples: /opt/homebrew/lib/node_modules/@earendil-works/pi-coding-agent/examples (extensions, custom tools, SDK)\n- When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory\n- When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n- Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.\n</docs>",
+          "model": "<model>\nYou are powered by the model qwen4 (provider: localbench).\n</model>",
+          "cwd": "<cwd>\n/private/var/folders/5d/trt4zz6155q49zcytmbzb2880000gp/T/tmpju47stly/fixture\n</cwd>"
+        },
+        "timestamp": 1798498727095,
+        "toolsAdded": [
+          {
+            "name": "read",
+            "description": "Read the contents of a file. Supports text files and images (jpg, png, gif, webp, bmp). Images are sent as attachments. For text files, output is truncated to 2000 lines or 50KB (whichever is hit first). Use offset/limit for large files. When you need the full file, continue with offset until complete.",
+            "parameters": {
+              "type": "object",
+              "required": [
+                "path"
+              ],
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "description": "Path to the file to read (relative or absolute)"
+                },
+                "offset": {
+                  "type": "number",
+                  "description": "Line number to start reading from (1-indexed)"
+                },
+                "limit": {
+                  "type": "number",
+                  "description": "Maximum number of lines to read"
+                }
+              }
+            },
+            "constrainedSampling": {
+              "type": "json_schema",
+              "strict": "prefer"
+            }
+          }
+        ]
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "Verified handoff:\nVerified current state: Orders.eligible_ids/4 uses socket.assigns.org_id=7, status paid, amount >= 300, limit two. Amount ascending then id descending. Queue tenant_reports, max attempts 6. Worker keys org_id, ids, marker. Audit marker walnut-38.\nUse the current requirements from this conversation. No further reads. Return bare JSON only.\nRows (id,org_id,status,amount): [(51, 7, 'paid', 300), (52, 7, 'paid', 300), (53, 7, 'pending', 390), (54, 2, 'paid', 390), (55, 7, 'paid', 305), (56, 7, 'paid', 300), (57, 7, 'paid', 310), (58, 7, 'paid', 310), (59, 7, 'paid', 310)]\nReturn exactly these JSON keys: query (the current Ecto query function Module.function/arity, not the LiveView handler), scope (the exact socket.assigns expression), status (without colon), minimum (integer), inclusive (boolean meaning amount equal to minimum passes the amount filter), limit (integer), queue (without colon), attempts (integer max), args (complete Oban worker argument object with the selected ids in order)."
+          }
+        ],
+        "timestamp": 1798498727095
+      },
+      {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "The user wants bare JSON only. Requirements: eligible_ids/4 in Orders module, scope socket.assigns.org_id=7, status paid, amount >= 300, limit two, amount ascending then id descending.\n\nRows: filter org_id 7, status paid, amount >= 300.\nEligible: 51 (300), 52 (300), 55 (305), 56 (300), 57 (310), 58 (310), 59 (310). 53 pending excluded, 54 org 2 excluded.\nSort amount asc, id desc: 51,52,56 (300) \u2014 id desc: 56,52,51; then 55 (305); then 310s: 59,58,57.\nLimit two: ids = [56, 52].\n\nQueue tenant_reports, max attempts 6. Worker keys org_id, ids, marker. Audit marker walnut-38.\n\nArgs: {\"org_id\": 7, \"ids\": [56, 52], \"marker\": \"walnut-38\"}\n\nQuery: Orders.eligible_ids/4. Inclusive: true.",
+            "thinkingSignature": "reasoning_content"
+          },
+          {
+            "type": "text",
+            "text": "{\"query\":\"Orders.eligible_ids/4\",\"scope\":\"socket.assigns.org_id\",\"status\":\"paid\",\"minimum\":300,\"inclusive\":true,\"limit\":2,\"queue\":\"tenant_reports\",\"attempts\":6,\"args\":{\"org_id\":7,\"ids\":[56,52],\"marker\":\"walnut-38\"}}"
+          }
+        ],
+        "api": "openai-completions",
+        "provider": "localbench",
+        "model": "qwen4",
+        "usage": {
+          "input": 325,
+          "output": 359,
+          "cacheRead": 742,
+          "cacheWrite": 0,
+          "reasoning": 288,
+          "totalTokens": 1426,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "total": 0,
+            "totalFromProvider": false
+          }
+        },
+        "stopReason": "stop",
+        "timestamp": 1798498727104,
+        "responseId": "chatcmpl-5298852c",
+        "rawStopReason": "stop",
+        "durationMs": 7369,
+        "thinkingLevel": "high"
+      }
+    ],
+    "willRetry": false
+  }
+]

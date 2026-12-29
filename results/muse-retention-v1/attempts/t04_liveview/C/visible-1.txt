@@ -1,0 +1,60 @@
+warning: failed to subscribe to Mix events using TCP, reason: :eperm
+
+Compiling 34 files (.ex)
+Generated shop app
+warning: failed to subscribe to Mix events using TCP, reason: :eperm
+
+Running ExUnit with seed: 0, max_cases: 1
+
+
+21:37:01.808 [error] GenServer #PID<0.350.0> terminating
+** (FunctionClauseError) no function clause matching in ShopWeb.OrdersLive.handle_info/2
+    (shop 0.1.0) lib/shop_web/live/orders_live.ex:36: ShopWeb.OrdersLive.handle_info({:order_created, %Shop.Orders.Order{__meta__: #Ecto.Schema.Metadata<:loaded, "orders">, id: 2, org_id: 1, user_id: 1, status: "pending", total_cents: 500, line_items: [%Shop.Orders.LineItem{__meta__: #Ecto.Schema.Metadata<:loaded, "line_items">, id: 2, order_id: 2, product_id: 1, quantity: 1, unit_price_cents: 500, inserted_at: ~U[2026-12-29 03:37:01.807069Z], updated_at: ~U[2026-12-29 03:37:01.807069Z]}], inserted_at: ~U[2026-12-29 03:37:01.806675Z], updated_at: ~U[2026-12-29 03:37:01.806675Z]}}, #Phoenix.LiveView.Socket<id: "phx-GPWcPz-xIBf8BwHI", endpoint: ShopWeb.Endpoint, view: ShopWeb.OrdersLive, parent_pid: nil, root_pid: #PID<0.350.0>, router: ShopWeb.Router, assigns: %{scope: %Shop.Scope{org_id: 1, user_id: 1, role: :member}, status: "pending", flash: %{}, __changed__: %{}, orders: [], flash_error: nil, live_action: nil}, transport_pid: #PID<0.348.0>, sticky?: false, ...>)
+    (phoenix_live_view 1.2.18) lib/phoenix_live_view/channel.ex:385: Phoenix.LiveView.Channel.handle_info/2
+    (stdlib 8.0) gen_server.erl:2434: :gen_server.try_handle_info/3
+    (stdlib 8.0) gen_server.erl:2420: :gen_server.handle_msg/3
+    (stdlib 8.0) proc_lib.erl:333: :proc_lib.init_p_do_apply/3
+Process Label: {Phoenix.LiveView, ShopWeb.OrdersLive, "lv:phx-GPWcPz-xIBf8BwHI"}
+Last message: {:order_created, %Shop.Orders.Order{__meta__: #Ecto.Schema.Metadata<:loaded, "orders">, id: 2, org_id: 1, user_id: 1, status: "pending", total_cents: 500, line_items: [%Shop.Orders.LineItem{__meta__: #Ecto.Schema.Metadata<:loaded, "line_items">, id: 2, order_id: 2, product_id: 1, quantity: 1, unit_price_cents: 500, inserted_at: ~U[2026-12-29 03:37:01.807069Z], updated_at: ~U[2026-12-29 03:37:01.807069Z]}], inserted_at: ~U[2026-12-29 03:37:01.806675Z], updated_at: ~U[2026-12-29 03:37:01.806675Z]}}
+
+21:37:01.815 [error] GenServer #PID<0.347.0> terminating
+** (FunctionClauseError) no function clause matching in ShopWeb.OrdersLive.handle_info/2
+    (shop 0.1.0) lib/shop_web/live/orders_live.ex:36: ShopWeb.OrdersLive.handle_info({:order_created, %Shop.Orders.Order{__meta__: #Ecto.Schema.Metadata<:loaded, "orders">, id: 2, org_id: 1, user_id: 1, status: "pending", total_cents: 500, line_items: [%Shop.Orders.LineItem{__meta__: #Ecto.Schema.Metadata<:loaded, "line_items">, id: 2, order_id: 2, product_id: 1, quantity: 1, unit_price_cents: 500, inserted_at: ~U[2026-12-29 03:37:01.807069Z], updated_at: ~U[2026-12-29 03:37:01.807069Z]}], inserted_at: ~U[2026-12-29 03:37:01.806675Z], updated_at: ~U[2026-12-29 03:37:01.806675Z]}}, #Phoenix.LiveView.Socket<id: "phx-GPWcPz-xIBf8BwHI", endpoint: ShopWeb.Endpoint, view: ShopWeb.OrdersLive, parent_pid: nil, root_pid: #PID<0.350.0>, router: ShopWeb.Router, assigns: %{scope: %Shop.Scope{org_id: 1, user_id: 1, role: :member}, status: "pending", flash: %{}, __changed__: %{}, orders: [], flash_error: nil, live_action: nil}, transport_pid: #PID<0.348.0>, sticky?: false, ...>)
+    (phoenix_live_view 1.2.18) lib/phoenix_live_view/channel.ex:385: Phoenix.LiveView.Channel.handle_info/2
+    (stdlib 8.0) gen_server.erl:2434: :gen_server.try_handle_info/3
+    (stdlib 8.0) gen_server.erl:2420: :gen_server.handle_msg/3
+    (stdlib 8.0) proc_lib.erl:333: :proc_lib.init_p_do_apply/3
+Last message: {:EXIT, #PID<0.346.0>, {:function_clause, [{ShopWeb.OrdersLive, :handle_info, [{:order_created, %Shop.Orders.Order{__meta__: #Ecto.Schema.Metadata<:loaded, "orders">, id: 2, org_id: 1, user_id: 1, status: "pending", total_cents: 500, line_items: [%Shop.Orders.LineItem{__meta__: #Ecto.Schema.Metadata<:loaded, "line_items">, id: 2, order_id: 2, product_id: 1, quantity: 1, unit_price_cents: 500, inserted_at: ~U[2026-12-29 03:37:01.807069Z], updated_at: ~U[2026-12-29 03:37:01.807069Z]}], inserted_at: ~U[2026-12-29 03:37:01.806675Z], updated_at: ~U[2026-12-29 03:37:01.806675Z]}}, #Phoenix.LiveView.Socket<id: "phx-GPWcPz-xIBf8BwHI", endpoint: ShopWeb.Endpoint, view: ShopWeb.OrdersLive, parent_pid: nil, root_pid: #PID<0.350.0>, router: ShopWeb.Router, assigns: %{scope: %Shop.Scope{org_id: 1, user_id: 1, role: :member}, status: "pending", flash: %{}, __changed__: %{}, orders: [], flash_error: nil, live_action: nil}, transport_pid: #PID<0.348.0>, sticky?: false, ...>], [file: ~c"lib/shop_web/live/orders_live.ex", line: 36]}, {Phoenix.LiveView.Channel, :handle_info, 2, [file: ~c"lib/phoenix_live_view/channel.ex", line: 385]}, {:gen_server, :try_handle_info, 3, [file: ~c"gen_server.erl", line: 2434]}, {:gen_server, :handle_msg, 3, [file: ~c"gen_server.erl", line: 2420]}, {:proc_lib, :init_p_do_apply, 3, [file: ~c"proc_lib.erl", line: 333]}]}}
+
+
+  1) test filter comes from the URL and new orders appear (Shop.VisibleTest)
+     test/visible_test.exs:5
+     ** (EXIT from #PID<0.346.0>) an exception was raised:
+
+          ** (FunctionClauseError) no function clause matching in ShopWeb.OrdersLive.handle_info/2
+
+          The following arguments were given to ShopWeb.OrdersLive.handle_info/2:
+
+              # 1
+              {:order_created, %Shop.Orders.Order{__meta__: #Ecto.Schema.Metadata<:loaded, "orders">, id: 2, org_id: 1, user_id: 1, status: "pending", total_cents: 500, line_items: [%Shop.Orders.LineItem{__meta__: #Ecto.Schema.Metadata<:loaded, "line_items">, id: 2, order_id: 2, product_id: 1, quantity: 1, unit_price_cents: 500, inserted_at: ~U[2026-12-29 03:37:01.807069Z], updated_at: ~U[2026-12-29 03:37:01.807069Z]}], inserted_at: ~U[2026-12-29 03:37:01.806675Z], updated_at: ~U[2026-12-29 03:37:01.806675Z]}}
+
+              # 2
+              #Phoenix.LiveView.Socket<id: "phx-GPWcPz-xIBf8BwHI", endpoint: ShopWeb.Endpoint, view: ShopWeb.OrdersLive, parent_pid: nil, root_pid: #PID<0.350.0>, router: ShopWeb.Router, assigns: %{scope: %Shop.Scope{org_id: 1, user_id: 1, role: :member}, status: "pending", flash: %{}, __changed__: %{}, orders: [], flash_error: nil, live_action: nil}, transport_pid: #PID<0.348.0>, sticky?: false, ...>
+
+          Attempted function clauses (showing 1 out of 1):
+
+              def handle_info(-{:orders, {_event, order}}-, socket)
+
+          stacktrace:
+            (shop 0.1.0) lib/shop_web/live/orders_live.ex:36: ShopWeb.OrdersLive.handle_info/2
+            (phoenix_live_view 1.2.18) lib/phoenix_live_view/channel.ex:385: Phoenix.LiveView.Channel.handle_info/2
+            (stdlib 8.0) gen_server.erl:2434: :gen_server.try_handle_info/3
+            (stdlib 8.0) gen_server.erl:2420: :gen_server.handle_msg/3
+            (stdlib 8.0) proc_lib.erl:333: :proc_lib.init_p_do_apply/3
+
+
+...
+Finished in 0.2 seconds (0.00s async, 0.2s sync)
+
+Result: 3/4 passed
+Failed: 1 test

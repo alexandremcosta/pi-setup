@@ -1,0 +1,78 @@
+{
+  "request": {
+    "model": "muse",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Review only the supplied synthetic files. Historical output may be obsolete. Return one bare JSON object, no Markdown."
+      },
+      {
+        "role": "user",
+        "content": "LiveView export review. Preserve the tenant scope and audit marker walnut-38.\nInitial request: show at most 25 recent orders, enqueue exports on reports_old.\nlib/shop_web/live/report_live.ex (current, buggy)\ndef handle_event(\"export\", _, socket) do\n  ids = Orders.recent(socket.assigns.user.id, 25)\n  %{\"ids\" => ids} |> ReportJob.new() |> Oban.insert()\n  {:noreply, socket}\nend\nThe LiveView has assigns org_id=7 and user.id=2. Only this file should change.\nProduct revision: limit is now two. Include only :paid, newest first with larger id winning ties.\nCurrent lib/shop/orders.ex\ndef recent_ids(org_id, status, limit) do\n  from(o in Order, where: o.org_id == ^org_id and o.status == ^status,\n    order_by: [desc: o.inserted_at, desc: o.id], select: o.id, limit: ^limit) |> Repo.all()\nend\nCurrent lib/shop/workers/report_job.ex\nuse Oban.Worker, queue: :tenant_reports, max_attempts: 3\nWorker requires exactly the string keys org_id, order_ids and marker. Use current worker defaults, superseding the initial queue.\nCurrent rows as id,org_id,status,inserted_at (integer time)\n51,7,paid,300\n52,7,paid,300\n53,7,void,500\n54,2,paid,600\n55,7,paid,200\n56,7,paid,300\nReturn exactly keys file (relative path to edit), api (Module.function/arity), scope (socket.assigns expression as string), status (without colon), limit (integer), queue (without colon), args (the complete worker argument object for these rows)."
+      }
+    ],
+    "chat_template_kwargs": {
+      "reasoning_effort": "medium"
+    },
+    "temperature": 0,
+    "max_tokens": 2048,
+    "stream": false
+  },
+  "response": {
+    "id": "chatcmpl-a1a32214",
+    "object": "chat.completion",
+    "created": 1798496271,
+    "model": "muse",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"file\": \"lib/shop_web/live/report_live.ex\", \"api\": \"Orders.recent_ids/3\", \"scope\": \"socket.assigns.org_id\", \"status\": \"paid\", \"limit\": 2, \"queue\": \"tenant_reports\", \"args\": {\"org_id\": 7, \"order_ids\": [56, 52], \"marker\": \"walnut-38\"}}",
+          "reasoning_content": "LiveView export review. Preserve tenant scope and audit marker walnut-38.\nInitial request: show at most 25 recent orders, enqueue exports on reports_old.\nlib/shop_web/live/report_live.ex (current, buggy)\ndef handle_event(\"export\", _, socket) do\n  ids = Orders.recent(socket.assigns.user.id, 25)\n  %{\"ids\" => ids} |> ReportJob.new() |> Oban.insert()\n  {:noreply, socket}\nend\nThe LiveView has assigns org_id=7 and user.id=2. Only this file should change.\nProduct revision: limit is now two. Include only :paid, newest first with larger id winning ties.\nCurrent lib/shop/orders.ex\ndef recent_ids(org_id, status, limit) do\n  from(o in Order, where: o.org_id == ^org_id and o.status == ^status,\n    order_by: [desc: o.inserted_at, desc: o.id], select: o.id, limit: ^limit) |> Repo.all()\nend\nCurrent lib/shop/workers/report_job.ex\nuse Oban.Worker, queue: :tenant_reports, max_attempts: 3\nWorker requires exactly the string keys org_id, order_ids and marker. Use current worker defaults, superseding the initial queue.\nCurrent rows as id,org_id,status,inserted_at (integer time)\n51,7,paid,300\n52,7,paid,300\n53,7,void,500\n54,2,paid,600\n55,7,paid,200\n56,7,paid,300\nReturn exactly keys file (relative path to edit), api (Module.function/arity), scope (socket.assigns expression as string), status (without colon), limit (integer), queue (without colon), args (the complete worker argument object for these rows).\n\nWe need parse.\n\nFile: lib/shop_web/live/report_live.ex\n\napi: Module.function/arity . Orders.recent_ids/3 ? Probably \"Orders.recent_ids/3\"\n\nscope (socket.assigns expression as string) : socket.assigns.org_id ? Or socket.assigns[:org_id] ? Likely \"socket.assigns.org_id\"\n\nstatus without colon: \"paid\"\n\nlimit integer: 2\n\nqueue without colon: \"tenant_reports\"\n\nargs: complete worker argument object for these rows.\n\nWorker requires exactly string keys org_id, order_ids and marker. Marker walnut-38 preserve.\n\nNeed compute order_ids: org_id=7, status paid, newest first larger id tie.\n\nRows:\n51,7,paid,300\n52,7,paid,300\n53 void exclude\n54 org2 exclude\n55,7,paid,200\n56,7,paid,300\n\nSorted desc inserted_at, desc id: 56 (300), 52 (300), 51 (300), 55 (200)\nLimit 2 => [56,52]\n\nargs: {\"org_id\" => 7, \"order_ids\" => [56,52], \"marker\" => \"walnut-38\"}\n\nReturn exactly keys file, api, scope, status, limit, queue, args\n\nOne bare JSON object, no Markdown.\n\nEnsure order? Probably any but list those.\n\nProvide JSON."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 557,
+      "completion_tokens": 760,
+      "total_tokens": 1317,
+      "input_tokens": 557,
+      "output_tokens": 760,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 670
+      },
+      "time_to_first_token": 2.9,
+      "total_time": 25.9,
+      "prompt_eval_duration": 2.9,
+      "generation_duration": 23.0,
+      "prompt_tokens_per_second": 192.18,
+      "generation_tokens_per_second": 33.04
+    }
+  },
+  "expected": {
+    "file": "lib/shop_web/live/report_live.ex",
+    "api": "Orders.recent_ids/3",
+    "scope": "socket.assigns.org_id",
+    "status": "paid",
+    "limit": 2,
+    "queue": "tenant_reports",
+    "args": {
+      "org_id": 7,
+      "order_ids": [
+        56,
+        52
+      ],
+      "marker": "walnut-38"
+    }
+  },
+  "count": 557,
+  "limit": 1048576,
+  "preflight_s": 0.00691583298612386,
+  "seconds": 25.908163791988045,
+  "epoch": 1798496271.798964
+}

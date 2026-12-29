@@ -1,0 +1,26 @@
+warning: failed to subscribe to Mix events using TCP, reason: :eperm
+
+Compiling 34 files (.ex)
+    warning: attribute "status" in component ShopWeb.OrdersLive.filter_link/1 must be a :string, got: nil
+    │
+ 82 │       <.filter_link id="filter-all" status={nil} current={@status} />
+    │       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    │
+    └─ lib/shop_web/live/orders_live.ex:82: (file)
+
+Generated shop app
+warning: failed to subscribe to Mix events using TCP, reason: :eperm
+
+    warning: attribute "status" in component ShopWeb.OrdersLive.filter_link/1 must be a :string, got: nil
+    │
+ 82 │       <.filter_link id="filter-all" status={nil} current={@status} />
+    │       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    │
+    └─ lib/shop_web/live/orders_live.ex:82: (file)
+
+Running ExUnit with seed: 0, max_cases: 1
+
+....
+Finished in 0.3 seconds (0.00s async, 0.3s sync)
+
+Result: 4 passed

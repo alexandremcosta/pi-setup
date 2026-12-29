@@ -1,0 +1,121 @@
+--- a/lib/shop/pricing.ex
++++ b/lib/shop/pricing.ex
+@@ -1,18 +1,106 @@
+ defmodule Shop.Pricing do
++  @moduledoc """
++  Invoice pricing.
++
++  Every amount is an integer number of cents and the arithmetic is exact for
++  values up to 10^15 (Elixir integers are arbitrary precision, so no overflow,
++  and no floating point is ever involved).
++
++  Discounts and tax are split across the lines of an invoice in proportion to a
++  basis amount (gross for the discount, net for the tax) using the largest
++  remainder method: each line gets the floor of its exact share and the leftover
++  cents are handed out one at a time to the lines with the largest fractional
++  remainder, ties going to the lower id. The shares always add up to the amount
++  being split.
++  """
++
++  @tax_basis 10_000
++
++  @doc """
++  Builds one row per line, in the order of `lines`.
++
++  `discount_cents` must be an integer between 0 and the gross total inclusive.
++  `tax_bp` is the tax rate in basis points (825 = 8.25%).
++  """
+   def invoice(lines, discount_cents, tax_bp) do
+-    gross_total = Enum.sum(Enum.map(lines, &(&1.quantity * &1.unit_price_cents)))
++    gross_total = Enum.reduce(lines, 0, fn line, acc -> acc + gross(line) end)
+ 
+-    rows =
+-      Enum.map(lines, fn line ->
+-        gross = line.quantity * line.unit_price_cents
+-        discount = round(discount_cents * gross / gross_total)
+-        net = gross - discount
+-        tax = round(net * tax_bp / 10_000)
+-        %{id: line.id, quantity: line.quantity, gross: gross, discount: discount, net: net, tax: tax, total: net + tax}
+-      end)
++    if invalid_discount?(discount_cents, gross_total) do
++      {:error, :invalid_discount}
++    else
++      discounts = apportion(discount_cents, Enum.map(lines, &{&1.id, gross(&1)}))
+ 
+-    {:ok, rows}
++      rows =
++        Enum.map(Enum.zip(lines, discounts), fn {line, discount} ->
++          gross = gross(line)
++
++          %{id: line.id, quantity: line.quantity, gross: gross, discount: discount, net: gross - discount}
++        end)
++
++      tax_total = round_half_up(Enum.sum(Enum.map(rows, & &1.net)) * tax_bp, @tax_basis)
++      taxes = apportion(tax_total, Enum.map(rows, &{&1.id, &1.net}))
++
++      rows =
++        Enum.map(Enum.zip(rows, taxes), fn {row, tax} ->
++          Map.put(row, :tax, tax) |> Map.put(:total, row.net + tax)
++        end)
++
++      {:ok, rows}
++    end
+   end
+ 
+-  def refund(row, _already, quantity), do: {:ok, round(row.total / row.quantity) * quantity}
+-end
++  @doc """
++  Cents to refund for `quantity` more units of `row`.
++
++  Refunding units one batch at a time always adds up to exactly
++  `floor(row.total * k / row.quantity)` once `k` units have been refunded.
++  """
++  def refund(%{quantity: quantity, total: total}, already, units)
++      when is_integer(quantity) and quantity > 0 and is_integer(total) and is_integer(already) and
++             already >= 0 and is_integer(units) and units >= 1 and already + units <= quantity do
++    {:ok, div(total * (already + units), quantity) - div(total * already, quantity)}
++  end
++
++  def refund(_row, _already, _units), do: {:error, :invalid_quantity}
++
++  defp gross(%{quantity: quantity, unit_price_cents: unit_price}), do: quantity * unit_price
++
++  defp invalid_discount?(discount, gross_total)
++       when is_integer(discount) and discount >= 0 and discount <= gross_total,
++       do: false
++
++  defp invalid_discount?(_discount, _gross_total), do: true
++
++  # Splits `amount` across `weights` ({id, weight} pairs, weight >= 0) with the
++  # largest remainder method. Returns one share per weight, in the same order.
++  defp apportion(amount, weights) do
++    base = Enum.reduce(weights, 0, fn {_id, weight}, acc -> acc + weight end)
++
++    if amount == 0 or base == 0 do
++      Enum.map(weights, fn _ -> 0 end)
++    else
++      shares =
++        Enum.map(weights, fn {id, weight} ->
++          exact = amount * weight
++          floor = div(exact, base)
++          {id, floor, exact - floor * base}
++        end)
++
++      leftover = amount - Enum.reduce(shares, 0, fn {_id, floor, _rem}, acc -> acc + floor end)
++
++      # Largest remainder first, ties to the lower id.
++      winners =
++        shares
++        |> Enum.sort_by(fn {id, _floor, rem} -> {rem, -id} end, :desc)
++        |> Enum.take(leftover)
++        |> MapSet.new(&elem(&1, 0))
++
++      Enum.map(shares, fn
++        {id, floor, _rem} -> if MapSet.member?(winners, id), do: floor + 1, else: floor
++      end)
++    end
++  end
++
++  # Exact rounding half up for non-negative values: floor((2n + d) / 2d).
++  defp round_half_up(n, d) when n >= 0 and d > 0, do: div(2 * n + d, 2 * d)
++end

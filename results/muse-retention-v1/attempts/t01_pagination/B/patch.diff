@@ -1,0 +1,191 @@
+--- a/lib/shop/orders/pagination.ex
++++ b/lib/shop/orders/pagination.ex
+@@ -1,27 +1,173 @@
+ defmodule Shop.Orders.Pagination do
+-  @moduledoc "Order history pages."
++  @moduledoc """
++  Order history pages.
++
++  Cursor pagination (keyset) over the `(inserted_at, id)` pair, so orders that
++  share the same `inserted_at` are neither lost nor repeated, and orders created
++  between two page requests cannot shift an already returned order into a
++  different page.
++
++  Cursors are opaque Base64 strings. Any string that is not a cursor produced by
++  this module yields `{:error, :invalid_cursor}`; nothing here raises.
++  """
+   import Ecto.Query
+   alias Shop.{Repo, Scope}
+   alias Shop.Orders.Order
+ 
++  @default_limit 20
++  @max_limit 100
++  @min_limit 1
++
+   def page(%Scope{org_id: org_id}, opts) do
+-    limit = Keyword.get(opts, :limit, 20)
++    limit = clamp_limit(Keyword.get(opts, :limit, @default_limit))
++    base = base_query(org_id, opts[:status])
+ 
+-    query =
+-      from o in Order, where: o.org_id == ^org_id, order_by: [desc: o.inserted_at], limit: ^limit
++    with {:ok, after_pos} <- decode_cursor(opts[:after]),
++         {:ok, before_pos} <- decode_cursor(opts[:before]) do
++      cond do
++        after_pos -> {:ok, after_page(base, limit, after_pos)}
++        before_pos -> {:ok, before_page(base, limit, before_pos)}
++        true -> {:ok, first_page(base, limit)}
++      end
++    end
++  end
+ 
+-    query =
+-      case opts[:after] do
+-        nil -> query
+-        cursor ->
+-          {:ok, at, _} = DateTime.from_iso8601(cursor)
+-          where(query, [o], o.inserted_at < ^at)
+-      end
++  # --- queries ---------------------------------------------------------------
+ 
+-    entries = Repo.all(query)
++  defp base_query(org_id, nil), do: from(o in Order, where: o.org_id == ^org_id)
++
++  defp base_query(org_id, status),
++    do: from(o in Order, where: o.org_id == ^org_id and o.status == ^status)
++
++  defp older_than(query, %{inserted_at: at, id: id}),
++    do: where(query, [o], o.inserted_at < ^at or (o.inserted_at == ^at and o.id < ^id))
++
++  defp newer_than(query, %{inserted_at: at, id: id}),
++    do: where(query, [o], o.inserted_at > ^at or (o.inserted_at == ^at and o.id > ^id))
++
++  defp newest_first(query), do: order_by(query, [o], desc: o.inserted_at, desc: o.id)
++
++  defp oldest_first(query), do: order_by(query, [o], asc: o.inserted_at, asc: o.id)
++
++  # --- pages -----------------------------------------------------------------
++
++  defp first_page(base, limit) do
++    case Repo.all(base |> newest_first() |> limit(^limit_plus(limit))) do
++      [] -> empty_page()
++      rows -> finish_desc(rows, base, limit, false)
++    end
++  end
++
++  # `after` cursor: the page of *older* orders that follows it.
++  defp after_page(base, limit, pos) do
++    query = base |> older_than(pos) |> newest_first() |> limit(^limit_plus(limit))
++
++    case Repo.all(query) do
++      [] -> empty_page()
++      rows -> finish_desc(rows, base, limit, true)
++    end
++  end
++
++  # `before` cursor: the page of *newer* orders that immediately precedes it.
++  # Fetched oldest-first (closest to the cursor first), then reversed so the
++  # returned entries are always newest first.
++  defp before_page(base, limit, pos) do
++    query = base |> newer_than(pos) |> oldest_first() |> limit(^limit_plus(limit))
++
++    case Repo.all(query) do
++      [] ->
++        empty_page()
++
++      rows ->
++        {page_asc, prev_exists?} = split_page(rows, limit)
++        entries = Enum.reverse(page_asc)
++        first = hd(entries)
++        last = List.last(entries)
++
++        %{
++          entries: entries,
++          next_cursor:
++            if(exists_older?(base, last), do: encode_cursor(last), else: nil),
++          prev_cursor:
++            if(prev_exists?, do: encode_cursor(first), else: nil)
++        }
++    end
++  end
++
++  # Rows come back newest-first, possibly with one extra row used only to
++  # decide whether `next_cursor` should be non-nil.
++  defp finish_desc(rows, base, limit, has_cursor?) do
++    {entries, next_exists?} = split_page(rows, limit)
++    first = hd(entries)
+     last = List.last(entries)
+ 
+-    {:ok,
+-     %{entries: entries, next_cursor: last && DateTime.to_iso8601(last.inserted_at), prev_cursor: nil}}
++    %{
++      entries: entries,
++      next_cursor:
++        if(next_exists?, do: encode_cursor(last), else: nil),
++      prev_cursor:
++        if(has_cursor? and exists_newer?(base, first),
++          do: encode_cursor(first),
++          else: nil
++        )
++    }
+   end
+-end
++
++  defp empty_page, do: %{entries: [], next_cursor: nil, prev_cursor: nil}
++
++  # Splits `rows` into the first `limit` entries plus a flag telling whether a
++  # further row exists beyond them.
++  defp split_page(rows, limit) do
++    case Enum.split(rows, limit) do
++      {entries, []} -> {entries, false}
++      {entries, _more} -> {entries, true}
++    end
++  end
++
++  defp exists_newer?(base, %{inserted_at: at, id: id}),
++    do: Repo.exists?(newer_than(base, %{inserted_at: at, id: id}))
++
++  defp exists_older?(base, %{inserted_at: at, id: id}),
++    do: Repo.exists?(older_than(base, %{inserted_at: at, id: id}))
++
++  # --- cursors -----------------------------------------------------------------
++
++  # A cursor identifies one order by its (inserted_at, id) position.
++  defp encode_cursor(%{inserted_at: at, id: id}),
++    do: Base.encode64(:erlang.term_to_binary({at, id}))
++
++  defp decode_cursor(nil), do: {:ok, nil}
++
++  defp decode_cursor(cursor) when is_binary(cursor) do
++    try do
++      case Base.decode64(cursor) do
++        {:ok, bin} ->
++          case :erlang.binary_to_term(bin, [:safe]) do
++            {at, id} when is_integer(id) ->
++              if match?(%DateTime{}, at),
++                do: {:ok, %{inserted_at: at, id: id}},
++                else: {:error, :invalid_cursor}
++
++            _ ->
++              {:error, :invalid_cursor}
++          end
++
++        :error ->
++          {:error, :invalid_cursor}
++      end
++    rescue
++      _ -> {:error, :invalid_cursor}
++    end
++  end
++
++  defp decode_cursor(_), do: {:error, :invalid_cursor}
++
++  # --- options -----------------------------------------------------------------
++
++  defp clamp_limit(limit) when is_integer(limit),
++    do: limit |> max(@min_limit) |> min(@max_limit)
++
++  defp clamp_limit(_), do: @default_limit
++
++  defp limit_plus(limit), do: limit + 1
++end

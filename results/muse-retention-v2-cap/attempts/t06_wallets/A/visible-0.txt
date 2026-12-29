@@ -1,0 +1,11 @@
+warning: failed to subscribe to Mix events using TCP, reason: :eperm
+
+Compiling 37 files (.ex)
+     error: unknown key :pg for struct Postgrex.Error
+     │
+ 146 │   defp key_taken?(%Postgrex.Error{pg: pg}) when is_map(pg) do
+     │                   ^
+     │
+     └─ lib/shop/wallets.ex:146:19: Shop.Wallets.key_taken?/1
+
+== Type checking failed with errors ==

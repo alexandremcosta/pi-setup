@@ -1,0 +1,88 @@
+--- a/lib/shop/pricing.ex
++++ b/lib/shop/pricing.ex
+@@ -1,18 +1,74 @@
+ defmodule Shop.Pricing do
+   def invoice(lines, discount_cents, tax_bp) do
+-    gross_total = Enum.sum(Enum.map(lines, &(&1.quantity * &1.unit_price_cents)))
++    grosses = Enum.map(lines, fn line -> line.quantity * line.unit_price_cents end)
++    gross_total = Enum.sum(grosses)
+ 
+-    rows =
+-      Enum.map(lines, fn line ->
+-        gross = line.quantity * line.unit_price_cents
+-        discount = round(discount_cents * gross / gross_total)
+-        net = gross - discount
+-        tax = round(net * tax_bp / 10_000)
+-        %{id: line.id, quantity: line.quantity, gross: gross, discount: discount, net: net, tax: tax, total: net + tax}
+-      end)
++    if discount_cents < 0 or discount_cents > gross_total do
++      {:error, :invalid_discount}
++    else
++      discounts =
++        allocate(discount_cents, grosses, Enum.map(lines, & &1.id))
+ 
+-    {:ok, rows}
++      nets = Enum.zip_with(grosses, discounts, fn gross, discount -> gross - discount end)
++      net_total = Enum.sum(nets)
++
++      # Round half up on non-negative integers: floor((x + 5000) / 10000)
++      total_tax = div(net_total * tax_bp + 5_000, 10_000)
++
++      taxes = allocate(total_tax, nets, Enum.map(lines, & &1.id))
++
++      rows =
++        Enum.zip([lines, grosses, discounts, nets, taxes])
++        |> Enum.map(fn [line, gross, discount, net, tax] ->
++          %{id: line.id, quantity: line.quantity, gross: gross, discount: discount, net: net, tax: tax, total: net + tax}
++        end)
++
++      {:ok, rows}
++    end
+   end
+ 
+-  def refund(row, _already, quantity), do: {:ok, round(row.total / row.quantity) * quantity}
++  def refund(row, already_refunded_quantity, quantity) do
++    if quantity >= 1 and already_refunded_quantity >= 0 and
++         already_refunded_quantity + quantity <= row.quantity do
++      before = div(row.total * already_refunded_quantity, row.quantity)
++      after_refund = div(row.total * (already_refunded_quantity + quantity), row.quantity)
++      {:ok, after_refund - before}
++    else
++      {:error, :invalid_quantity}
++    end
++  end
++
++  # Largest remainder allocation of `amount` proportional to `bases`.
++  # Ties on fractional remainder go to lower id. Returns list aligned with input.
++  defp allocate(_amount, bases, _ids) when bases == [], do: []
++
++  defp allocate(amount, bases, ids) do
++    total = Enum.sum(bases)
++
++    if amount == 0 or total == 0 do
++      List.duplicate(0, length(bases))
++    else
++      computed =
++        Enum.zip(bases, ids)
++        |> Enum.with_index()
++        |> Enum.map(fn {{base, id}, idx} ->
++          numerator = amount * base
++          floor = div(numerator, total)
++          remainder = rem(numerator, total)
++          {idx, id, floor, remainder}
++        end)
++
++      leftover = amount - Enum.sum(Enum.map(computed, &elem(&1, 2)))
++
++      winners =
++        computed
++        |> Enum.sort_by(fn {_idx, id, _floor, remainder} -> {-remainder, id} end)
++        |> Enum.take(leftover)
++        |> MapSet.new(fn {idx, _id, _floor, _rem} -> idx end)
++
++      Enum.map(computed, fn {idx, _id, floor, _rem} ->
++        if MapSet.member?(winners, idx), do: floor + 1, else: floor
++      end)
++    end
++  end
+ end

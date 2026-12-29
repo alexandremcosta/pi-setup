@@ -1,0 +1,264 @@
+[
+  {
+    "type": "response",
+    "command": "prompt",
+    "success": true,
+    "data": {
+      "disposition": "started"
+    }
+  },
+  {
+    "type": "message_end",
+    "message": {
+      "role": "user",
+      "content": [
+        {
+          "type": "text",
+          "text": "Read rev2.txt using the read tool. Record these requirements for later. Briefly acknowledge only this file in one sentence."
+        }
+      ],
+      "timestamp": 1798498967274
+    }
+  },
+  {
+    "type": "message_end",
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "Read",
+          "thinkingSignature": "reasoning_content"
+        },
+        {
+          "type": "toolCall",
+          "id": "call_5c3c1607",
+          "name": "read",
+          "arguments": {
+            "path": "rev2.txt"
+          }
+        }
+      ],
+      "api": "openai-completions",
+      "provider": "localbench",
+      "model": "muse",
+      "usage": {
+        "input": 59,
+        "output": 50,
+        "cacheRead": 10790,
+        "cacheWrite": 0,
+        "reasoning": 1,
+        "totalTokens": 10899,
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "total": 0,
+          "totalFromProvider": false
+        }
+      },
+      "stopReason": "toolUse",
+      "timestamp": 1798498967277,
+      "responseId": "chatcmpl-2eee21ec",
+      "rawStopReason": "tool_calls",
+      "durationMs": 2596,
+      "thinkingLevel": "low"
+    }
+  },
+  {
+    "type": "tool_execution_start",
+    "toolCallId": "call_5c3c1607",
+    "toolName": "read",
+    "args": {
+      "path": "rev2.txt"
+    }
+  },
+  {
+    "type": "tool_execution_end",
+    "toolCallId": "call_5c3c1607",
+    "toolName": "read",
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Revision 2. Status now paid. Queue now tenant_reports. Max attempts now 4.\nKeep the query API. Break ties by larger id first.\nInclude the minimum amount itself."
+        }
+      ],
+      "structuredContent": "Revision 2. Status now paid. Queue now tenant_reports. Max attempts now 4.\nKeep the query API. Break ties by larger id first.\nInclude the minimum amount itself."
+    },
+    "isError": false,
+    "durationMs": 2
+  },
+  {
+    "type": "message_end",
+    "message": {
+      "role": "toolResult",
+      "toolCallId": "call_5c3c1607",
+      "toolName": "read",
+      "content": [
+        {
+          "type": "text",
+          "text": "Revision 2. Status now paid. Queue now tenant_reports. Max attempts now 4.\nKeep the query API. Break ties by larger id first.\nInclude the minimum amount itself."
+        }
+      ],
+      "isError": false,
+      "durationMs": 2,
+      "timestamp": 1798498969876
+    }
+  },
+  {
+    "type": "message_end",
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "Ack",
+          "thinkingSignature": "reasoning_content"
+        },
+        {
+          "type": "text",
+          "text": "Acknowledged `rev2.txt` and recorded its requirements for later."
+        }
+      ],
+      "api": "openai-completions",
+      "provider": "localbench",
+      "model": "muse",
+      "usage": {
+        "input": 108,
+        "output": 24,
+        "cacheRead": 10847,
+        "cacheWrite": 0,
+        "reasoning": 1,
+        "totalTokens": 10979,
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "total": 0,
+          "totalFromProvider": false
+        }
+      },
+      "stopReason": "stop",
+      "timestamp": 1798498969878,
+      "responseId": "chatcmpl-42ba5f19",
+      "rawStopReason": "stop",
+      "durationMs": 1925,
+      "thinkingLevel": "low"
+    }
+  },
+  {
+    "type": "agent_end",
+    "messages": [
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "Read rev2.txt using the read tool. Record these requirements for later. Briefly acknowledge only this file in one sentence."
+          }
+        ],
+        "timestamp": 1798498967274
+      },
+      {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "Read",
+            "thinkingSignature": "reasoning_content"
+          },
+          {
+            "type": "toolCall",
+            "id": "call_5c3c1607",
+            "name": "read",
+            "arguments": {
+              "path": "rev2.txt"
+            }
+          }
+        ],
+        "api": "openai-completions",
+        "provider": "localbench",
+        "model": "muse",
+        "usage": {
+          "input": 59,
+          "output": 50,
+          "cacheRead": 10790,
+          "cacheWrite": 0,
+          "reasoning": 1,
+          "totalTokens": 10899,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "total": 0,
+            "totalFromProvider": false
+          }
+        },
+        "stopReason": "toolUse",
+        "timestamp": 1798498967277,
+        "responseId": "chatcmpl-2eee21ec",
+        "rawStopReason": "tool_calls",
+        "durationMs": 2596,
+        "thinkingLevel": "low"
+      },
+      {
+        "role": "toolResult",
+        "toolCallId": "call_5c3c1607",
+        "toolName": "read",
+        "content": [
+          {
+            "type": "text",
+            "text": "Revision 2. Status now paid. Queue now tenant_reports. Max attempts now 4.\nKeep the query API. Break ties by larger id first.\nInclude the minimum amount itself."
+          }
+        ],
+        "isError": false,
+        "durationMs": 2,
+        "timestamp": 1798498969876
+      },
+      {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "Ack",
+            "thinkingSignature": "reasoning_content"
+          },
+          {
+            "type": "text",
+            "text": "Acknowledged `rev2.txt` and recorded its requirements for later."
+          }
+        ],
+        "api": "openai-completions",
+        "provider": "localbench",
+        "model": "muse",
+        "usage": {
+          "input": 108,
+          "output": 24,
+          "cacheRead": 10847,
+          "cacheWrite": 0,
+          "reasoning": 1,
+          "totalTokens": 10979,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "total": 0,
+            "totalFromProvider": false
+          }
+        },
+        "stopReason": "stop",
+        "timestamp": 1798498969878,
+        "responseId": "chatcmpl-42ba5f19",
+        "rawStopReason": "stop",
+        "durationMs": 1925,
+        "thinkingLevel": "low"
+      }
+    ],
+    "willRetry": false
+  }
+]

@@ -1,0 +1,25 @@
+warning: failed to subscribe to Mix events using TCP, reason: :eperm
+
+Compiling 35 files (.ex)
+Generated shop app
+warning: failed to subscribe to Mix events using TCP, reason: :eperm
+
+Running ExUnit with seed: 0, max_cases: 1
+
+..........
+
+  1) test a cursor from another organization stays scoped (Shop.HiddenTest)
+     test/hidden_test.exs:88
+     ** (MatchError) no match of right hand side value:
+
+         {:error, :invalid_cursor}
+
+     code: {:ok, p} = Orders.page_orders(scope, after: cursor)
+     stacktrace:
+       test/hidden_test.exs:90: (test)
+
+
+Finished in 0.2 seconds (0.00s async, 0.2s sync)
+
+Result: 10/11 passed
+Failed: 1 test

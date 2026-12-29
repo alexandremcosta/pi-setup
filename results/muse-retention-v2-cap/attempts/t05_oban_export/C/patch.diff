@@ -1,0 +1,262 @@
+--- a/lib/shop/exports.ex
++++ b/lib/shop/exports.ex
+@@ -1,11 +1,60 @@
+ defmodule Shop.Exports do
+-  alias Shop.{Repo, Scope}
++  @moduledoc """
++  Order exports.
++
++  A request is identified by `(org_id, key)`. Only admins may request an export. The
++  same key never creates a second export, whether the request arrives concurrently or
++  long after the first one finished and its job was pruned: the export row is the
++  record of the request, and a unique index on `(org_id, key)` makes the duplicate
++  impossible at the database level. A duplicate request returns the existing export
++  and neither writes an audit entry nor enqueues a job.
++
++  The job is enqueued in the transaction that creates the export, as every other job
++  of this project.
++  """
++  alias Shop.{Audit, Repo, Scope}
+   alias Shop.Exports.Export
+   alias Shop.Workers.ExportWorker
+ 
++  @doc "Requests an export of the orders of the organization, identified by `key`."
+   def request_export(%Scope{} = scope, key) do
+-    export = Repo.insert!(%Export{org_id: scope.org_id, user_id: scope.user_id, key: key})
+-    Oban.insert!(ExportWorker.new(%{"export_id" => export.id}))
+-    {:ok, export}
++    unless Scope.admin?(scope), do: {:error, :forbidden}
++
++    case Repo.transaction(fn -> request!(scope, key) end) do
++      {:ok, export} -> {:ok, export}
++      {:error, reason} -> {:error, reason}
++    end
+   end
+-end
++
++  def fetch_export(%Scope{org_id: org_id}, key), do: Repo.get_by(Export, org_id: org_id, key: key)
++
++  defp request!(%Scope{} = scope, key) do
++    case insert(scope, key) do
++      {:created, export} ->
++        Audit.log!(scope, "export.requested", "export", export.id)
++        ExportWorker.enqueue!(export)
++        export
++
++      :duplicate ->
++        # Another request with the same key won the unique index and enqueued the job.
++        case fetch_export(scope, key) do
++          %Export{} = export -> export
++          nil -> Repo.rollback(:not_found)
++        end
++    end
++  end
++
++  # Inserts the export, or reports the key as taken. The insert never raises on a
++  # duplicate: `on_conflict: :nothing` skips it and returns no row, so the struct
++  # keeps `id: nil`. A struct with an id can therefore only come from this insert.
++  defp insert(scope, key) do
++    case Repo.insert(
++           %Export{org_id: scope.org_id, user_id: scope.user_id, key: key},
++           on_conflict: :nothing,
++           conflict_target: [:org_id, :key]
++         ) do
++      {:ok, %Export{id: id} = export} when not is_nil(id) -> {:created, export}
++      _ -> :duplicate
++    end
++  end
++end--- a/lib/shop/exports/export.ex
++++ b/lib/shop/exports/export.ex
+@@ -1,4 +1,16 @@
+ defmodule Shop.Exports.Export do
++  @moduledoc """
++  A requested export of the orders of one organization.
++
++  `key` identifies the request inside the organization: the same key never produces
++  a second export, whether the request arrives concurrently or after the export and
++  its job are gone. The export is the only record of the request, so it outlives the
++  job.
++
++  `stored_at` and `mailed_at` record which steps of the export already succeeded, so
++  a retry of the job never repeats a step that succeeded. `attempts` counts the runs
++  of the job, as a fallback for detecting the last attempt.
++  """
+   use Ecto.Schema
+ 
+   schema "exports" do
+@@ -6,6 +18,9 @@
+     field :user_id, :integer
+     field :key, :string
+     field :status, :string, default: "queued"
++    field :stored_at, :utc_datetime_usec
++    field :mailed_at, :utc_datetime_usec
++    field :attempts, :integer, default: 0
+     timestamps(type: :utc_datetime_usec)
+   end
+-end
++end--- a/lib/shop/workers/export_worker.ex
++++ b/lib/shop/workers/export_worker.ex
+@@ -1,17 +1,134 @@
+ defmodule Shop.Workers.ExportWorker do
+-  use Oban.Worker, queue: :exports
++  @moduledoc """
++  Builds the CSV export of the orders of one organization, stores it and emails the
++  requester.
+ 
+-  alias Shop.Repo
++  Job conventions: the job is enqueued in the transaction that creates the export,
++  args carry ids only and always include `org_id`, the export is reloaded scoped by
++  `org_id`, a job whose export is gone returns `{:cancel, :not_found}`, and
++  performing a job twice has the effect of once.
++
++  The export row keeps the progress of the job: `stored_at` and `mailed_at` are
++  written as soon as a step succeeds, so a retry never repeats a step that already
++  succeeded. A step that fails returns an error, which makes Oban retry the job;
++  when the last attempt fails the export is marked "failed". A job whose export is
++  already "done" does nothing.
++  """
++  @max_attempts 3
++
++  use Oban.Worker, queue: :exports, max_attempts: @max_attempts
++
++  import Ecto.Query
++  alias Shop.{Repo, Storage}
+   alias Shop.Exports.Export
++  alias Shop.Orders.Order
++
++  @subject "Export ready"
++  @header "id,status,total_cents"
++
++  @doc "Enqueues the job of an export. Runs inside the transaction that creates it."
++  def enqueue!(%Export{id: id, org_id: org_id}) do
++    %{"org_id" => org_id, "export_id" => id}
++    |> new()
++    |> Oban.insert!()
++  end
++
++  @doc "The object storage adapter used by the job."
++  def storage, do: Application.get_env(:shop, :storage, Storage)
++
++  @doc "The mail adapter used by the job."
++  def mailer, do: Application.get_env(:shop, :mailer, Shop.Mailer)
+ 
+   @impl Oban.Worker
+-  def perform(%Oban.Job{args: %{"export_id" => id}}) do
+-    export = Repo.get!(Export, id)
+-    orders = Repo.all(Shop.Orders.Order)
+-    csv = Enum.map_join(orders, "\n", &"#{&1.id},#{&1.status},#{&1.total_cents}")
+-    :ok = Shop.Storage.put("exports/#{export.id}.csv", csv)
+-    :ok = Shop.Mailer.deliver(export.org_id, export.user_id, "Export ready")
+-    export |> Ecto.Changeset.change(status: "done") |> Repo.update!()
+-    :ok
++  def perform(%Oban.Job{args: %{"export_id" => export_id} = args} = job) do
++    case fetch(export_id, args["org_id"]) do
++      nil -> {:cancel, :not_found}
++      %Export{status: "done"} -> :ok
++      export -> run(job, export)
++    end
+   end
+-end
++
++  defp fetch(id, nil), do: Repo.get(Export, id)
++  defp fetch(id, org_id), do: Repo.get_by(Export, id: id, org_id: org_id)
++
++  defp run(job, export) do
++    attempts = count_attempt(export)
++
++    with :ok <- store(export),
++         :ok <- mail(export) do
++      set_status(export, "done")
++      :ok
++    else
++      {:error, reason} -> fail(job, export, attempts, reason)
++    end
++  end
++
++  # 1. The CSV, stored under the export's own key.
++  defp store(%Export{stored_at: %DateTime{}}), do: :ok
++
++  defp store(%Export{} = export) do
++    case storage().put(object_key(export), csv(export.org_id)) do
++      :ok ->
++        set_step(export, :stored_at)
++        :ok
++
++      {:error, reason} ->
++        {:error, reason}
++    end
++  end
++
++  # 2. The mail to the requester.
++  defp mail(%Export{mailed_at: %DateTime{}}), do: :ok
++
++  defp mail(%Export{} = export) do
++    case mailer().deliver(export.org_id, export.user_id, @subject) do
++      :ok ->
++        set_step(export, :mailed_at)
++        :ok
++
++      {:error, reason} ->
++        {:error, reason}
++    end
++  end
++
++  defp fail(job, export, attempts, reason) do
++    if last?(job, attempts), do: set_status(export, "failed")
++    {:error, reason}
++  end
++
++  # The attempt Oban reports, or the one this job recorded itself.
++  defp last?(%Oban.Job{attempt: attempt, max_attempts: max}, attempts)
++       when is_integer(attempt) and is_integer(max) and attempt > 0 do
++    attempt >= max or attempts >= @max_attempts
++  end
++
++  defp last?(_job, attempts), do: attempts >= @max_attempts
++
++  defp count_attempt(%Export{id: id, attempts: attempts}) do
++    attempts = (attempts || 0) + 1
++    Repo.update_all(from(e in Export, where: e.id == ^id), inc: [attempts: 1])
++    attempts
++  end
++
++  defp set_status(export, status) do
++    export |> Ecto.Changeset.change(status: status) |> Repo.update!()
++  end
++
++  defp set_step(export, field) do
++    export |> Ecto.Changeset.change(%{field => DateTime.utc_now()}) |> Repo.update!()
++  end
++
++  defp object_key(%Export{id: id, org_id: org_id}), do: "exports/#{org_id}/#{id}.csv"
++
++  defp csv(org_id) do
++    rows =
++      Repo.all(
++        from o in Order,
++          where: o.org_id == ^org_id,
++          order_by: [asc: o.id],
++          select: {o.id, o.status, o.total_cents}
++      )
++
++    Enum.join([@header | Enum.map(rows, fn {id, status, total} -> "#{id},#{status},#{total}" end)], "\n")
++  end
++end--- a/priv/repo/migrations/20260103000000_exports_idempotency.exs
++++ b/priv/repo/migrations/20260103000000_exports_idempotency.exs
+@@ -0,0 +1,16 @@
++defmodule Shop.Repo.Migrations.ExportsIdempotency do
++  use Ecto.Migration
++
++  def change do
++    # One export per key, per organization. The database enforces it, so concurrent
++    # requests for the same key cannot create a second export.
++    create unique_index(:exports, [:org_id, :key])
++
++    # Progress of the export job: which steps already succeeded and how often it ran.
++    alter table(:exports) do
++      add :stored_at, :utc_datetime_usec
++      add :mailed_at, :utc_datetime_usec
++      add :attempts, :integer, null: false, default: 0
++    end
++  end
++end

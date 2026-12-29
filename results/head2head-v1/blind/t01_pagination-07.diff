@@ -1,0 +1,253 @@
+--- a/lib/shop/orders/pagination.ex
++++ b/lib/shop/orders/pagination.ex
+@@ -1,27 +1,230 @@
+ defmodule Shop.Orders.Pagination do
+-  @moduledoc "Order history pages."
++  @moduledoc """
++  Keyset (cursor) pagination for the order history.
++
++  Orders are listed newest first, by `inserted_at` descending and then `id` descending, so
++  the pair `(inserted_at, id)` is a total order even when many orders share a timestamp.
++  A cursor stores exactly that key, taken from the order at the edge of the page it points
++  from. Because a cursor is a key and not an offset, orders created while somebody browses
++  the history can never make an order show up twice or be skipped: the following page is
++  always "everything strictly older than this key", nothing more and nothing less.
++
++  Cursors are opaque, canonical base64 strings. Anything that is not byte for byte what
++  this module produced - truncated, re-padded, garbled or of another shape - is reported
++  as `{:error, :invalid_cursor}` and never raises.
++  """
+   import Ecto.Query
+   alias Shop.{Repo, Scope}
+   alias Shop.Orders.Order
+ 
+-  def page(%Scope{org_id: org_id}, opts) do
+-    limit = Keyword.get(opts, :limit, 20)
+-
+-    query =
+-      from o in Order, where: o.org_id == ^org_id, order_by: [desc: o.inserted_at], limit: ^limit
+-
+-    query =
+-      case opts[:after] do
+-        nil -> query
+-        cursor ->
+-          {:ok, at, _} = DateTime.from_iso8601(cursor)
+-          where(query, [o], o.inserted_at < ^at)
+-      end
+-
+-    entries = Repo.all(query)
+-    last = List.last(entries)
++  @default_limit 20
++  @max_limit 100
++  @version "v1"
++  @separator "|"
++  @base64 ~r/\A[A-Za-z0-9+\/]+={0,2}\z/
++  @digits ~r/\A-?[0-9]+\z/
++  @max_cursor_bytes 256
++
++  @doc """
++  One page of the caller's organization's orders, newest first.
++
++  Options:
++
++    * `:limit` - page size, default 20, clamped to `1..100`
++    * `:status` - only orders with this status
++    * `:after` - a `next_cursor`: the page of older orders that follows it
++    * `:before` - a `prev_cursor`: the page of newer orders that immediately precedes it
++
++  A nil option means absent. Returns
++  `{:ok, %{entries: [order], next_cursor: cursor | nil, prev_cursor: cursor | nil}}`
++  or `{:error, :invalid_cursor}`.
++  """
++  def page(%Scope{} = scope, opts \\ []) do
++    with {:ok, limit} <- fetch_limit(opts),
++         {:ok, after_key} <- decode_cursor(Keyword.get(opts, :after)),
++         {:ok, before_key} <- decode_cursor(Keyword.get(opts, :before)) do
++      load(scope, opts, limit, after_key, before_key)
++    end
++  end
++
++  ## Pages
++
++  # The first page, or a page of orders older than `after_key`. Both are read newest first.
++  defp load(scope, opts, limit, after_key, nil) do
++    entries =
++      scope
++      |> newest_first(opts, limit)
++      |> keyset(after_key, :older)
++      |> Repo.all()
++
++    cursors(scope, opts, entries)
++  end
++
++  # A page of orders newer than `before_key`: the `limit` orders immediately above the
++  # cursor. Read oldest first, so the last row fetched is the closest to the cursor, and
++  # flipped back to newest first before it is returned.
++  defp load(scope, opts, limit, after_key, before_key) do
++    entries =
++      scope
++      |> oldest_first(opts, limit)
++      |> keyset(before_key, :newer)
++      |> keyset(after_key, :older)
++      |> Repo.all()
++      |> Enum.reverse()
++
++    cursors(scope, opts, entries)
++  end
++
++  # `next_cursor` exists exactly when matching orders older than the last entry are left,
++  # `prev_cursor` exactly when matching orders newer than the first entry are left. Both
++  # are asked for directly, so a page never promises a cursor that leads nowhere.
++  defp cursors(scope, opts, entries) do
++    first = entries |> List.first() |> key_of()
++    last = entries |> List.last() |> key_of()
+ 
+     {:ok,
+-     %{entries: entries, next_cursor: last && DateTime.to_iso8601(last.inserted_at), prev_cursor: nil}}
+-  end
+-end
++     %{
++       entries: entries,
++       next_cursor: cursor_for(scope, opts, last, :older),
++       prev_cursor: cursor_for(scope, opts, first, :newer)
++     }}
++  end
++
++  defp cursor_for(_scope, _opts, nil, _direction), do: nil
++
++  defp cursor_for(scope, opts, key, direction) do
++    if exists?(scope, opts, key, direction), do: encode_key(key)
++  end
++
++  ## Queries
++
++  defp newest_first(scope, opts, limit) do
++    org_id = scope.org_id
++
++    from(o in Order,
++      where: o.org_id == ^org_id,
++      order_by: [desc: o.inserted_at, desc: o.id],
++      limit: ^limit
++    )
++    |> only_status(opts)
++  end
++
++  defp oldest_first(scope, opts, limit) do
++    org_id = scope.org_id
++
++    from(o in Order,
++      where: o.org_id == ^org_id,
++      order_by: [asc: o.inserted_at, asc: o.id],
++      limit: ^limit
++    )
++    |> only_status(opts)
++  end
++
++  defp only_status(query, opts) do
++    case opts[:status] do
++      nil -> query
++      status -> where(query, [o], o.status == ^status)
++    end
++  end
++
++  # The keyset condition: strictly older (or newer) than `(inserted_at, id)`, with the id
++  # breaking ties between orders that share a timestamp.
++  defp keyset(query, nil, _direction), do: query
++
++  defp keyset(query, {at, id}, :older) do
++    where(query, [o], o.inserted_at < ^at or (o.inserted_at == ^at and o.id < ^id))
++  end
++
++  defp keyset(query, {at, id}, :newer) do
++    where(query, [o], o.inserted_at > ^at or (o.inserted_at == ^at and o.id > ^id))
++  end
++
++  defp exists?(scope, opts, key, direction) do
++    org_id = scope.org_id
++    one = 1
++
++    from(o in Order,
++      where: o.org_id == ^org_id,
++      select: o.id,
++      limit: ^one
++    )
++    |> only_status(opts)
++    |> keyset(key, direction)
++    |> Repo.one()
++    |> case do
++      nil -> false
++      _id -> true
++    end
++  end
++
++  ## Keys
++
++  defp key_of(nil), do: nil
++  defp key_of(%Order{inserted_at: %DateTime{} = at, id: id}), do: {at, id}
++  defp key_of(%Order{}), do: nil
++
++  # A cursor carries the timestamp as microseconds since the epoch and the id as an
++  # integer: exact for `utc_datetime_usec` columns and unique per order.
++  defp encode_key({at, id}), do: encode_key(DateTime.to_unix(at, :microsecond), id)
++
++  defp encode_key(at_us, id) do
++    Base.encode64(@version <> @separator <> Integer.to_string(at_us) <> @separator <> Integer.to_string(id))
++  end
++
++  defp decode_cursor(nil), do: {:ok, nil}
++
++  defp decode_cursor(cursor) when is_binary(cursor) do
++    with true <- well_formed?(cursor),
++         {:ok, raw} <- Base.decode64(cursor),
++         [@version, at_raw, id_raw] <- String.split(raw, @separator),
++         {:ok, at_us} <- integer_part(at_raw),
++         {:ok, id} <- integer_part(id_raw),
++         {:ok, at} <- DateTime.from_unix(at_us, :microsecond),
++         true <- encode_key(at_us, id) == cursor do
++      {:ok, {at, id}}
++    else
++      _ -> {:error, :invalid_cursor}
++    end
++  end
++
++  defp decode_cursor(_), do: {:error, :invalid_cursor}
++
++  # Our own cursors only: the canonical base64 alphabet, at a length that can only come
++  # from us. Everything else - truncated, garbled, another encoding - is rejected here.
++  defp well_formed?(cursor) do
++    byte_size(cursor) <= @max_cursor_bytes and rem(byte_size(cursor), 4) == 0 and
++      Regex.match?(@base64, cursor)
++  end
++
++  # One spelling per key - no leading zeros, no signs our cursors never carry - so the
++  # round trip above cannot be fooled by a lookalike string.
++  defp integer_part(string) do
++    with true <- Regex.match?(@digits, string),
++         {value, ""} <- Integer.parse(string),
++         true <- Integer.to_string(value) == string do
++      {:ok, value}
++    else
++      _ -> :error
++    end
++  end
++
++  ## Limit
++
++  defp fetch_limit(opts) do
++    case Keyword.get(opts, :limit) do
++      nil -> {:ok, @default_limit}
++      limit when is_integer(limit) -> {:ok, clamp(limit)}
++      limit when is_binary(limit) -> parse_limit(limit)
++      _ -> {:ok, @default_limit}
++    end
++  end
++
++  defp parse_limit(limit) do
++    case Integer.parse(limit) do
++      {value, ""} -> {:ok, clamp(value)}
++      _ -> {:ok, @default_limit}
++    end
++  end
++
++  defp clamp(limit), do: limit |> max(1) |> min(@max_limit)
++end

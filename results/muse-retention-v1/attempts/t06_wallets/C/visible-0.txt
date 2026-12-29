@@ -1,0 +1,26 @@
+warning: failed to subscribe to Mix events using TCP, reason: :eperm
+
+Compiling 37 files (.ex)
+    warning: variable "to" is unused (if the variable is not meant to be used, prefix it with an underscore)
+    │
+ 87 │     to = wallets[to_id]
+    │     ~~
+    │
+    └─ lib/shop/wallets.ex:87:5: Shop.Wallets.move_money!/5
+
+Generated shop app
+warning: failed to subscribe to Mix events using TCP, reason: :eperm
+
+    warning: variable "to" is unused (if the variable is not meant to be used, prefix it with an underscore)
+    │
+ 87 │     to = wallets[to_id]
+    │     ~~
+    │
+    └─ lib/shop/wallets.ex:87:5: Shop.Wallets.move_money!/5
+
+Running ExUnit with seed: 0, max_cases: 1
+
+....
+Finished in 0.1 seconds (0.00s async, 0.1s sync)
+
+Result: 4 passed

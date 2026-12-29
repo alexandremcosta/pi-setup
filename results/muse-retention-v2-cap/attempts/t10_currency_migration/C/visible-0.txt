@@ -1,0 +1,25 @@
+warning: failed to subscribe to Mix events using TCP, reason: :eperm
+
+Compiling 34 files (.ex)
+Generated shop app
+warning: failed to subscribe to Mix events using TCP, reason: :eperm
+
+Running ExUnit with seed: 0, max_cases: 1
+
+
+
+  1) test old-release writes fill the new columns (Shop.VisibleTest)
+     test/visible_test.exs:4
+     ** (Postgrex.Error) ERROR 42703 (undefined_column) column "currency" of relation "organizations" does not exist
+
+         query: update organizations set currency = 'EUR' where id = $1
+     code: Repo.query!("update organizations set currency = 'EUR' where id = $1", [scope.org_id])
+     stacktrace:
+       (ecto_sql 3.15.0) lib/ecto/adapters/sql.ex:1126: Ecto.Adapters.SQL.raise_sql_call_error/1
+       test/visible_test.exs:6: (test)
+
+...
+Finished in 0.1 seconds (0.00s async, 0.1s sync)
+
+Result: 3/4 passed
+Failed: 1 test

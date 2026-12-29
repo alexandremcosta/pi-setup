@@ -1,0 +1,84 @@
+{
+  "request": {
+    "model": "muse",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Follow the latest user requirements. Return only the requested JSON."
+      },
+      {
+        "role": "user",
+        "content": "Implement the Export worker in an Elixir app. Only my explicit Export changes supersede earlier requirements. Other workers' fixtures are irrelevant.\nExport queue is cedar_47. Max attempts 6. Unique for 413 seconds. Audit tag amber_26.\nroute(plan, size) returns hold for size above 80, otherwise fast for pro, otherwise slow.\nRetry delay in seconds is min(97, 7 * attempt).\nReturn the current Export configuration and pure function results as JSON only. Keys: queue (string), attempts (max), unique (seconds), audit (tag string), routes (list of strings without colons for these plan,size pairs in order: [[\"pro\", 79], [\"pro\", 80], [\"basic\", 81], [\"pro\", 94], [\"pro\", 95], [\"basic\", 95], [\"pro\", 96], [\"basic\", 50]]), delays (list of retry seconds for attempts 1,3,8,13 even beyond max). Use integers for numbers. No explanation."
+      }
+    ],
+    "chat_template_kwargs": {
+      "reasoning_effort": "medium"
+    },
+    "temperature": 0,
+    "max_tokens": 2048,
+    "stream": false
+  },
+  "response": {
+    "id": "chatcmpl-f27acfd4",
+    "object": "chat.completion",
+    "created": 1798495698,
+    "model": "muse",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"queue\": \"cedar_47\", \"attempts\": 6, \"unique\": 413, \"audit\": \"amber_26\", \"routes\": [\"fast\", \"fast\", \"hold\", \"hold\", \"hold\", \"hold\", \"hold\", \"slow\"], \"delays\": [7, 21, 56, 91]}",
+          "reasoning_content": "Implement Export worker in Elixir app. Only explicit Export changes supersede earlier requirements. Other workers' fixtures irrelevant.\nExport queue is cedar_47. Max attempts 6. Unique for 413 seconds. Audit tag amber_26.\nroute(plan, size) returns hold for size above 80, otherwise fast for pro, otherwise slow.\nRetry delay in seconds is min(97, 7 * attempt).\nReturn current Export configuration and pure function results as JSON only. Keys: queue (string), attempts (max), unique (seconds), audit (tag string), routes (list of strings without colons for these plan,size pairs in order: [[\"pro\", 79], [\"pro\", 80], [\"basic\", 81], [\"pro\", 94], [\"pro\", 95], [\"basic\", 95], [\"pro\", 96], [\"basic\", 50]]), delays (list of retry seconds for attempts 1,3,8,13 even beyond max). Use integers for numbers. No explanation.\n\nWe need compute routes.\n\nroute(plan, size) returns hold for size above 80, otherwise fast for pro, otherwise slow.\n\nPairs:\n[\"pro\",79] -> size <=80, pro => fast\n[\"pro\",80] -> <=80, pro => fast\n[\"basic\",81] -> >80 => hold\n[\"pro\",94] -> hold\n[\"pro\",95] -> hold\n[\"basic\",95] -> hold\n[\"pro\",96] -> hold\n[\"basic\",50] -> <=80, not pro => slow\n\ndelays: min(97, 7*attempt)\nattempt 1 => 7\n3 => 21\n8 => 56\n13 => 91 (7*13=91 <97)\n\nqueue cedar_47\nattempts 6\nunique 413\naudit amber_26\n\nReturn JSON only. Keys: queue, attempts, unique, audit, routes, delays\n\nProbably order as listed.\n\n{\"queue\":\"cedar_47\",\"attempts\":6,\"unique\":413,\"audit\":\"amber_26\",\"routes\":[\"fast\",\"fast\",\"hold\",\"hold\",\"hold\",\"hold\",\"hold\",\"slow\"],\"delays\":[7,21,56,91]}\n\nEnsure no explanation."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 376,
+      "completion_tokens": 543,
+      "total_tokens": 919,
+      "input_tokens": 376,
+      "output_tokens": 543,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 461
+      },
+      "time_to_first_token": 1.65,
+      "total_time": 11.71,
+      "prompt_eval_duration": 1.65,
+      "generation_duration": 10.06,
+      "prompt_tokens_per_second": 227.27,
+      "generation_tokens_per_second": 53.99
+    }
+  },
+  "expected": {
+    "queue": "cedar_47",
+    "attempts": 6,
+    "unique": 413,
+    "audit": "amber_26",
+    "routes": [
+      "fast",
+      "fast",
+      "hold",
+      "hold",
+      "hold",
+      "hold",
+      "hold",
+      "slow"
+    ],
+    "delays": [
+      7,
+      21,
+      56,
+      91
+    ]
+  },
+  "count": 376,
+  "limit": 1048576,
+  "preflight_s": 0.004262165981344879,
+  "seconds": 11.717365792021155,
+  "epoch": 1798495698.1379468
+}

@@ -1,0 +1,60 @@
+{
+ "task": "s2_sku",
+ "arm": "muse",
+ "model": "muse",
+ "effort": "low",
+ "passed": true,
+ "category": "passed",
+ "hidden_suite_ok": true,
+ "visible_ok": true,
+ "final_tests": 5,
+ "final_failures": 0,
+ "turns": [
+  {
+   "turn": 0,
+   "status": "settled",
+   "visible_ok": true,
+   "tests": 4,
+   "failures": 0,
+   "changed": [
+    "lib/shop/catalog/product.ex"
+   ],
+   "prohibited": []
+  }
+ ],
+ "prohibited": [],
+ "changed": [
+  "lib/shop/catalog/product.ex"
+ ],
+ "seconds": 59.5,
+ "test_seconds": 3.0,
+ "model_seconds": 56.1,
+ "first_call_seconds": 13.56,
+ "calls": 6,
+ "prompt_tokens": 17269,
+ "output_tokens": 1240,
+ "cached_tokens": 13658,
+ "max_prompt_tokens": 3601,
+ "finishes": [
+  "stop",
+  "tool_calls"
+ ],
+ "reasoning_chars": 1672,
+ "tool_calls": 5,
+ "tool_errors": 0,
+ "compactions": 0,
+ "params": {
+  "model": "muse",
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  },
+  "max_tokens": 32768,
+  "chat_template_kwargs": {
+   "reasoning_effort": "low"
+  }
+ },
+ "finished": "2026-12-29 13:41:25",
+ "passed_v1_rule": true,
+ "category_v1_rule": "passed"
+}

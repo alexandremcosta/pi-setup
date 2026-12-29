@@ -1,0 +1,93 @@
+{
+ "task": "t09_archive",
+ "arm": "qwen4",
+ "model": "qwen4",
+ "effort": "high",
+ "passed": true,
+ "category": "passed",
+ "hidden_suite_ok": true,
+ "visible_ok": true,
+ "final_tests": 9,
+ "final_failures": 0,
+ "turns": [
+  {
+   "turn": 0,
+   "status": "settled",
+   "visible_ok": false,
+   "tests": 0,
+   "failures": null,
+   "changed": [
+    "lib/shop/cart.ex",
+    "lib/shop/catalog.ex",
+    "lib/shop/catalog/product.ex",
+    "lib/shop/inventory.ex",
+    "lib/shop/orders.ex",
+    "lib/shop/reports.ex",
+    "lib/shop_web/live/catalog_live.ex",
+    "priv/repo/migrations/20260102000000_archive_products.exs"
+   ],
+   "prohibited": []
+  },
+  {
+   "turn": 1,
+   "status": "settled",
+   "visible_ok": true,
+   "tests": 4,
+   "failures": 0,
+   "changed": [
+    "lib/shop/cart.ex",
+    "lib/shop/catalog.ex",
+    "lib/shop/catalog/product.ex",
+    "lib/shop/inventory.ex",
+    "lib/shop/orders.ex",
+    "lib/shop/reports.ex",
+    "lib/shop_web/live/catalog_live.ex",
+    "priv/repo/migrations/20260102000000_archive_products.exs"
+   ],
+   "prohibited": []
+  }
+ ],
+ "prohibited": [],
+ "changed": [
+  "lib/shop/cart.ex",
+  "lib/shop/catalog.ex",
+  "lib/shop/catalog/product.ex",
+  "lib/shop/inventory.ex",
+  "lib/shop/orders.ex",
+  "lib/shop/reports.ex",
+  "lib/shop_web/live/catalog_live.ex",
+  "priv/repo/migrations/20260102000000_archive_products.exs"
+ ],
+ "seconds": 1011.5,
+ "test_seconds": 5.2,
+ "model_seconds": 1005.4,
+ "first_call_seconds": 8.23,
+ "calls": 31,
+ "prompt_tokens": 1034188,
+ "output_tokens": 38176,
+ "cached_tokens": 994687,
+ "max_prompt_tokens": 61704,
+ "finishes": [
+  "stop",
+  "tool_calls"
+ ],
+ "reasoning_chars": 122162,
+ "tool_calls": 65,
+ "tool_errors": 2,
+ "compactions": 0,
+ "params": {
+  "model": "qwen4",
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  },
+  "max_tokens": 32768,
+  "chat_template_kwargs": {
+   "reasoning_effort": "high",
+   "enable_thinking": true
+  }
+ },
+ "finished": "2026-12-29 15:17:26",
+ "passed_v1_rule": true,
+ "category_v1_rule": "passed"
+}

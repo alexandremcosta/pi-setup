@@ -1,0 +1,18 @@
+{
+ "scripts/head2head.py": "910f9ec068c29618a22d9c8b858b82abd4944c3725867bb0872d3018b8479e9d",
+ "scripts/cap_rerun.py": "c58012f2a17f142d99cda327a395d9f2d6ead371f39cfce1f4e78395c091a750",
+ "scripts/retention_run.py": "37ccd2ebe0626ace325d1e0b6571e0f4fd56c9c80271fea8df2ea316e5e9aeb3",
+ "head2head.md": "6095b063aece6ac1b0e7a9f8fd05dabc91bc4e4a286cc9add758c87b127cdcbf",
+ "retention/small/s1_money/hidden/test/hidden_test.exs": "cb183ddc8aaa9e15d2f666fac6732b0dafcd538d22cb33940dc905d36cb484d2",
+ "retention/small/s1_money/prompt.md": "f555d8428146d060f040a90a3e2f879c27478affdbf22bc7a681d286de9f58b5",
+ "retention/small/s1_money/solution/lib/shop/money.ex": "5741bbe062c3a40720ba0df75a72f076e26fba86cfce43037027d3bbd1045746",
+ "retention/small/s1_money/visible/test/visible_test.exs": "6eec98cd74f0bfe91f00056fe3c187b040e18a2acd2031e699ab610ea6b2a027",
+ "retention/small/s2_sku/hidden/test/hidden_test.exs": "665f4c942220c444e24ed09583ee814d6935cfddc8bb55b3a5c9cdb63464ecf9",
+ "retention/small/s2_sku/prompt.md": "bc7443c4b909fa290e7f544b7f14f0777c1811fb9d45eb872ea5fdd06dd8796b",
+ "retention/small/s2_sku/solution/lib/shop/catalog/product.ex": "dfc7be72bfcad3d948e995a799743f94be7bd30aeeb1b46ae3d7f45161cfe6da",
+ "retention/small/s2_sku/visible/test/visible_test.exs": "c9efdb42c9794bf72d6f6bb6e351c76b84ea57012613b88fe731f964de6379c5",
+ "retention/small/s3_state/hidden/test/hidden_test.exs": "2617661894afe1375ccff386f44e5d1354200e281c44d96c1ec8708011578dd8",
+ "retention/small/s3_state/prompt.md": "691746d76091380eba1d9d7e7754e4b44ac54ec9e3e5e2f9194ac19196e36635",
+ "retention/small/s3_state/solution/lib/shop/orders/state.ex": "3b4f2d1c2287524a8578b4cd501ea40978f623b7f82ad86fd1e30b8337f7f01a",
+ "retention/small/s3_state/visible/test/visible_test.exs": "35bf17811fa7698045c59bfdfc816a40d91cc043c1b3b2f18bfa8644142658e2"
+}

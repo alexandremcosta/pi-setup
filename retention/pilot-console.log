@@ -1,0 +1,56 @@
+17:47:46 ATTEMPT p0_coupons muse-low muse low (cap 30 min, 22 GiB free)
+17:48:02   call 0 muse 17s prompt 2278 out 223 tool_calls
+17:48:11   call 1 muse 8s prompt 3836 out 200 tool_calls
+17:48:17   call 2 muse 6s prompt 4691 out 158 tool_calls
+17:49:01   call 3 muse 44s prompt 5453 out 1104 tool_calls
+17:49:16   call 4 muse 15s prompt 6556 out 213 tool_calls
+17:49:25   call 5 muse 9s prompt 6759 out 208 stop
+17:49:25 test run started: candidate (sandboxed, fresh database)
+17:49:28 test run finished: exit 0 tests 4 failures 0
+17:49:28   p0_coupons muse-low turn 0 settled visible PASS (4 tests, 0 failures)
+17:49:28 test run started: candidate (sandboxed, fresh database)
+17:49:31 test run finished: exit 0 tests 6 failures 0
+17:49:31 RESULT p0_coupons muse-low muse PASS passed 102s calls 6
+17:49:31 ATTEMPT p0_coupons muse-high muse high (cap 30 min, 22 GiB free)
+17:49:51   call 0 muse 18s prompt 2277 out 304 tool_calls
+17:50:03   call 1 muse 12s prompt 4043 out 333 tool_calls
+17:50:13   call 2 muse 10s prompt 5545 out 244 tool_calls
+17:51:54   call 3 muse 102s prompt 8001 out 1818 tool_calls
+17:54:24   call 4 muse 149s prompt 10974 out 2713 tool_calls
+17:55:34   call 5 muse 71s prompt 13676 out 944 stop
+17:55:34 test run started: candidate (sandboxed, fresh database)
+17:55:37 test run finished: exit 0 tests 4 failures 0
+17:55:37   p0_coupons muse-high turn 0 settled visible PASS (4 tests, 0 failures)
+17:55:37 test run started: candidate (sandboxed, fresh database)
+17:55:40 test run finished: exit 0 tests 6 failures 0
+17:55:40 RESULT p0_coupons muse-high muse PASS passed 365s calls 6
+17:55:40 ATTEMPT p0_coupons qwen-high qwen4 high (cap 15 min, 22 GiB free)
+17:55:50   call 0 qwen4 8s prompt 1862 out 77 tool_calls
+17:55:54   call 1 qwen4 4s prompt 2980 out 109 tool_calls
+17:55:58   call 2 qwen4 4s prompt 3803 out 119 tool_calls
+17:56:06   call 3 qwen4 8s prompt 5179 out 254 tool_calls
+17:56:11   call 4 qwen4 5s prompt 6785 out 75 tool_calls
+17:56:17   call 5 qwen4 6s prompt 7389 out 223 tool_calls
+17:57:26   call 6 qwen4 69s prompt 8249 out 2509 tool_calls
+17:58:10   call 7 qwen4 44s prompt 11407 out 1478 tool_calls
+17:59:22   call 8 qwen4 72s prompt 13558 out 2749 tool_calls
+17:59:44   call 9 qwen4 22s prompt 16328 out 618 tool_calls
+18:00:11   call 10 qwen4 28s prompt 17119 out 897 tool_calls
+18:00:30   call 11 qwen4 19s prompt 18458 out 570 stop
+18:00:30 test run started: candidate (sandboxed, fresh database)
+18:00:33 test run finished: exit 2 tests 4 failures 1
+18:00:33   p0_coupons qwen-high turn 0 settled visible FAIL (4 tests, 1 failures)
+18:00:46   call 12 qwen4 13s prompt 19688 out 401 tool_calls
+18:00:50   call 13 qwen4 4s prompt 20116 out 101 tool_calls
+18:00:54   call 14 qwen4 5s prompt 20527 out 122 stop
+18:00:55 test run started: candidate (sandboxed, fresh database)
+18:00:57 test run finished: exit 2 tests 4 failures 1
+18:00:57   p0_coupons qwen-high turn 1 settled visible FAIL (4 tests, 1 failures)
+18:01:36   call 15 qwen4 39s prompt 21382 out 1331 tool_calls
+18:01:58   call 16 qwen4 22s prompt 22740 out 727 stop
+18:01:59 test run started: candidate (sandboxed, fresh database)
+18:02:02 test run finished: exit 0 tests 4 failures 0
+18:02:02   p0_coupons qwen-high turn 2 settled visible PASS (4 tests, 0 failures)
+18:02:02 test run started: candidate (sandboxed, fresh database)
+18:02:04 test run finished: exit 0 tests 6 failures 0
+18:02:05 RESULT p0_coupons qwen-high qwen4 PASS passed 380s calls 17

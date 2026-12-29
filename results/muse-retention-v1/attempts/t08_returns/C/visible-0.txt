@@ -1,0 +1,30 @@
+warning: failed to subscribe to Mix events using TCP, reason: :eperm
+
+Compiling 37 files (.ex)
+Generated shop app
+warning: failed to subscribe to Mix events using TCP, reason: :eperm
+
+Running ExUnit with seed: 0, max_cases: 1
+
+    warning: Shop.Returns.create_return/4 is undefined (module Shop.Returns is not available or is yet to be defined)
+    │
+ 12 │     assert {:ok, %{refund_cents: 500}} = Returns.create_return(scope, o.id, [{line.id, 1}], "k")
+    │                                                  ~
+    │
+    └─ test/visible_test.exs:12:50: Shop.VisibleTest."test returning a unit restocks and refunds it"/1
+
+
+
+  1) test returning a unit restocks and refunds it (Shop.VisibleTest)
+     test/visible_test.exs:5
+     ** (UndefinedFunctionError) function Shop.Returns.create_return/4 is undefined (module Shop.Returns is not available)
+     code: assert {:ok, %{refund_cents: 500}} = Returns.create_return(scope, o.id, [{line.id, 1}], "k")
+     stacktrace:
+       Shop.Returns.create_return(%Shop.Scope{org_id: 1, user_id: 1, role: :admin}, 1, [{1, 1}], "k")
+       test/visible_test.exs:12: (test)
+
+...
+Finished in 0.1 seconds (0.00s async, 0.1s sync)
+
+Result: 3/4 passed
+Failed: 1 test

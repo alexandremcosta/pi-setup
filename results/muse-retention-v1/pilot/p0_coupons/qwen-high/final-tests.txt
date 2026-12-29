@@ -1,0 +1,12 @@
+warning: failed to subscribe to Mix events using TCP, reason: :eperm
+
+Compiling 36 files (.ex)
+Generated shop app
+warning: failed to subscribe to Mix events using TCP, reason: :eperm
+
+Running ExUnit with seed: 0, max_cases: 1
+
+......
+Finished in 0.2 seconds (0.00s async, 0.2s sync)
+
+Result: 6 passed

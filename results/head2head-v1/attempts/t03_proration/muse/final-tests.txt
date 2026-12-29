@@ -1,0 +1,90 @@
+warning: failed to subscribe to Mix events using TCP, reason: :eperm
+
+Compiling 35 files (.ex)
+Generated shop app
+warning: failed to subscribe to Mix events using TCP, reason: :eperm
+
+Running ExUnit with seed: 0, max_cases: 1
+
+
+
+  1) test discount cents add up and ties go to the lower id (Shop.VisibleTest)
+     test/visible_test.exs:5
+     ** (FunctionClauseError) no function clause matching in anonymous fn/1 in Shop.Pricing.invoice/3
+
+     The following arguments were given to anonymous fn/1 in Shop.Pricing.invoice/3:
+
+         # 1
+         {%{id: 3, quantity: 1, unit_price_cents: 100}, 100, 33, 67, 0}
+
+     code: {:ok, rows} = Pricing.invoice(lines, 100, 0)
+     stacktrace:
+       (shop 0.1.0) lib/shop/pricing.ex:22: anonymous fn/1 in Shop.Pricing.invoice/3
+       (elixir 1.20.0) lib/enum.ex:1725: Enum."-map/2-lists^map/1-1-"/2
+       (shop 0.1.0) lib/shop/pricing.ex:22: Shop.Pricing.invoice/3
+       test/visible_test.exs:7: (test)
+
+.
+
+  2) test random invoices and refund sequences (Shop.HiddenTest)
+     test/hidden_test.exs:39
+     ** (FunctionClauseError) no function clause matching in anonymous fn/1 in Shop.Pricing.invoice/3
+
+     The following arguments were given to anonymous fn/1 in Shop.Pricing.invoice/3:
+
+         # 1
+         {%{id: 1, quantity: 7, unit_price_cents: 33}, 231, 161, 70, 14}
+
+     code: for _ <- 1..600 do
+     stacktrace:
+       (shop 0.1.0) lib/shop/pricing.ex:22: anonymous fn/1 in Shop.Pricing.invoice/3
+       (elixir 1.20.0) lib/enum.ex:1725: Enum."-map/2-lists^map/1-1-"/2
+       (shop 0.1.0) lib/shop/pricing.ex:22: Shop.Pricing.invoice/3
+       test/hidden_test.exs:22: Shop.HiddenTest.check/3
+       test/hidden_test.exs:48: anonymous fn/1 in Shop.HiddenTest."test random invoices and refund sequences"/1
+       (elixir 1.20.0) lib/enum.ex:4636: Enum.map/2
+       test/hidden_test.exs:42: (test)
+
+
+
+  3) test large amounts stay exact (Shop.HiddenTest)
+     test/hidden_test.exs:65
+     ** (FunctionClauseError) no function clause matching in anonymous fn/1 in Shop.Pricing.invoice/3
+
+     The following arguments were given to anonymous fn/1 in Shop.Pricing.invoice/3:
+
+         # 1
+         {%{id: 1, quantity: 3, unit_price_cents: 333333333333333}, 999999999999999, 123456789012345, 876543210987654, 72314814906482}
+
+     code: rows = check(lines, 123_456_789_012_345, 825)
+     stacktrace:
+       (shop 0.1.0) lib/shop/pricing.ex:22: anonymous fn/1 in Shop.Pricing.invoice/3
+       (elixir 1.20.0) lib/enum.ex:1725: Enum."-map/2-lists^map/1-1-"/2
+       (shop 0.1.0) lib/shop/pricing.ex:22: Shop.Pricing.invoice/3
+       test/hidden_test.exs:22: Shop.HiddenTest.check/3
+       test/hidden_test.exs:71: (test)
+
+
+
+  4) test zero and full discount, validation (Shop.HiddenTest)
+     test/hidden_test.exs:76
+     ** (FunctionClauseError) no function clause matching in anonymous fn/1 in Shop.Pricing.invoice/3
+
+     The following arguments were given to anonymous fn/1 in Shop.Pricing.invoice/3:
+
+         # 1
+         {%{id: 1, quantity: 2, unit_price_cents: 0}, 0, 0, 0, 0}
+
+     code: check(zero, 0, 825)
+     stacktrace:
+       (shop 0.1.0) lib/shop/pricing.ex:22: anonymous fn/1 in Shop.Pricing.invoice/3
+       (elixir 1.20.0) lib/enum.ex:1725: Enum."-map/2-lists^map/1-1-"/2
+       (shop 0.1.0) lib/shop/pricing.ex:22: Shop.Pricing.invoice/3
+       test/hidden_test.exs:22: Shop.HiddenTest.check/3
+       test/hidden_test.exs:78: (test)
+
+...
+Finished in 0.1 seconds (0.00s async, 0.1s sync)
+
+Result: 4/8 passed
+Failed: 4 tests

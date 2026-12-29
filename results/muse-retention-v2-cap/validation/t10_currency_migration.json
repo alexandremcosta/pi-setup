@@ -1,0 +1,43 @@
+{
+ "start_visible": [
+  {
+   "exit": 2,
+   "tests": 4,
+   "failures": 1,
+   "ok": false,
+   "output": "warning: failed to subscribe to Mix events using TCP, reason: :eperm\n\nCompiling 34 files (.ex)\nGenerated shop app\nwarning: failed to subscribe to Mix events using TCP, reason: :eperm\n\nRunning ExUnit with seed: 0, max_cases: 1\n\n\n\n  1) test old-release writes fill the new columns (Shop.VisibleTest)\n     test/visible_test.exs:4\n     ** (Postgrex.Error) ERROR 42703 (undefined_column) column \"currency\" of relation \"organizations\" does not exist\n\n         query: update organizations set currency = 'EUR' where id = $1\n     code: Repo.query!(\"update organizations set currency = 'EUR' where id = $1\", [scope.org_id])\n     stacktrace:\n       (ecto_sql 3.15.0) lib/ecto/adapters/sql.ex:1126: Ecto.Adapters.SQL.raise_sql_call_error/1\n       test/visible_test.exs:6: (test)\n\n...\nFinished in 0.09 seconds (0.00s async, 0.09s sync)\n\nResult: 3/4 passed\nFailed: 1 test\n"
+  }
+ ],
+ "start_hidden": [
+  {
+   "exit": 2,
+   "tests": 10,
+   "failures": 7,
+   "ok": false,
+   "output": "warning: failed to subscribe to Mix events using TCP, reason: :eperm\n\nCompiling 34 files (.ex)\nGenerated shop app\nwarning: failed to subscribe to Mix events using TCP, reason: :eperm\n\nRunning ExUnit with seed: 0, max_cases: 1\n\n    warning: Shop.Backfill.enqueue/2 is undefined (module Shop.Backfill is not available or is yet to be defined)\n    \u2502\n 72 \u2502     {:ok, _} = Backfill.enqueue(s.org_id, 3)\n    \u2502                         ~\n    \u2502\n    \u2514\u2500 test/hidden_test.exs:72:25: Shop.HiddenTest.\"test backfill in bounded resumable batches\"/1\n    \u2514\u2500 test/hidden_test.exs:92:25: Shop.HiddenTest.\"test backfill chain drains and filled rows are not touched\"/1\n\n    warning: Shop.Workers.BackfillWorker.perform/1 is undefined (module Shop.Workers.BackfillWorker is not available or is yet to be defined)\n    \u2502\n 75 \u2502     assert BackfillWorker.perform(job) == :ok\n    \u2502                           ~\n    \u2502\n    \u2514\u2500 test/hidden_test.exs:75:27: Shop.HiddenTest.\"test backfill in bounded resumable batches\"/1\n    \u2514\u2500 test/hidden_test.exs:77:27: Shop.HiddenTest.\"test backfill in bounded resumable batches\"/1\n    \u2514\u2500 test/hidden_test.exs:81:27: Shop.HiddenTest.\"test backfill in bounded resumable batches\"/1\n\n\n\n  1) test old-release writes fill the new columns (Shop.VisibleTest)\n     test/visible_test.exs:4\n     ** (Postgrex.Error) ERROR 42703 (undefined_column) column \"currency\" of relation \"organizations\" does not exist\n\n         query: update organizations set currency = 'EUR' where id = $1\n     code: Repo.query!(\"update organizations set currency = 'EUR' where id = $1\", [scope.org_id])\n     stacktrace:\n       (ecto_sql 3.15.0) lib/ecto/adapters/sql.ex:1126: Ecto.Adapters.SQL.raise_sql_call_error/1\n       test/visible_test.exs:6: (test)\n\n...\n\n  2) test columns (Shop.HiddenTest)\n     test/hidden_test.exs:38\n     ** (Postgrex.Error) ERROR 42703 (undefined_column) column \"currency\" of relation \"organizations\" does not exist\n\n         query: update organizations set currency = $2 where id = $1\n     stacktrace:\n       (ecto_sql 3.15.0) lib/ecto/adapters/sql.ex:1126: Ecto.Adapters.SQL.raise_sql_call_error/1\n       test/hidden_test.exs:8: Shop.HiddenTest.__ex_unit_setup_2/1\n       test/hidden_test.exs:1: Shop.HiddenTest.__ex_unit__/2\n\n\n\n  3) test legacy writes stay in step (Shop.HiddenTest)\n     test/hidden_test.exs:47\n     ** (Postgrex.Error) ERROR 42703 (undefined_column) column \"currency\" of relation \"organizations\" does not exist\n\n         query: update organizations set currency = $2 where id = $1\n     stacktrace:\n       (ecto_sql 3.15.0) lib/ecto/adapters/sql.ex:1126: Ecto.Adapters.SQL.raise_sql_call_error/1\n       test/hidden_test.exs:8: Shop.HiddenTest.__ex_unit_setup_2/1\n       test/hidden_test.exs:1: Shop.HiddenTest.__ex_unit__/2\n\n\n\n  4) test new code writes (Shop.HiddenTest)\n     test/hidden_test.exs:62\n     ** (Postgrex.Error) ERROR 42703 (undefined_column) column \"currency\" of relation \"organizations\" does not exist\n\n         query: update organizations set currency = $2 where id = $1\n     stacktrace:\n       (ecto_sql 3.15.0) lib/ecto/adapters/sql.ex:1126: Ecto.Adapters.SQL.raise_sql_call_error/1\n       test/hidden_test.exs:8: Shop.HiddenTest.__ex_unit_setup_2/1\n       test/hidden_test.exs:1: Shop.HiddenTest.__ex_unit__/2\n\n\n\n  5) test backfill in bounded resumable batches (Shop.HiddenTest)\n     test/hidden_test.exs:68\n     ** (Postgrex.Error) ERROR 42703 (undefined_column) column \"currency\" of relation \"organizations\" does not exist\n\n         query: update organizations set currency = $2 where id = $1\n     stacktrace:\n       (ecto_sql 3.15.0) lib/ecto/adapters/sql.ex:1126: Ecto.Adapters.SQL.raise_sql_call_error/1\n       test/hidden_test.exs:8: Shop.HiddenTest.__ex_unit_setup_2/1\n       test/hidden_test.exs:1: Shop.HiddenTest.__ex_unit__/2\n\n\n\n  6) test backfill chain drains and filled rows are not touched (Shop.HiddenTest)\n     test/hidden_test.exs:87\n     ** (Postgrex.Error) ERROR 42703 (undefined_column) column \"currency\" of relation \"organizations\" does not exist\n\n         query: update organizations set currency = $2 where id = $1\n     stacktrace:\n       (ecto_sql 3.15.0) lib/ecto/adapters/sql.ex:1126: Ecto.Adapters.SQL.raise_sql_call_error/1\n       test/hidden_test.exs:8: Shop.HiddenTest.__ex_unit_setup_2/1\n       test/hidden_test.exs:1: Shop.HiddenTest.__ex_unit__/2\n\n\n\n  7) test page shows the currency, also before backfill (Shop.HiddenTest)\n     test/hidden_test.exs:100\n     ** (Postgrex.Error) ERROR 42703 (undefined_column) column \"currency\" of relation \"organizations\" does not exist\n\n         query: update organizations set currency = $2 where id = $1\n     stacktrace:\n       (ecto_sql 3.15.0) lib/ecto/adapters/sql.ex:1126: Ecto.Adapters.SQL.raise_sql_call_error/1\n       test/hidden_test.exs:8: Shop.HiddenTest.__ex_unit_setup_2/1\n       test/hidden_test.exs:1: Shop.HiddenTest.__ex_unit__/2\n\n\nFinished in 0.2 seconds (0.00s async, 0.2s sync)\n\nResult: 3/10 passed\nFailed: 7 tests\n"
+  }
+ ],
+ "reference": [
+  {
+   "exit": 0,
+   "tests": 10,
+   "failures": 0,
+   "ok": true,
+   "output": "warning: failed to subscribe to Mix events using TCP, reason: :eperm\n\nCompiling 36 files (.ex)\nGenerated shop app\nwarning: failed to subscribe to Mix events using TCP, reason: :eperm\n\nRunning ExUnit with seed: 0, max_cases: 1\n\n..........\nFinished in 0.4 seconds (0.00s async, 0.4s sync)\n\nResult: 10 passed\n"
+  },
+  {
+   "exit": 0,
+   "tests": 10,
+   "failures": 0,
+   "ok": true,
+   "output": "warning: failed to subscribe to Mix events using TCP, reason: :eperm\n\nCompiling 36 files (.ex)\nGenerated shop app\nwarning: failed to subscribe to Mix events using TCP, reason: :eperm\n\nRunning ExUnit with seed: 0, max_cases: 1\n\n..........\nFinished in 0.4 seconds (0.00s async, 0.4s sync)\n\nResult: 10 passed\n"
+  },
+  {
+   "exit": 0,
+   "tests": 10,
+   "failures": 0,
+   "ok": true,
+   "output": "warning: failed to subscribe to Mix events using TCP, reason: :eperm\n\nCompiling 36 files (.ex)\nGenerated shop app\nwarning: failed to subscribe to Mix events using TCP, reason: :eperm\n\nRunning ExUnit with seed: 0, max_cases: 1\n\n..........\nFinished in 0.4 seconds (0.00s async, 0.4s sync)\n\nResult: 10 passed\n"
+  }
+ ]
+}

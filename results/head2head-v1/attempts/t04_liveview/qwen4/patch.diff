@@ -1,0 +1,108 @@
+--- a/lib/shop_web/live/orders_live.ex
++++ b/lib/shop_web/live/orders_live.ex
+@@ -1,23 +1,95 @@
+ defmodule ShopWeb.OrdersLive do
+   use Phoenix.LiveView
+-  alias Shop.{Money, Orders}
++  alias Shop.{Events, Money, Orders}
++  alias Shop.Orders.State
+ 
+   @impl true
+   def mount(_params, _session, socket) do
+-    {:ok, assign(socket, :orders, Orders.list_orders(socket.assigns.scope))}
++    # Subscribe once, for the lifetime of the process. Filter changes are
++    # handled through `handle_params/3` (live patches) and never remount.
++    Events.subscribe(socket.assigns.scope.org_id, :orders)
++
++    {:ok, assign(socket, orders: [], status: nil, flash_error: nil)}
++  end
++
++  @impl true
++  def handle_params(params, _uri, socket) do
++    {:noreply, socket |> assign(status: valid_status(params["status"])) |> reload()}
++  end
++
++  @impl true
++  def handle_event("change-filter", %{"status" => status}, socket) do
++    {:noreply, push_patch(socket, to: filter_path(status))}
+   end
+ 
+   @impl true
+   def handle_event("pay", %{"id" => id}, socket) do
+     case Orders.pay_order(socket.assigns.scope, String.to_integer(id)) do
+-      {:ok, _} -> {:noreply, assign(socket, :orders, Orders.list_orders(socket.assigns.scope))}
+-      {:error, _} -> {:noreply, socket}
++      {:ok, _} ->
++        {:noreply, socket |> assign(flash_error: nil) |> reload()}
++
++      {:error, _reason} ->
++        {:noreply, assign(socket, :flash_error, "Paying the order failed. Please try again.")}
+     end
++  end
++
++  @impl true
++  def handle_info({event, order}, socket)
++      when event in [:order_created, :order_updated] do
++    if order.org_id == socket.assigns.scope.org_id do
++      {:noreply, reload(socket)}
++    else
++      {:noreply, socket}
++    end
++  end
++
++  def handle_info(_, socket), do: {:noreply, socket}
++
++  defp reload(socket) do
++    assign(socket, :orders, Orders.list_orders(socket.assigns.scope, %{status: socket.assigns.status}))
++  end
++
++  # Only real order statuses filter; anything else (including no parameter)
++  # shows every order in the organization.
++  defp valid_status(nil), do: nil
++  defp valid_status(status), do: Enum.find(State.statuses(), &(&1 == status))
++
++  defp filter_path(nil), do: "/orders"
++  defp filter_path(status), do: "/orders?status=#{status}"
++
++  attr :id, :string
++  attr :status, :string, default: nil
++  attr :current, :string, default: nil
++
++  defp filter_link(assigns) do
++    ~H"""
++    <a
++      id={@id}
++      href={filter_path(@status)}
++      class={@status == @current && "active"}
++      phx-click="change-filter"
++      phx-value-status={@status || "all"}
++    >
++      {String.capitalize(@status || "all")}
++    </a>
++    """
+   end
+ 
+   @impl true
+   def render(assigns) do
+     ~H"""
++    <nav id="filters">
++      <.filter_link id="filter-all" status={nil} current={@status} />
++      <.filter_link id="filter-pending" status="pending" current={@status} />
++      <.filter_link id="filter-paid" status="paid" current={@status} />
++      <.filter_link id="filter-shipped" status="shipped" current={@status} />
++      <.filter_link id="filter-cancelled" status="cancelled" current={@status} />
++    </nav>
++
++    <%= if @flash_error do %>
++      <div id="flash-error"><%= @flash_error %></div>
++    <% end %>
++
+     <ul id="orders">
+       <li :for={order <- @orders} id={"orders-#{order.id}"}>
+         #{order.id} {order.status} {Money.format(order.total_cents)}
+@@ -26,4 +98,4 @@
+     </ul>
+     """
+   end
+-end
++end

@@ -1,0 +1,33 @@
+{
+ "ok": true,
+ "usage": {
+  "prompt_tokens": 98471,
+  "completion_tokens": 41,
+  "total_tokens": 98512,
+  "input_tokens": 98471,
+  "output_tokens": 41,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 31
+  },
+  "model_load_duration": 4.55,
+  "time_to_first_token": 98.88,
+  "total_time": 99.86,
+  "prompt_eval_duration": 98.88,
+  "generation_duration": 0.99,
+  "prompt_tokens_per_second": 995.89,
+  "generation_tokens_per_second": 41.55
+ },
+ "finish": "stop",
+ "answer": "cedar_663273",
+ "found": true,
+ "model": "qwen4",
+ "target": 64000,
+ "seconds": 104.4,
+ "swap_before": "total = 3072.00M  used = 1845.69M  free = 1226.31M  (encrypted)",
+ "swap_after": "total = 3072.00M  used = 1845.69M  free = 1226.31M  (encrypted)",
+ "min_free": "System-wide memory free percentage: 12%",
+ "free_disk": "18Gi"
+}

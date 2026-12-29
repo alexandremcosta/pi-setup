@@ -1,0 +1,24 @@
+warning: failed to subscribe to Mix events using TCP, reason: :eperm
+
+Compiling 35 files (.ex)
+Generated shop app
+warning: failed to subscribe to Mix events using TCP, reason: :eperm
+
+Running ExUnit with seed: 0, max_cases: 1
+
+
+
+  1) test orders sharing a timestamp are neither lost nor repeated (Shop.VisibleTest)
+     test/visible_test.exs:5
+     Assertion with == failed
+     code:  assert Enum.map(a.entries ++ b.entries ++ c.entries, & &1.id) == Enum.reverse(ids)
+     left:  [5, 4, 5, 4]
+     right: [5, 4, 3, 2, 1]
+     stacktrace:
+       test/visible_test.exs:17: (test)
+
+...
+Finished in 0.1 seconds (0.00s async, 0.1s sync)
+
+Result: 3/4 passed
+Failed: 1 test

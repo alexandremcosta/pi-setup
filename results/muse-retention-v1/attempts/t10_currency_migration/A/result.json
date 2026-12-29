@@ -1,0 +1,109 @@
+{
+ "task": "t10_currency_migration",
+ "arm": "A",
+ "model": "qwen4",
+ "effort": "high",
+ "passed": false,
+ "category": "hidden_only_failure",
+ "hidden_suite_ok": false,
+ "visible_ok": true,
+ "final_tests": 10,
+ "final_failures": 2,
+ "turns": [
+  {
+   "turn": 0,
+   "status": "settled",
+   "visible_ok": false,
+   "tests": 0,
+   "failures": null,
+   "changed": [
+    "lib/shop/accounts/organization.ex",
+    "lib/shop/backfill.ex",
+    "lib/shop/money.ex",
+    "lib/shop/orders.ex",
+    "lib/shop/orders/order.ex",
+    "lib/shop/workers/backfill_worker.ex",
+    "lib/shop_web/live/orders_live.ex",
+    "priv/repo/migrations/20260102000000_add_currency.exs"
+   ],
+   "prohibited": []
+  },
+  {
+   "turn": 1,
+   "status": "settled",
+   "visible_ok": false,
+   "tests": 0,
+   "failures": null,
+   "changed": [
+    "lib/shop/accounts/organization.ex",
+    "lib/shop/backfill.ex",
+    "lib/shop/money.ex",
+    "lib/shop/orders.ex",
+    "lib/shop/orders/order.ex",
+    "lib/shop/workers/backfill_worker.ex",
+    "lib/shop_web/live/orders_live.ex",
+    "priv/repo/migrations/20260102000000_add_currency.exs"
+   ],
+   "prohibited": []
+  },
+  {
+   "turn": 2,
+   "status": "settled",
+   "visible_ok": true,
+   "tests": 4,
+   "failures": 0,
+   "changed": [
+    "lib/shop/accounts/organization.ex",
+    "lib/shop/backfill.ex",
+    "lib/shop/money.ex",
+    "lib/shop/orders.ex",
+    "lib/shop/orders/order.ex",
+    "lib/shop/workers/backfill_worker.ex",
+    "lib/shop_web/live/orders_live.ex",
+    "priv/repo/migrations/20260102000000_add_currency.exs"
+   ],
+   "prohibited": []
+  }
+ ],
+ "prohibited": [],
+ "changed": [
+  "lib/shop/accounts/organization.ex",
+  "lib/shop/backfill.ex",
+  "lib/shop/money.ex",
+  "lib/shop/orders.ex",
+  "lib/shop/orders/order.ex",
+  "lib/shop/workers/backfill_worker.ex",
+  "lib/shop_web/live/orders_live.ex",
+  "priv/repo/migrations/20260102000000_add_currency.exs"
+ ],
+ "seconds": 364.1,
+ "test_seconds": 7.8,
+ "model_seconds": 355.9,
+ "first_call_seconds": 9.1,
+ "calls": 16,
+ "prompt_tokens": 229803,
+ "output_tokens": 12722,
+ "cached_tokens": 214819,
+ "max_prompt_tokens": 21324,
+ "finishes": [
+  "stop",
+  "tool_calls"
+ ],
+ "reasoning_chars": 35448,
+ "tool_calls": 31,
+ "tool_errors": 0,
+ "compactions": 0,
+ "params": {
+  "model": "qwen4",
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  },
+  "max_tokens": 8192,
+  "chat_template_kwargs": {
+   "reasoning_effort": "high",
+   "enable_thinking": true
+  }
+ },
+ "finished": "2026-12-28 20:19:44"
+}

@@ -1,0 +1,80 @@
+{
+ "task": "t04_liveview",
+ "arm": "M",
+ "model": "muse",
+ "effort": "low",
+ "passed": false,
+ "category": "visible_failure",
+ "hidden_suite_ok": false,
+ "visible_ok": false,
+ "final_tests": 0,
+ "final_failures": null,
+ "turns": [
+  {
+   "turn": 0,
+   "status": "settled",
+   "visible_ok": false,
+   "tests": 0,
+   "failures": null,
+   "changed": [
+    "lib/shop_web/live/orders_live.ex"
+   ],
+   "prohibited": []
+  },
+  {
+   "turn": 1,
+   "status": "settled",
+   "visible_ok": false,
+   "tests": 0,
+   "failures": null,
+   "changed": [
+    "lib/shop_web/live/orders_live.ex"
+   ],
+   "prohibited": []
+  },
+  {
+   "turn": 2,
+   "status": "settled",
+   "visible_ok": false,
+   "tests": 0,
+   "failures": null,
+   "changed": [
+    "lib/shop_web/live/orders_live.ex"
+   ],
+   "prohibited": []
+  }
+ ],
+ "prohibited": [],
+ "changed": [
+  "lib/shop_web/live/orders_live.ex"
+ ],
+ "seconds": 213.3,
+ "test_seconds": 5.8,
+ "model_seconds": 207.1,
+ "first_call_seconds": 21.9,
+ "calls": 10,
+ "prompt_tokens": 66342,
+ "output_tokens": 3281,
+ "cached_tokens": 56006,
+ "max_prompt_tokens": 9610,
+ "finishes": [
+  "stop",
+  "tool_calls"
+ ],
+ "reasoning_chars": 4271,
+ "tool_calls": 14,
+ "tool_errors": 0,
+ "compactions": 0,
+ "params": {
+  "model": "muse",
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  },
+  "max_tokens": 8192,
+  "chat_template_kwargs": {
+   "reasoning_effort": "low"
+  }
+ },
+ "finished": "2026-12-28 20:47:21"
+}

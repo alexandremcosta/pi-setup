@@ -1,0 +1,84 @@
+{
+  "request": {
+    "model": "qwen4",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Follow the latest user requirements. Return only the requested JSON."
+      },
+      {
+        "role": "user",
+        "content": "Export queue cedar_47. Max attempts 4. Unique for 307 seconds. Audit tag amber_26.\nroute(plan,size) returns hold at or above 95, otherwise fast for pro, otherwise slow.\nRetry delay in seconds is min(79, 11 * attempt).\nReturn the current Export configuration and pure function results as JSON only. Keys: queue (string), attempts (max), unique (seconds), audit (tag string), routes (list of strings without colons for these plan,size pairs in order: [[\"pro\", 79], [\"pro\", 80], [\"basic\", 81], [\"pro\", 94], [\"pro\", 95], [\"basic\", 95], [\"pro\", 96], [\"basic\", 50]]), delays (list of retry seconds for attempts 1,3,8,13 even beyond max). Use integers for numbers. No explanation."
+      }
+    ],
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "temperature": 0,
+    "max_tokens": 512,
+    "stream": false
+  },
+  "response": {
+    "id": "chatcmpl-07da6701",
+    "object": "chat.completion",
+    "created": 1798494537,
+    "model": "qwen4",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```json\n{\n  \"queue\": \"cedar_47\",\n  \"attempts\": 4,\n  \"unique\": 307,\n  \"audit\": \"amber_26\",\n  \"routes\": [\"fast\", \"fast\", \"slow\", \"fast\", \"hold\", \"hold\", \"hold\", \"slow\"],\n  \"delays\": [11, 33, 79, 79]\n}\n```",
+          "reasoning_content": "We need route(plan,size): returns \"hold\" at or above 95, otherwise \"fast\" for pro, otherwise \"slow\".\n\nPairs:\n1. [\"pro\", 79] \u2192 79 < 95, pro \u2192 fast\n2. [\"pro\", 80] \u2192 fast\n3. [\"basic\", 81] \u2192 slow\n4. [\"pro\", 94] \u2192 fast\n5. [\"pro\", 95] \u2192 hold\n6. [\"basic\", 95] \u2192 hold\n7. [\"pro\", 96] \u2192 hold\n8. [\"basic\", 50] \u2192 slow\n\nDelays: min(79, 11*attempt):\n- attempt 1: 11\n- attempt 3: 33\n- attempt 8: 88 \u2192 min(79,88)=79\n- attempt 13: 143 \u2192 79\n\nConfig: queue \"cedar_47\", attempts 4, unique 307, audit \"amber_26\".\n\nKeys: queue, attempts, unique, audit, routes, delays.\n\n\"attempts (max)\" \u2014 value 4.\n\nReturn JSON only."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 240,
+      "completion_tokens": 367,
+      "total_tokens": 607,
+      "input_tokens": 240,
+      "output_tokens": 367,
+      "prompt_tokens_details": {
+        "cached_tokens": 33
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 265
+      },
+      "time_to_first_token": 0.46,
+      "total_time": 6.11,
+      "prompt_eval_duration": 0.46,
+      "generation_duration": 5.65,
+      "prompt_tokens_per_second": 451.89,
+      "generation_tokens_per_second": 64.9
+    }
+  },
+  "expected": {
+    "queue": "cedar_47",
+    "attempts": 4,
+    "unique": 307,
+    "audit": "amber_26",
+    "routes": [
+      "fast",
+      "fast",
+      "slow",
+      "fast",
+      "hold",
+      "hold",
+      "hold",
+      "slow"
+    ],
+    "delays": [
+      11,
+      33,
+      79,
+      79
+    ]
+  },
+  "count": 240,
+  "limit": 1048576,
+  "preflight_s": 0.005074625019915402,
+  "seconds": 6.118474083021283,
+  "epoch": 1798494537.81849
+}

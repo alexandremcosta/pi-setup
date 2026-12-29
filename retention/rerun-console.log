@@ -1,0 +1,300 @@
+08:11:45 ATTEMPT t01_pagination A qwen4 high (no time cap, 23 GiB free)
+08:11:53   call 0 qwen4 8s prompt 1893 out 62 tool_calls
+08:11:56   call 1 qwen4 3s prompt 3170 out 86 tool_calls
+08:11:58   call 2 qwen4 2s prompt 3827 out 55 tool_calls
+08:12:00   call 3 qwen4 2s prompt 4223 out 44 tool_calls
+08:14:48   call 4 qwen4 169s prompt 4553 out 8922 tool_calls
+08:18:39   call 5 qwen4 231s prompt 14735 out 10822 tool_calls
+08:20:11   call 6 qwen4 92s prompt 25574 out 3985 tool_calls
+08:21:43   call 7 qwen4 91s prompt 29580 out 4158 tool_calls
+08:21:47   call 8 qwen4 4s prompt 33765 out 94 tool_calls
+08:22:36   call 9 qwen4 49s prompt 36084 out 1781 tool_calls
+08:22:57   call 10 qwen4 21s prompt 37892 out 728 tool_calls
+08:23:21   call 11 qwen4 24s prompt 39254 out 828 stop
+08:23:21 test run started: candidate (sandboxed, fresh database)
+08:23:24 test run finished: exit 2 tests 4 failures 1
+08:23:24   t01_pagination A turn 0 settled visible FAIL (4 tests, 1 failures)
+08:26:58   call 12 qwen4 214s prompt 41287 out 8744 tool_calls
+08:27:49   call 13 qwen4 51s prompt 50115 out 1860 tool_calls
+08:33:49   call 14 qwen4 360s prompt 52364 out 14069 tool_calls
+08:34:40   call 15 qwen4 50s prompt 67521 out 949 tool_calls
+08:35:42   call 16 qwen4 62s prompt 69028 out 2270 tool_calls
+08:43:44   call 17 qwen4 482s prompt 71579 out 20007 tool_calls
+08:47:09   call 18 qwen4 205s prompt 91606 out 7150 tool_calls
+08:48:21   call 19 qwen4 72s prompt 99666 out 2490 tool_calls
+08:51:26   call 20 qwen4 185s prompt 102939 out 7080 tool_calls
+08:52:34   call 21 qwen4 68s prompt 12059 out 2279 stop
+08:53:21   call 22 qwen4 46s prompt 3821 out 1876 stop
+08:56:17   call 23 qwen4 176s prompt 43223 out 4616 tool_calls
+08:58:15   call 24 qwen4 118s prompt 47928 out 4520 tool_calls
+09:01:48   call 25 qwen4 213s prompt 53016 out 8104 stop
+09:01:48 test run started: candidate (sandboxed, fresh database)
+09:01:51 test run finished: exit 0 tests 4 failures 0
+09:01:51   t01_pagination A turn 1 settled visible PASS (4 tests, 0 failures)
+09:01:51 test run started: candidate (sandboxed, fresh database)
+09:01:54 test run finished: exit 0 tests 11 failures 0
+09:01:54 RESULT t01_pagination A qwen4 PASS passed 3006s calls 26
+09:01:54 ATTEMPT t05_oban_export A qwen4 high (no time cap, 21 GiB free)
+09:02:06   call 0 qwen4 10s prompt 2006 out 147 tool_calls
+09:02:11   call 1 qwen4 5s prompt 2815 out 197 tool_calls
+09:02:17   call 2 qwen4 6s prompt 4894 out 121 tool_calls
+09:02:22   call 3 qwen4 5s prompt 5679 out 152 tool_calls
+09:05:46   call 4 qwen4 204s prompt 6404 out 8095 tool_calls
+09:06:07   call 5 qwen4 21s prompt 15229 out 445 tool_calls
+09:06:14   call 6 qwen4 7s prompt 16322 out 222 tool_calls
+09:13:53   call 7 qwen4 459s prompt 17408 out 32768 length
+09:13:53 test run started: candidate (sandboxed, fresh database)
+09:13:57 test run finished: exit 2 tests 4 failures 1
+09:13:57   t05_oban_export A turn 0 settled visible FAIL (4 tests, 1 failures)
+09:16:50   call 8 qwen4 173s prompt 17611 out 6870 tool_calls
+09:23:59   call 9 qwen4 429s prompt 30324 out 16756 tool_calls
+09:27:43   call 10 qwen4 224s prompt 47209 out 10437 tool_calls
+09:29:25   call 11 qwen4 102s prompt 57716 out 3823 tool_calls
+09:30:38   call 12 qwen4 74s prompt 63019 out 2728 stop
+09:30:39 test run started: candidate (sandboxed, fresh database)
+09:30:41 test run finished: exit 0 tests 4 failures 0
+09:30:41   t05_oban_export A turn 1 settled visible PASS (4 tests, 0 failures)
+09:30:42 test run started: candidate (sandboxed, fresh database)
+09:30:44 test run finished: exit 2 tests 11 failures 1
+09:30:44 RESULT t05_oban_export A qwen4 FAIL hidden_only_failure 1726s calls 13
+09:30:44 ATTEMPT t06_wallets A qwen4 high (no time cap, 21 GiB free)
+09:30:54   call 0 qwen4 8s prompt 1970 out 69 tool_calls
+09:30:58   call 1 qwen4 4s prompt 2381 out 111 tool_calls
+09:31:00   call 2 qwen4 3s prompt 3209 out 54 tool_calls
+09:31:05   call 3 qwen4 5s prompt 4898 out 103 tool_calls
+09:31:16   call 4 qwen4 11s prompt 5313 out 383 tool_calls
+09:31:22   call 5 qwen4 6s prompt 7017 out 131 tool_calls
+09:33:04   call 6 qwen4 102s prompt 7935 out 4035 tool_calls
+09:33:15   call 7 qwen4 11s prompt 12791 out 151 tool_calls
+09:38:22   call 8 qwen4 306s prompt 13315 out 12371 tool_calls
+09:40:21   call 9 qwen4 119s prompt 26222 out 5205 tool_calls
+09:40:27   call 10 qwen4 6s prompt 31482 out 204 tool_calls
+09:41:01   call 11 qwen4 34s prompt 31711 out 1279 tool_calls
+09:41:56   call 12 qwen4 55s prompt 34532 out 2048 stop
+09:41:56 test run started: candidate (sandboxed, fresh database)
+09:41:58 test run finished: exit 1 tests 0 failures None
+09:41:59   t06_wallets A turn 0 settled visible FAIL (0 tests, None failures)
+09:42:11   call 13 qwen4 12s prompt 36729 out 381 tool_calls
+09:42:15   call 14 qwen4 4s prompt 37156 out 130 tool_calls
+09:45:22   call 15 qwen4 187s prompt 37323 out 8031 tool_calls
+09:45:55   call 16 qwen4 33s prompt 45375 out 1178 stop
+09:45:55 test run started: candidate (sandboxed, fresh database)
+09:45:58 test run finished: exit 0 tests 4 failures 0
+09:45:58   t06_wallets A turn 1 settled visible PASS (4 tests, 0 failures)
+09:45:58 test run started: candidate (sandboxed, fresh database)
+09:46:00 test run finished: exit 2 tests 8 failures 1
+09:46:01 RESULT t06_wallets A qwen4 FAIL hidden_only_failure 912s calls 17
+09:46:01 ATTEMPT t10_currency_migration A qwen4 high (no time cap, 21 GiB free)
+09:46:10   call 0 qwen4 8s prompt 1912 out 80 tool_calls
+09:46:15   call 1 qwen4 4s prompt 3208 out 101 tool_calls
+09:46:18   call 2 qwen4 4s prompt 4465 out 70 tool_calls
+09:46:27   call 3 qwen4 9s prompt 5035 out 330 tool_calls
+09:46:31   call 4 qwen4 4s prompt 5967 out 114 tool_calls
+09:46:34   call 5 qwen4 4s prompt 6968 out 80 tool_calls
+09:46:39   call 6 qwen4 5s prompt 7666 out 171 tool_calls
+09:46:46   call 7 qwen4 7s prompt 9456 out 168 tool_calls
+09:51:06   call 8 qwen4 259s prompt 10576 out 10105 tool_calls
+09:51:11   call 9 qwen4 5s prompt 21155 out 125 tool_calls
+09:59:13   call 10 qwen4 482s prompt 21672 out 19289 tool_calls
+09:59:34   call 11 qwen4 21s prompt 41305 out 782 tool_calls
+09:59:45   call 12 qwen4 11s prompt 42127 out 331 tool_calls
+09:59:51   call 13 qwen4 7s prompt 42493 out 237 tool_calls
+10:00:20   call 14 qwen4 29s prompt 42749 out 1399 tool_calls
+10:00:32   call 15 qwen4 12s prompt 44168 out 427 tool_calls
+10:00:47   call 16 qwen4 15s prompt 44618 out 595 tool_calls
+10:00:57   call 17 qwen4 10s prompt 45258 out 466 tool_calls
+10:01:18   call 18 qwen4 21s prompt 45746 out 707 tool_calls
+10:08:36   call 19 qwen4 438s prompt 47124 out 16680 tool_calls
+10:10:26   call 20 qwen4 110s prompt 63850 out 3670 tool_calls
+10:10:41   call 21 qwen4 14s prompt 68219 out 384 tool_calls
+10:11:47   call 22 qwen4 66s prompt 68649 out 2543 tool_calls
+10:12:43   call 23 qwen4 56s prompt 71215 out 2009 tool_calls
+10:13:40   call 24 qwen4 57s prompt 73785 out 2013 tool_calls
+10:14:24   call 25 qwen4 43s prompt 76907 out 1499 tool_calls
+10:14:29   call 26 qwen4 5s prompt 78432 out 128 tool_calls
+10:14:33   call 27 qwen4 4s prompt 78778 out 103 tool_calls
+10:15:42   call 28 qwen4 69s prompt 78907 out 2440 tool_calls
+10:17:03   call 29 qwen4 81s prompt 81707 out 2881 tool_calls
+10:17:57   call 30 qwen4 54s prompt 85406 out 1947 tool_calls
+10:18:18   call 31 qwen4 21s prompt 87919 out 639 stop
+10:18:18 test run started: candidate (sandboxed, fresh database)
+10:18:20 test run finished: exit 1 tests 0 failures None
+10:18:20   t10_currency_migration A turn 0 settled visible FAIL (0 tests, None failures)
+10:18:30   call 32 qwen4 9s prompt 88720 out 275 tool_calls
+10:18:41   call 33 qwen4 11s prompt 89021 out 400 tool_calls
+10:19:38   call 34 qwen4 56s prompt 89792 out 2028 tool_calls
+10:22:22   call 35 qwen4 164s prompt 92541 out 6051 tool_calls
+10:22:33   call 36 qwen4 12s prompt 98755 out 349 stop
+10:22:33 test run started: candidate (sandboxed, fresh database)
+10:22:36 test run finished: exit 0 tests 4 failures 0
+10:22:36   t10_currency_migration A turn 1 settled visible PASS (4 tests, 0 failures)
+10:22:36 test run started: candidate (sandboxed, fresh database)
+10:22:39 test run finished: exit 2 tests 10 failures 2
+10:22:40 RESULT t10_currency_migration A qwen4 FAIL hidden_only_failure 2195s calls 37
+10:22:40 ATTEMPT t05_oban_export B qwen4 high (no time cap, 21 GiB free)
+10:22:50   call 0 qwen4 9s prompt 2009 out 115 tool_calls
+10:22:55   call 1 qwen4 6s prompt 2814 out 205 tool_calls
+10:23:01   call 2 qwen4 5s prompt 4824 out 98 tool_calls
+10:23:51   call 3 qwen4 50s prompt 5413 out 1829 tool_calls
+10:24:04   call 4 qwen4 14s prompt 8050 out 407 tool_calls
+10:28:07   call 5 qwen4 243s prompt 8692 out 9621 tool_calls
+10:28:31   call 6 qwen4 24s prompt 23614 out 104 tool_calls
+10:34:19   call 7 qwen4 348s prompt 23848 out 13751 tool_calls
+10:35:58   call 8 qwen4 98s prompt 38820 out 3598 tool_calls
+10:37:47   call 9 qwen4 109s prompt 42800 out 5233 tool_calls
+10:37:56   call 10 qwen4 9s prompt 48069 out 264 tool_calls
+10:37:59   call 11 qwen4 4s prompt 48377 out 125 tool_calls
+10:38:31   call 12 qwen4 31s prompt 50079 out 1096 tool_calls
+10:38:49   call 13 qwen4 19s prompt 51203 out 613 stop
+10:38:49 test run started: candidate (sandboxed, fresh database)
+10:38:52 test run finished: exit 0 tests 4 failures 0
+10:38:52   t05_oban_export B turn 0 settled visible PASS (4 tests, 0 failures)
+10:38:52 test run started: candidate (sandboxed, fresh database)
+10:38:55 test run finished: exit 0 tests 11 failures 0
+10:38:55 RESULT t05_oban_export B qwen4 PASS passed 972s calls 14
+10:38:55 ATTEMPT t05_oban_export C qwen4 high (no time cap, 21 GiB free)
+10:39:06   call 0 qwen4 10s prompt 2041 out 135 tool_calls
+10:39:10   call 1 qwen4 4s prompt 2801 out 137 tool_calls
+10:39:16   call 2 qwen4 6s prompt 4598 out 145 tool_calls
+10:39:22   call 3 qwen4 5s prompt 6554 out 107 tool_calls
+10:39:29   call 4 qwen4 7s prompt 7170 out 191 tool_calls
+10:39:35   call 5 qwen4 7s prompt 8935 out 112 tool_calls
+10:39:40   call 6 qwen4 5s prompt 9832 out 107 tool_calls
+10:40:45   call 7 qwen4 65s prompt 10616 out 2466 tool_calls
+10:40:50   call 8 qwen4 4s prompt 13170 out 105 tool_calls
+10:42:18   call 9 qwen4 88s prompt 18447 out 3183 tool_calls
+10:48:54   call 10 qwen4 396s prompt 21718 out 15305 tool_calls
+10:55:09   call 11 qwen4 374s prompt 37324 out 14887 tool_calls
+10:55:28   call 12 qwen4 19s prompt 52268 out 719 tool_calls
+10:55:40   call 13 qwen4 13s prompt 53007 out 457 tool_calls
+10:55:45   call 14 qwen4 5s prompt 53490 out 176 tool_calls
+10:56:13   call 15 qwen4 28s prompt 53692 out 1292 tool_calls
+10:56:35   call 16 qwen4 21s prompt 55006 out 804 tool_calls
+10:56:38   call 17 qwen4 3s prompt 55838 out 57 tool_calls
+10:58:20   call 18 qwen4 102s prompt 57768 out 3758 tool_calls
+10:58:44   call 19 qwen4 24s prompt 61945 out 798 stop
+10:58:44 test run started: candidate (sandboxed, fresh database)
+10:58:47 test run finished: exit 0 tests 4 failures 0
+10:58:47   t05_oban_export C turn 0 settled visible PASS (4 tests, 0 failures)
+10:58:47 test run started: candidate (sandboxed, fresh database)
+10:58:49 test run finished: exit 2 tests 11 failures 1
+10:58:50 RESULT t05_oban_export C qwen4 FAIL hidden_only_failure 1190s calls 20
+10:58:50 ATTEMPT t06_wallets B qwen4 high (no time cap, 21 GiB free)
+10:59:00   call 0 qwen4 9s prompt 1971 out 103 tool_calls
+10:59:03   call 1 qwen4 3s prompt 2484 out 81 tool_calls
+10:59:05   call 2 qwen4 2s prompt 3214 out 55 tool_calls
+10:59:09   call 3 qwen4 4s prompt 4097 out 95 tool_calls
+10:59:13   call 4 qwen4 4s prompt 5331 out 97 tool_calls
+10:59:18   call 5 qwen4 4s prompt 6770 out 82 tool_calls
+10:59:23   call 6 qwen4 5s prompt 7518 out 150 tool_calls
+10:59:29   call 7 qwen4 6s prompt 8307 out 165 tool_calls
+11:05:17   call 8 qwen4 348s prompt 8883 out 12310 tool_calls
+11:12:00   call 9 qwen4 403s prompt 26542 out 15511 tool_calls
+11:12:30   call 10 qwen4 30s prompt 42624 out 1758 tool_calls
+11:12:59   call 11 qwen4 28s prompt 44436 out 965 tool_calls
+11:13:18   call 12 qwen4 19s prompt 45426 out 657 tool_calls
+11:14:54   call 13 qwen4 96s prompt 47650 out 3549 tool_calls
+11:15:20   call 14 qwen4 26s prompt 51226 out 840 tool_calls
+11:17:06   call 15 qwen4 106s prompt 53007 out 4176 tool_calls
+11:17:11   call 16 qwen4 5s prompt 57210 out 29 tool_calls
+11:19:21   call 17 qwen4 131s prompt 58870 out 4975 tool_calls
+11:19:35   call 18 qwen4 14s prompt 63872 out 438 tool_calls
+11:20:00   call 19 qwen4 24s prompt 64897 out 801 tool_calls
+11:20:55   call 20 qwen4 55s prompt 66090 out 2045 tool_calls
+11:21:18   call 21 qwen4 23s prompt 68967 out 723 stop
+11:21:18 test run started: candidate (sandboxed, fresh database)
+11:21:21 test run finished: exit 0 tests 4 failures 0
+11:21:21   t06_wallets B turn 0 settled visible PASS (4 tests, 0 failures)
+11:21:21 test run started: candidate (sandboxed, fresh database)
+11:21:24 test run finished: exit 0 tests 8 failures 0
+11:21:24 RESULT t06_wallets B qwen4 PASS passed 1350s calls 22
+11:21:24 ATTEMPT t06_wallets C qwen4 high (no time cap, 21 GiB free)
+11:21:34   call 0 qwen4 9s prompt 2003 out 89 tool_calls
+11:21:39   call 1 qwen4 5s prompt 2502 out 184 tool_calls
+11:21:43   call 2 qwen4 4s prompt 3549 out 96 tool_calls
+11:21:48   call 3 qwen4 5s prompt 5280 out 99 tool_calls
+11:21:51   call 4 qwen4 2s prompt 6088 out 29 tool_calls
+11:21:54   call 5 qwen4 3s prompt 6338 out 99 tool_calls
+11:22:00   call 6 qwen4 7s prompt 7888 out 178 tool_calls
+11:25:03   call 7 qwen4 183s prompt 9004 out 7345 tool_calls
+11:25:09   call 8 qwen4 6s prompt 16484 out 73 tool_calls
+11:25:12   call 9 qwen4 3s prompt 16730 out 90 tool_calls
+11:27:03   call 10 qwen4 111s prompt 17080 out 4860 tool_calls
+11:27:10   call 11 qwen4 7s prompt 21996 out 207 tool_calls
+11:27:29   call 12 qwen4 19s prompt 22228 out 693 tool_calls
+11:27:50   call 13 qwen4 21s prompt 24256 out 698 stop
+11:27:50 test run started: candidate (sandboxed, fresh database)
+11:27:53 test run finished: exit 0 tests 4 failures 0
+11:27:53   t06_wallets C turn 0 settled visible PASS (4 tests, 0 failures)
+11:27:53 test run started: candidate (sandboxed, fresh database)
+11:27:56 test run finished: exit 0 tests 8 failures 0
+11:27:56 RESULT t06_wallets C qwen4 PASS passed 388s calls 14
+11:27:56 ATTEMPT t10_currency_migration B qwen4 high (no time cap, 21 GiB free)
+11:28:07   call 0 qwen4 10s prompt 1912 out 151 tool_calls
+11:28:14   call 1 qwen4 6s prompt 4125 out 153 tool_calls
+11:28:18   call 2 qwen4 4s prompt 5245 out 118 tool_calls
+11:30:20   call 3 qwen4 122s prompt 5913 out 4922 tool_calls
+11:30:27   call 4 qwen4 7s prompt 11505 out 209 tool_calls
+11:30:34   call 5 qwen4 8s prompt 13215 out 200 tool_calls
+11:30:41   call 6 qwen4 7s prompt 14058 out 252 tool_calls
+11:30:48   call 7 qwen4 6s prompt 14935 out 221 tool_calls
+11:30:55   call 8 qwen4 8s prompt 16540 out 196 tool_calls
+11:44:30   call 9 qwen4 815s prompt 17243 out 32768 length
+11:44:30 test run started: candidate (sandboxed, fresh database)
+11:44:33 test run finished: exit 2 tests 4 failures 1
+11:44:33   t10_currency_migration B turn 0 settled visible FAIL (4 tests, 1 failures)
+11:58:12   call 10 qwen4 819s prompt 17531 out 32768 length
+11:58:13 test run started: candidate (sandboxed, fresh database)
+11:58:16 test run finished: exit 2 tests 4 failures 1
+11:58:16   t10_currency_migration B turn 1 settled visible FAIL (4 tests, 1 failures)
+12:11:58   call 11 qwen4 822s prompt 17814 out 32768 length
+12:11:58 test run started: candidate (sandboxed, fresh database)
+12:12:01 test run finished: exit 2 tests 4 failures 1
+12:12:01   t10_currency_migration B turn 2 settled visible FAIL (4 tests, 1 failures)
+12:12:01 test run started: candidate (sandboxed, fresh database)
+12:12:03 test run finished: exit 2 tests 10 failures 7
+12:12:04 RESULT t10_currency_migration B qwen4 FAIL visible_failure 2644s calls 12
+12:12:04 ATTEMPT t10_currency_migration C qwen4 high (no time cap, 21 GiB free)
+12:12:15   call 0 qwen4 10s prompt 1946 out 140 tool_calls
+12:12:21   call 1 qwen4 6s prompt 4198 out 142 tool_calls
+12:12:26   call 2 qwen4 5s prompt 5307 out 138 tool_calls
+12:13:44   call 3 qwen4 78s prompt 6317 out 2997 tool_calls
+12:13:52   call 4 qwen4 7s prompt 10402 out 151 tool_calls
+12:16:44   call 5 qwen4 172s prompt 11272 out 6901 tool_calls
+12:16:53   call 6 qwen4 9s prompt 19388 out 181 tool_calls
+12:30:41   call 7 qwen4 828s prompt 20281 out 32768 length
+12:30:41 test run started: candidate (sandboxed, fresh database)
+12:30:44 test run finished: exit 2 tests 4 failures 1
+12:30:44   t10_currency_migration C turn 0 settled visible FAIL (4 tests, 1 failures)
+12:36:55   call 8 qwen4 370s prompt 20569 out 15020 tool_calls
+12:37:30   call 9 qwen4 35s prompt 35642 out 920 tool_calls
+12:38:08   call 10 qwen4 38s prompt 36626 out 1647 tool_calls
+12:38:13   call 11 qwen4 5s prompt 38318 out 92 tool_calls
+12:38:33   call 12 qwen4 21s prompt 39623 out 991 tool_calls
+12:40:00   call 13 qwen4 86s prompt 40655 out 3215 tool_calls
+12:42:05   call 14 qwen4 126s prompt 44494 out 4744 tool_calls
+12:43:48   call 15 qwen4 103s prompt 49747 out 3888 tool_calls
+12:44:03   call 16 qwen4 15s prompt 53664 out 517 tool_calls
+12:50:23   call 17 qwen4 380s prompt 55177 out 14939 tool_calls
+12:50:58   call 18 qwen4 35s prompt 70162 out 1280 tool_calls
+12:52:21   call 19 qwen4 83s prompt 72267 out 3072 tool_calls
+12:53:14   call 20 qwen4 53s prompt 75873 out 1933 stop
+12:53:14 test run started: candidate (sandboxed, fresh database)
+12:53:16 test run finished: exit 1 tests 0 failures None
+12:53:16   t10_currency_migration C turn 1 settled visible FAIL (0 tests, None failures)
+12:53:30   call 21 qwen4 14s prompt 77967 out 374 tool_calls
+12:53:36   call 22 qwen4 7s prompt 78367 out 192 tool_calls
+12:53:55   call 23 qwen4 18s prompt 78682 out 672 stop
+12:53:55 test run started: candidate (sandboxed, fresh database)
+12:53:57 test run finished: exit 1 tests 0 failures None
+12:53:57   t10_currency_migration C turn 2 settled visible FAIL (0 tests, None failures)
+12:53:57 test run started: candidate (sandboxed, fresh database)
+12:53:58 test run finished: exit 1 tests 0 failures None
+12:53:59 RESULT t10_currency_migration C qwen4 FAIL visible_failure 2512s calls 24
+12:53:59 V2 RERUN COMPLETE
+t01_pagination | Qwen4 v2: A=PASS(3006s) | Muse v1: PASS
+t05_oban_export | Qwen4 v2: A=FAIL(1726s, length stop) B=PASS(972s) C=FAIL(1190s) | Muse v1: PASS
+t06_wallets | Qwen4 v2: A=FAIL(912s) B=PASS(1350s) C=PASS(388s) | Muse v1: PASS
+t10_currency_migration | Qwen4 v2: A=FAIL(2195s) B=FAIL(2644s, length stop) C=FAIL(2512s, length stop) | Muse v1: FAIL
+Muse-only: [] Qwen-only: []
+DECISION: REMOVE MUSE from the active setup

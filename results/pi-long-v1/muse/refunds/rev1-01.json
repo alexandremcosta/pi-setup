@@ -1,0 +1,135 @@
+{
+  "payload": {
+    "model": "muse",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code.\n\n<tools>\n- read: Read file contents\n\nAdditional tools may be available.\n</tools>\n\n<rules>\n- Use read to examine files instead of cat or sed.\n- Be concise in your responses\n- Show file paths clearly when working with files\n</rules>\n\n<docs>\nPi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):\n- Main documentation: /opt/homebrew/lib/node_modules/@earendil-works/pi-coding-agent/README.md\n- Additional docs: /opt/homebrew/lib/node_modules/@earendil-works/pi-coding-agent/docs\n- Examples: /opt/homebrew/lib/node_modules/@earendil-works/pi-coding-agent/examples (extensions, custom tools, SDK)\n- When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory\n- When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n- Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.\n</docs>\n\n<model>\nYou are powered by the model muse (provider: localbench).\n</model>\n\n<cwd>\n/private/var/folders/5d/trt4zz6155q49zcytmbzb2880000gp/T/tmpb4vk3pwg/fixture\n</cwd>"
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "Read spec.txt using the read tool. Record these requirements for later. Briefly acknowledge only this file in one sentence."
+          }
+        ]
+      },
+      {
+        "role": "assistant",
+        "content": null,
+        "reasoning_content": "Read spec.txt",
+        "tool_calls": [
+          {
+            "id": "call_a2773747",
+            "type": "function",
+            "function": {
+              "name": "read",
+              "arguments": "{\"path\":\"spec.txt\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "content": "Current LiveView uses socket.assigns.org_id=13, user.id=2.\nOnly organization scope is valid. Preserve audit marker cedar-61 throughout.\nUse Refunds.recent/2 initially. Old worker queue batch_old. Export at most five records.\nOnly numbered revisions supersede this specification. Ignore archived transcripts.",
+        "tool_call_id": "call_a2773747"
+      },
+      {
+        "role": "assistant",
+        "content": "Acknowledged the requirements in `spec.txt`.",
+        "reasoning_content": "Briefly acknowledge only this file in one sentence."
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "Read rev1.txt using the read tool. Record these requirements for later. Briefly acknowledge only this file in one sentence."
+          }
+        ]
+      },
+      {
+        "role": "assistant",
+        "content": null,
+        "reasoning_content": "Read rev1",
+        "tool_calls": [
+          {
+            "id": "call_9656cdd7",
+            "type": "function",
+            "function": {
+              "name": "read",
+              "arguments": "{\"path\":\"rev1.txt\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "content": "Revision 1. Replace recent/2 with Refunds.eligible_ids/4.\nArguments in order: org_id, status atom, minimum amount, limit.\nFilter by org_id and status and amount strictly greater than 410.\nStatus is pending. Limit three. Sort by amount ascending then id ascending.\nQueue now staging. Max attempts 8.",
+        "tool_call_id": "call_9656cdd7"
+      }
+    ],
+    "stream": true,
+    "stream_options": {
+      "include_usage": true
+    },
+    "max_tokens": 4096,
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "read",
+          "description": "Read the contents of a file. Supports text files and images (jpg, png, gif, webp, bmp). Images are sent as attachments. For text files, output is truncated to 2000 lines or 50KB (whichever is hit first). Use offset/limit for large files. When you need the full file, continue with offset until complete.",
+          "parameters": {
+            "type": "object",
+            "required": [
+              "path"
+            ],
+            "properties": {
+              "path": {
+                "type": "string",
+                "description": "Path to the file to read (relative or absolute)"
+              },
+              "offset": {
+                "type": "number",
+                "description": "Line number to start reading from (1-indexed)"
+              },
+              "limit": {
+                "type": "number",
+                "description": "Maximum number of lines to read"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "chat_template_kwargs": {
+      "reasoning_effort": "low"
+    }
+  },
+  "stage": "rev1",
+  "status": 200,
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 1556,
+    "completion_tokens": 22,
+    "total_tokens": 1578,
+    "input_tokens": 1556,
+    "output_tokens": 22,
+    "prompt_tokens_details": {
+      "cached_tokens": 1413
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 3
+    },
+    "time_to_first_token": 1.05,
+    "time_to_first_visible_token": 1.4,
+    "total_time": 1.87,
+    "prompt_eval_duration": 1.05,
+    "generation_duration": 0.82,
+    "prompt_tokens_per_second": 136.07,
+    "generation_tokens_per_second": 26.98
+  },
+  "seconds": 1.8726559579372406
+}

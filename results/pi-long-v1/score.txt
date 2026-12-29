@@ -1,0 +1,48 @@
+muse orders
+spec prompt 1219,1353 cached 0,1217 output 101 seconds 15.2 reads ['spec.txt'] errors 0 full True
+log0 prompt 1416,5973 cached 1351,1351 output 86 seconds 22.9 reads ['log0.txt'] errors 0 full True
+rev1 prompt 6038,6178 cached 5971,6036 output 78 seconds 5.5 reads ['rev1.txt'] errors 0 full True
+log1 prompt 6233,10792 cached 6176,6231 output 76 seconds 22.4 reads ['log1.txt'] errors 0 full True
+rev2 prompt 10849,10955 cached 10790,10847 output 74 seconds 4.5 reads ['rev2.txt'] errors 0 full True
+rev3 prompt 11010,11122 cached 10953,11008 output 74 seconds 4.3 reads ['rev3.txt'] errors 0 full True
+log2 prompt 11175,15725 cached 11120,11173 output 75 seconds 22.7 reads ['log2.txt'] errors 0 full True
+history prompt 15978 cached 15723 output 416 seconds 15.2 reads [] strict True failed []
+summary prompt 2466,1112 cached 205,205 output 1170 seconds 52.5 
+compact prompt 2555 cached 0 output 358 seconds 21.9 reads [] strict True failed []
+fresh prompt 1481 cached 1193 output 356 seconds 11.6 reads [] strict True failed []
+muse refunds
+spec prompt 1221,1356 cached 0,1219 output 95 seconds 9.1 reads ['spec.txt'] errors 0 full True
+rev1 prompt 1415,1556 cached 1354,1413 output 74 seconds 4.0 reads ['rev1.txt'] errors 0 full True
+log0 prompt 1607,6160 cached 1554,1554 output 76 seconds 22.3 reads ['log0.txt'] errors 0 full True
+rev2 prompt 6214,6318 cached 6158,6212 output 70 seconds 4.7 reads ['rev2.txt'] errors 0 full True
+log1 prompt 6367,10926 cached 6316,6365 output 70 seconds 21.9 reads ['log1.txt'] errors 0 full True
+log2 prompt 10975,15530 cached 10924,10973 output 70 seconds 23.1 reads ['log2.txt'] errors 0 full True
+rev3 prompt 15581,15693 cached 15528,15579 output 70 seconds 4.7 reads ['rev3.txt'] errors 0 full True
+history prompt 15941 cached 15691 output 406 seconds 15.8 reads [] strict True failed []
+summary prompt 2329,1126 cached 205,205 output 1296 seconds 67.0 
+compact prompt 2599 cached 440 output 370 seconds 21.8 reads [] strict True failed []
+fresh prompt 1483 cached 1195 output 322 seconds 10.1 reads [] strict True failed []
+qwen4 orders
+spec prompt 772,893 cached 0,768 output 134 seconds 9.1 reads ['spec.txt'] errors 0 full True
+log0 prompt 1017,6284 cached 889,889 output 159 seconds 8.1 reads ['log0.txt'] errors 0 full True
+rev1 prompt 6439,6590 cached 6280,6435 output 167 seconds 3.8 reads ['rev1.txt'] errors 0 full True
+log1 prompt 6726,12125 cached 6586,6722 output 121 seconds 7.6 reads ['log1.txt'] errors 0 full True
+rev2 prompt 12231,12335 cached 12121,12227 output 256 seconds 5.6 reads ['rev2.txt'] errors 0 full True
+rev3 prompt 12574,12696 cached 12331,12570 output 327 seconds 6.4 reads ['rev3.txt'] errors 0 full True
+log2 prompt 12990,18383 cached 12692,12986 output 119 seconds 8.2 reads ['log2.txt'] errors 0 full True
+history prompt 18711 cached 18432 output 1819 seconds 29.4 reads [] strict True failed []
+summary prompt 2915,1130 cached 0,0 output 2358 seconds 45.3 
+compact prompt 2676 cached 0 output 1379 seconds 25.4 reads [] strict True failed []
+fresh prompt 1067 cached 742 output 359 seconds 7.3 reads [] strict True failed []
+qwen4 refunds
+spec prompt 773,888 cached 0,769 output 62 seconds 2.9 reads ['spec.txt'] errors 0 full True
+rev1 prompt 952,1083 cached 884,948 output 78 seconds 2.5 reads ['rev1.txt'] errors 0 full True
+log0 prompt 1151,6537 cached 1079,1079 output 87 seconds 8.9 reads ['log0.txt'] errors 0 full True
+rev2 prompt 6615,6706 cached 6533,6611 output 68 seconds 2.4 reads ['rev2.txt'] errors 0 full True
+log1 prompt 6764,12159 cached 6702,6760 output 74 seconds 9.2 reads ['log1.txt'] errors 0 full True
+log2 prompt 12218,17494 cached 12155,12214 output 79 seconds 9.7 reads ['log2.txt'] errors 0 full True
+rev3 prompt 17560,17654 cached 17490,17556 output 63 seconds 2.6 reads ['rev3.txt'] errors 0 full True
+history prompt 17949 cached 17650 output 1473 seconds 31.4 reads [] strict True failed []
+summary prompt 2544,1112 cached 78,78 output 1710 seconds 40.5 
+compact prompt 2538 cached 725 output 1483 seconds 33.3 reads [] strict True failed []
+fresh prompt 1077 cached 743 output 944 seconds 21.8 reads [] strict True failed []

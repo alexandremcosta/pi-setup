@@ -1,0 +1,199 @@
+--- a/lib/shop/lots.ex
++++ b/lib/shop/lots.ex
+@@ -1,37 +1,172 @@
+ defmodule Shop.Lots do
++  @moduledoc """
++  Expiry-based lot picking.
++
++  `allocate/4` takes the earliest expiring lot first (lots without an expiry date
++  come last), ties are broken by the lower lot id. Allocation is all-or-nothing and
++  runs inside a transaction: the order row is locked first, then the candidate lots
++  in ascending id order, so concurrent calls cannot over-allocate or deadlock.
++
++  Allocating an order that already has allocations is a no-op that returns the
++  existing allocations, so a repeated (or concurrent) call never double-picks.
++  """
+   import Ecto.Query
+   alias Shop.{Repo, Scope}
+   alias Shop.Lots.{Allocation, Lot}
++  alias Shop.Orders.Order
+ 
+-  def allocate(%Scope{org_id: org_id}, order_id, lines, _opts \\ []) do
+-    allocations =
+-      for {product_id, quantity} <- lines do
+-        lot =
+-          Repo.one(
+-            from l in Lot,
+-              where: l.product_id == ^product_id and l.remaining >= ^quantity,
+-              order_by: [asc: l.expires_on],
+-              limit: 1
++  @doc """
++  Picks lots for `lines` (`[{product_id, quantity}]`) and records the allocations.
++
++  Options: `:today` (a `Date`, defaults to `Date.utc_today()`).
++  """
++  def allocate(%Scope{} = scope, order_id, lines, opts \\ []) do
++    today = opts[:today] || Date.utc_today()
++
++    with :ok <- check_lines(lines) do
++      Repo.transaction(fn ->
++        lock_order!(scope.org_id, order_id)
++
++        case existing(scope.org_id, order_id) do
++          [] -> allocate!(scope, order_id, lines, today)
++          allocations -> allocations
++        end
++      end)
++    end
++  end
++
++  @doc """
++  Returns every allocated unit back to the lot it came from and removes the
++  order's allocations. Returns `{:ok, 0}` when there is nothing left to release.
++  """
++  def release(%Scope{org_id: org_id}, order_id) do
++    Repo.transaction(fn ->
++      lock_order!(org_id, order_id)
++
++      units =
++        allocations_query(org_id, order_id)
++        |> Repo.all()
++        |> Enum.reduce(0, fn allocation, total ->
++          Repo.update_all(
++            from(l in Lot, where: l.id == ^allocation.lot_id and l.org_id == ^org_id),
++            inc: [remaining: allocation.quantity]
+           )
+ 
+-        Repo.update_all(from(l in Lot, where: l.id == ^lot.id), inc: [remaining: -quantity])
++          total + allocation.quantity
++        end)
+ 
+-        Repo.insert!(%Allocation{
+-          org_id: org_id,
+-          order_id: order_id,
+-          product_id: product_id,
+-          lot_id: lot.id,
+-          quantity: quantity
+-        })
+-      end
++      {_count, _} = Repo.delete_all(from(a in Allocation, where: a.org_id == ^org_id and a.order_id == ^order_id))
+ 
+-    {:ok, allocations}
++      units
++    end)
+   end
+ 
+-  def release(%Scope{org_id: org_id}, order_id) do
+-    {count, _} =
+-      Repo.delete_all(from a in Allocation, where: a.org_id == ^org_id and a.order_id == ^order_id)
++  # --- allocation -----------------------------------------------------------
+ 
+-    {:ok, count}
++  defp allocate!(scope, order_id, lines, today) do
++    demands = merged_demands(lines)
++    product_ids = Enum.map(demands, &elem(&1, 0))
++
++    lots =
++      Repo.all(
++        from l in Lot,
++          where: l.org_id == ^scope.org_id and l.product_id in ^product_ids,
++          order_by: [asc: l.id],
++          lock: "FOR UPDATE"
++      )
++
++    picks =
++      Enum.reduce(demands, [], fn {product_id, wanted}, acc ->
++        acc ++ pick_lots(Enum.filter(lots, &(&1.product_id == product_id)), wanted, today)
++      end)
++
++    Enum.map(picks, fn {lot, quantity} ->
++      decrease!(scope.org_id, lot, quantity)
++
++      Repo.insert!(%Allocation{
++        org_id: scope.org_id,
++        order_id: order_id,
++        product_id: lot.product_id,
++        lot_id: lot.id,
++        quantity: quantity
++      })
++    end)
+   end
+-end
++
++  # Sums the quantities of duplicated products, ordered by product id.
++  defp merged_demands(lines) do
++    lines
++    |> Enum.reduce(%{}, fn {product_id, quantity}, acc ->
++      Map.update(acc, product_id, quantity, &(&1 + quantity))
++    end)
++    |> Enum.sort_by(&elem(&1, 0))
++  end
++
++  # Greedy FEFO pick over the usable lots of one product.
++  defp pick_lots(lots, wanted, today) do
++    usable =
++      lots
++      |> Enum.filter(fn lot -> is_nil(lot.expires_on) or Date.compare(lot.expires_on, today) != :lt end)
++      |> Enum.sort_by(fn lot -> {is_nil(lot.expires_on), lot.expires_on, lot.id} end)
++
++    {picks, _left} =
++      Enum.reduce(usable, {[], wanted}, fn lot, {acc, left} ->
++        case take(left, lot.remaining) do
++          0 -> {acc, left}
++          quantity -> {acc ++ [{lot, quantity}], left - quantity}
++        end
++      end)
++
++    case Enum.sum(Enum.map(picks, &elem(&1, 1))) do
++      ^wanted -> picks
++      _ -> Repo.rollback(:out_of_stock)
++    end
++  end
++
++  defp take(left, remaining) when remaining > 0, do: min(left, remaining)
++  defp take(_left, _remaining), do: 0
++
++  defp decrease!(org_id, lot, quantity) do
++    result =
++      Repo.update_all(
++        from(l in Lot,
++          where: l.id == ^lot.id and l.org_id == ^org_id and l.remaining >= ^quantity
++        ),
++        inc: [remaining: -quantity]
++      )
++
++    case result do
++      {1, _} -> :ok
++      _ -> Repo.rollback(:out_of_stock)
++    end
++  end
++
++  # --- shared ---------------------------------------------------------------
++
++  defp check_lines(lines) do
++    if is_list(lines) and lines != [] and Enum.all?(lines, &valid_line?/1) do
++      :ok
++    else
++      {:error, :invalid_quantity}
++    end
++  end
++
++  defp valid_line?({_product_id, quantity}) when is_integer(quantity) and quantity > 0, do: true
++  defp valid_line?(_), do: false
++
++  defp lock_order!(org_id, order_id) do
++    case Repo.one(from(o in Order, where: o.id == ^order_id and o.org_id == ^org_id, lock: "FOR UPDATE")) do
++      nil -> Repo.rollback(:not_found)
++      order -> order
++    end
++  end
++
++  defp existing(org_id, order_id), do: allocations_query(org_id, order_id) |> Repo.all()
++
++  defp allocations_query(org_id, order_id) do
++    from(a in Allocation,
++      where: a.org_id == ^org_id and a.order_id == ^order_id,
++      order_by: [asc: a.id]
++    )
++  end
++end

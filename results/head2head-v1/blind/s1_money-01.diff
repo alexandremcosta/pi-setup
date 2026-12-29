@@ -1,0 +1,18 @@
+--- a/lib/shop/money.ex
++++ b/lib/shop/money.ex
+@@ -7,6 +7,14 @@
+   def format(cents) when is_integer(cents) do
+     sign = if cents < 0, do: "-", else: ""
+     cents = abs(cents)
+-    "#{sign}#{div(cents, 100)}.#{cents |> rem(100) |> Integer.to_string() |> String.pad_leading(2, "0")}"
++    whole = div(cents, 100)
++    frac = cents |> rem(100) |> Integer.to_string() |> String.pad_leading(2, "0")
++    "#{sign}#{group(whole)}.#{frac}"
++  end
++
++  defp group(n) when n < 1000, do: Integer.to_string(n)
++  defp group(n) do
++    rest = rem(n, 1000)
++    "#{group(div(n, 1000))},#{String.pad_leading(Integer.to_string(rest), 3, "0")}"
+   end
+ end

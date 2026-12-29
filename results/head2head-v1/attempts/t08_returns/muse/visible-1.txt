@@ -1,0 +1,66 @@
+warning: failed to subscribe to Mix events using TCP, reason: :eperm
+
+Compiling 38 files (.ex)
+    warning: unused alias Billing
+    │
+  3 │   alias Shop.{Audit, Billing, Events, Idempotency, Inventory, Orders, Repo, Scope}
+    │   ~
+    │
+    └─ lib/shop/returns.ex:3:3
+
+    warning: unused alias LineItem
+    │
+  5 │   alias Shop.Orders.{LineItem, Order}
+    │   ~
+    │
+    └─ lib/shop/returns.ex:5:3
+
+    warning: unused alias Order
+    │
+  5 │   alias Shop.Orders.{LineItem, Order}
+    │   ~
+    │
+    └─ lib/shop/returns.ex:5:3
+
+Generated shop app
+warning: failed to subscribe to Mix events using TCP, reason: :eperm
+
+    warning: unused alias Billing
+    │
+  3 │   alias Shop.{Audit, Billing, Events, Idempotency, Inventory, Orders, Repo, Scope}
+    │   ~
+    │
+    └─ lib/shop/returns.ex:3:3
+
+    warning: unused alias LineItem
+    │
+  5 │   alias Shop.Orders.{LineItem, Order}
+    │   ~
+    │
+    └─ lib/shop/returns.ex:5:3
+
+    warning: unused alias Order
+    │
+  5 │   alias Shop.Orders.{LineItem, Order}
+    │   ~
+    │
+    └─ lib/shop/returns.ex:5:3
+
+Running ExUnit with seed: 0, max_cases: 1
+
+
+
+  1) test returning a unit restocks and refunds it (Shop.VisibleTest)
+     test/visible_test.exs:5
+     match (=) failed
+     code:  assert {:ok, %{refund_cents: 500}} = Returns.create_return(scope, o.id, [{line.id, 1}], "k")
+     left:  {:ok, %{refund_cents: 500}}
+     right: {:error, :invalid_quantity}
+     stacktrace:
+       test/visible_test.exs:12: (test)
+
+...
+Finished in 0.1 seconds (0.00s async, 0.1s sync)
+
+Result: 3/4 passed
+Failed: 1 test

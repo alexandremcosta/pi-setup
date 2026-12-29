@@ -1,0 +1,33 @@
+warning: failed to subscribe to Mix events using TCP, reason: :eperm
+
+Compiling 38 files (.ex)
+Generated shop app
+warning: failed to subscribe to Mix events using TCP, reason: :eperm
+
+Running ExUnit with seed: 0, max_cases: 1
+
+......
+
+  1) test rejections leave no trace and free the key (Shop.HiddenTest)
+     test/hidden_test.exs:62
+     Assertion with == failed
+     code:  assert Returns.create_return(buyer, o.id, [{a, 1}], "k") == {:error, :forbidden}
+     left:  {:ok,
+             %Shop.Returns.Return{
+               __meta__: #Ecto.Schema.Metadata<:loaded, "returns">,
+               id: 1,
+               org_id: 1,
+               order_id: 1,
+               refund_cents: 500,
+               lines: #Ecto.Association.NotLoaded<association :lines is not loaded>,
+               inserted_at: ~U[2026-12-29 05:10:55.067600Z]
+             }}
+     right: {:error, :forbidden}
+     stacktrace:
+       test/hidden_test.exs:65: (test)
+
+.
+Finished in 0.4 seconds (0.00s async, 0.4s sync)
+
+Result: 7/8 passed
+Failed: 1 test

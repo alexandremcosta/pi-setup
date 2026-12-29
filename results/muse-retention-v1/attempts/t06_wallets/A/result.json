@@ -1,0 +1,63 @@
+{
+ "task": "t06_wallets",
+ "arm": "A",
+ "model": "qwen4",
+ "effort": "high",
+ "passed": false,
+ "category": "hidden_only_failure",
+ "hidden_suite_ok": false,
+ "visible_ok": true,
+ "final_tests": 8,
+ "final_failures": 1,
+ "turns": [
+  {
+   "turn": 0,
+   "status": "settled",
+   "visible_ok": true,
+   "tests": 4,
+   "failures": 0,
+   "changed": [
+    "lib/shop/events.ex",
+    "lib/shop/wallets.ex",
+    "priv/repo/migrations/20260103000000_transfer_key_unique.exs"
+   ],
+   "prohibited": []
+  }
+ ],
+ "prohibited": [],
+ "changed": [
+  "lib/shop/events.ex",
+  "lib/shop/wallets.ex",
+  "priv/repo/migrations/20260103000000_transfer_key_unique.exs"
+ ],
+ "seconds": 698.0,
+ "test_seconds": 3.0,
+ "model_seconds": 694.5,
+ "first_call_seconds": 9.35,
+ "calls": 21,
+ "prompt_tokens": 263964,
+ "output_tokens": 24694,
+ "cached_tokens": 226860,
+ "max_prompt_tokens": 23646,
+ "finishes": [
+  "stop",
+  "tool_calls"
+ ],
+ "reasoning_chars": 74277,
+ "tool_calls": 34,
+ "tool_errors": 0,
+ "compactions": 1,
+ "params": {
+  "model": "qwen4",
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  },
+  "max_tokens": 8192,
+  "chat_template_kwargs": {
+   "reasoning_effort": "high",
+   "enable_thinking": true
+  }
+ },
+ "finished": "2026-12-28 19:25:59"
+}

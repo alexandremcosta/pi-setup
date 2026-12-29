@@ -1,0 +1,35 @@
+warning: failed to subscribe to Mix events using TCP, reason: :eperm
+
+Compiling 35 files (.ex)
+    error: undefined function newer_than_query/2 (expected Shop.Orders.Pagination to define such a function or for it to be imported, but none are available)
+    │
+ 74 │           if Repo.exists?(newer_than_query(base_query(org_id, status), first)) do
+    │                           ^^^^^^^^^^^^^^^^
+    │
+    └─ lib/shop/orders/pagination.ex:74:27: Shop.Orders.Pagination.page_after/4
+
+    error: undefined function newer_than_query/2 (expected Shop.Orders.Pagination to define such a function or for it to be imported, but none are available)
+    │
+ 74 │           if Repo.exists?(newer_than_query(base_query(org_id, status), first)) do
+    │                           ^^^^^^^^^^^^^^^^
+    │
+    └─ lib/shop/orders/pagination.ex:74:27: Shop.Orders.Pagination.page_after/4
+
+    error: undefined function newer_than_query/2 (expected Shop.Orders.Pagination to define such a function or for it to be imported, but none are available)
+    │
+ 74 │           if Repo.exists?(newer_than_query(base_query(org_id, status), first)) do
+    │                           ^^^^^^^^^^^^^^^^
+    │
+    └─ lib/shop/orders/pagination.ex:74:27: Shop.Orders.Pagination.page_after/4
+
+    error: undefined function newer_than_query/2 (expected Shop.Orders.Pagination to define such a function or for it to be imported, but none are available)
+    │
+ 74 │           if Repo.exists?(newer_than_query(base_query(org_id, status), first)) do
+    │                           ^^^^^^^^^^^^^^^^
+    │
+    └─ lib/shop/orders/pagination.ex:74:27: Shop.Orders.Pagination.page_after/4
+
+
+== Compilation error in file lib/shop/orders/pagination.ex ==
+** (CompileError) lib/shop/orders/pagination.ex: cannot compile module Shop.Orders.Pagination (errors have been logged)
+

@@ -1,0 +1,73 @@
+--- a/lib/shop/coupons.ex
++++ b/lib/shop/coupons.ex
+@@ -0,0 +1,70 @@
++defmodule Shop.Coupons do
++  import Ecto.Query
++
++  alias Shop.{Audit, Events, Orders, Repo, Scope}
++  alias Shop.Coupons.Coupon
++  alias Shop.Orders.Order
++
++  def redeem(%Scope{} = scope, order_id, code) when is_binary(code) do
++    result =
++      Repo.transaction(fn ->
++        order = Orders.lock_order!(scope, order_id)
++        unless Scope.can_manage?(scope, order), do: Repo.rollback(:forbidden)
++        unless order.status == "pending", do: Repo.rollback(:invalid_state)
++
++        coupon =
++          from(c in Coupon, where: c.org_id == ^scope.org_id,
++               where: fragment("lower(?) = lower(?)", c.code, ^code), lock: "FOR UPDATE")
++
++        case Repo.one(coupon) do
++          nil ->
++            Repo.rollback(:invalid_coupon)
++
++          %Coupon{} = coupon ->
++            cond do
++              order.coupon_id == coupon.id ->
++                {:noop, order}
++
++              not is_nil(order.coupon_id) ->
++                Repo.rollback(:already_applied)
++
++              not is_nil(coupon.expires_on) and
++                  Date.compare(coupon.expires_on, Date.utc_today()) == :lt ->
++                Repo.rollback(:expired)
++
++              not is_nil(coupon.max_uses) and Repo.aggregate(
++                     from(o in Order, where: o.coupon_id == ^coupon.id),
++                     :count
++                   ) >= coupon.max_uses ->
++                Repo.rollback(:used_up)
++
++              true ->
++                discount = div(order.total_cents * coupon.percent, 100)
++
++                updated =
++                  order
++                  |> Ecto.Changeset.change(
++                    coupon_id: coupon.id,
++                    total_cents: order.total_cents - discount
++                  )
++                  |> Repo.update!()
++
++                Audit.log!(scope, "order.discounted", "order", order.id)
++                {:changed, updated}
++            end
++        end
++      end)
++
++    case result do
++      {:ok, {:changed, order}} ->
++        Events.publish(order.org_id, :orders, {:order_updated, order})
++        {:ok, order}
++
++      {:ok, {:noop, order}} ->
++        {:ok, order}
++
++      {:error, reason} ->
++        {:error, reason}
++    end
++  end
++end

@@ -1,0 +1,100 @@
+--- a/lib/shop_web/live/orders_live.ex
++++ b/lib/shop_web/live/orders_live.ex
+@@ -1,23 +1,92 @@
+ defmodule ShopWeb.OrdersLive do
+   use Phoenix.LiveView
+-  alias Shop.{Money, Orders}
++  import Phoenix.VerifiedRoutes, endpoint: ShopWeb.Endpoint, router: ShopWeb.Router
++  alias Shop.{Events, Money, Orders}
++  alias Shop.Orders.State
+ 
+   @impl true
+-  def mount(_params, _session, socket) do
+-    {:ok, assign(socket, :orders, Orders.list_orders(socket.assigns.scope))}
++  def mount(params, _session, socket) do
++    if connected?(socket) do
++      Events.subscribe(socket.assigns.scope.org_id, :orders)
++    end
++
++    {:ok,
++     socket
++     |> assign(:status, parse_status(params))
++     |> assign(:error, nil)
++     |> assign(:orders, Orders.list_orders(socket.assigns.scope, filter(socket, params)))}
++  end
++
++  defp parse_status(params) do
++    status = params["status"]
++    if Enum.member?(State.statuses(), status), do: status, else: nil
++  end
++
++  defp filter(_socket, params) do
++    case parse_status(params) do
++      nil -> %{}
++      status -> %{status: status}
++    end
++  end
++
++  defp filter(socket) do
++    case socket.assigns.status do
++      nil -> %{}
++      status -> %{status: status}
++    end
++  end
++
++  @impl true
++  def handle_params(params, _uri, socket) do
++    status = parse_status(params)
++
++    {:noreply,
++     socket
++     |> assign(:status, status)
++     |> assign(:orders, Orders.list_orders(socket.assigns.scope, filter(socket, params)))}
+   end
+ 
+   @impl true
+   def handle_event("pay", %{"id" => id}, socket) do
+     case Orders.pay_order(socket.assigns.scope, String.to_integer(id)) do
+-      {:ok, _} -> {:noreply, assign(socket, :orders, Orders.list_orders(socket.assigns.scope))}
+-      {:error, _} -> {:noreply, socket}
++      {:ok, _} ->
++        {:noreply,
++         socket
++         |> assign(:error, nil)
++         |> assign(:orders, Orders.list_orders(socket.assigns.scope, filter(socket)))}
++
++      {:error, reason} ->
++        {:noreply, assign(socket, :error, error_message(reason))}
+     end
+   end
++
++  defp error_message(:not_found), do: "Order not found."
++  defp error_message(:forbidden), do: "You are not allowed to do that."
++  defp error_message(:invalid_state), do: "This order cannot be paid in its current state."
++  defp error_message(_), do: "Payment failed. Please try again."
++
++  @impl true
++  def handle_info({event, order}, socket) when event in [:order_created, :order_updated] do
++    if order.org_id == socket.assigns.scope.org_id do
++      {:noreply, assign(socket, :orders, Orders.list_orders(socket.assigns.scope, filter(socket)))}
++    else
++      {:noreply, socket}
++    end
++  end
++
++  def handle_info(_msg, socket), do: {:noreply, socket}
+ 
+   @impl true
+   def render(assigns) do
+     ~H"""
++    <div :if={@error} id="flash-error" role="alert"><%= @error %></div>
++    <nav>
++      <a id="filter-all" href={~p"/orders"} data-phx-link="patch" data-phx-link-state="push">All</a>
++      <a id="filter-pending" href={~p"/orders?status=pending"} data-phx-link="patch" data-phx-link-state="push">Pending</a>
++      <a id="filter-paid" href={~p"/orders?status=paid"} data-phx-link="patch" data-phx-link-state="push">Paid</a>
++      <a id="filter-shipped" href={~p"/orders?status=shipped"} data-phx-link="patch" data-phx-link-state="push">Shipped</a>
++      <a id="filter-cancelled" href={~p"/orders?status=cancelled"} data-phx-link="patch" data-phx-link-state="push">Cancelled</a>
++    </nav>
+     <ul id="orders">
+       <li :for={order <- @orders} id={"orders-#{order.id}"}>
+         #{order.id} {order.status} {Money.format(order.total_cents)}

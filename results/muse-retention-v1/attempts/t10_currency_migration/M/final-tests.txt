@@ -1,0 +1,35 @@
+warning: failed to subscribe to Mix events using TCP, reason: :eperm
+
+Compiling 36 files (.ex)
+Generated shop app
+warning: failed to subscribe to Mix events using TCP, reason: :eperm
+
+Running ExUnit with seed: 0, max_cases: 1
+
+.......
+
+  1) test backfill in bounded resumable batches (Shop.HiddenTest)
+     test/hidden_test.exs:68
+     Assertion with == failed
+     code:  assert unfilled(s) == 0
+     left:  1
+     right: 0
+     stacktrace:
+       test/hidden_test.exs:80: (test)
+
+
+
+  2) test backfill chain drains and filled rows are not touched (Shop.HiddenTest)
+     test/hidden_test.exs:87
+     Assertion with == failed
+     code:  assert unfilled(s) == 0
+     left:  10
+     right: 0
+     stacktrace:
+       test/hidden_test.exs:94: (test)
+
+.
+Finished in 0.5 seconds (0.00s async, 0.5s sync)
+
+Result: 8/10 passed
+Failed: 2 tests

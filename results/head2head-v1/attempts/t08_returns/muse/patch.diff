@@ -1,0 +1,155 @@
+--- a/lib/shop/reports.ex
++++ b/lib/shop/reports.ex
+@@ -5,20 +5,31 @@
+   alias Shop.Catalog.Product
+   alias Shop.Inventory.StockItem
+   alias Shop.Orders.{LineItem, Order}
++  alias Shop.Returns.Return
++  alias Shop.Returns.Line, as: ReturnLine
+ 
+   @doc "Units and revenue per product over paid and shipped orders."
+   def sales_by_product(%Scope{org_id: org_id}) do
++    returned =
++      from rl in ReturnLine,
++        join: r in Return, on: r.id == rl.return_id,
++        group_by: rl.line_item_id,
++        select: %{line_item_id: rl.line_item_id, returned: type(sum(rl.quantity), :integer)}
++
+     Repo.all(
+       from l in LineItem,
+         join: o in Order, on: o.id == l.order_id,
+         join: p in Product, on: p.id == l.product_id,
++        left_join: rq in subquery(returned), on: rq.line_item_id == l.id,
+         where: o.org_id == ^org_id and o.status in ["paid", "shipped"],
+         group_by: [p.id, p.sku],
++        having: sum(l.quantity - coalesce(rq.returned, 0)) > 0,
+         order_by: [asc: p.sku],
+         select: %{
+           sku: p.sku,
+-          units: type(sum(l.quantity), :integer),
+-          revenue_cents: type(sum(l.quantity * l.unit_price_cents), :integer)
++          units: type(sum(l.quantity - coalesce(rq.returned, 0)), :integer),
++          revenue_cents:
++            type(sum((l.quantity - coalesce(rq.returned, 0)) * l.unit_price_cents), :integer)
+         }
+     )
+   end
+--- a/lib/shop/returns.ex
++++ b/lib/shop/returns.ex
+@@ -0,0 +1,116 @@
++defmodule Shop.Returns do
++  import Ecto.Query
++  alias Shop.{Audit, Billing, Events, Idempotency, Inventory, Orders, Repo, Scope}
++  alias Shop.Billing.{Ledger, Payment}
++  alias Shop.Orders.{LineItem, Order}
++  alias Shop.Returns.{Line, Return}
++  alias Shop.Workers.NotifyWorker
++
++  def create_return(%Scope{} = scope, order_id, items, key) do
++    result =
++      Repo.transaction(fn ->
++        case Idempotency.claim!(scope.org_id, "return.created", key) do
++          {:done, result_id} -> {:done, result_id}
++          :new -> do_create(scope, order_id, items, key)
++        end
++      end)
++
++    case result do
++      {:ok, {:done, result_id}} ->
++        {:ok, Repo.get_by!(Return, id: result_id, org_id: scope.org_id)}
++
++      {:ok, {:new, return, order}} ->
++        Events.publish(order.org_id, :orders, {:order_updated, order})
++        {:ok, return}
++
++      {:error, _} = error ->
++        error
++    end
++  end
++
++  # complete! must be inside transaction; handled via helper below by storing?
++  defp already_returned(order_id, line_item_ids) do
++    Repo.all(
++      from l in Line,
++        join: r in Return,
++        on: r.id == l.return_id and r.order_id == ^order_id,
++        where: l.line_item_id in ^line_item_ids,
++        group_by: l.line_item_id,
++        select: {l.line_item_id, sum(l.quantity)}
++    )
++    |> Map.new(fn {k, v} -> {k, v || 0} end)
++  end
++
++  defp normalize_item(%{line_item_id: lid, quantity: qty}), do: {:ok, lid, qty}
++  defp normalize_item({lid, qty}), do: {:ok, lid, qty}
++  defp normalize_item(_), do: :error
++
++  defp do_create(scope, order_id, items, key) do
++    order = Orders.lock_order!(scope, order_id)
++    unless Scope.admin?(scope), do: Repo.rollback(:forbidden)
++    unless order.status == "shipped", do: Repo.rollback(:invalid_state)
++    unless is_list(items) and items != [], do: Repo.rollback(:invalid_quantity)
++
++    aggregated =
++      Enum.reduce_while(items, %{}, fn
++        item, acc ->
++          case normalize_item(item) do
++            {:ok, lid, qty} when is_integer(lid) and is_integer(qty) and qty > 0 ->
++              {:cont, Map.update(acc, lid, qty, &(&1 + qty))}
++
++            _ ->
++              {:halt, :error}
++          end
++      end)
++
++    case aggregated do
++      {:error, _} -> Repo.rollback(:invalid_quantity)
++      :error -> Repo.rollback(:invalid_quantity)
++      _ -> :ok
++    end
++
++    by_id = Map.new(order.line_items, &{&1.id, &1})
++
++    if Enum.any?(Map.keys(aggregated), &(not Map.has_key?(by_id, &1))),
++      do: Repo.rollback(:invalid_quantity)
++
++    already = already_returned(order.id, Map.keys(aggregated))
++
++    if Enum.any?(aggregated, fn {lid, qty} ->
++         qty + Map.get(already, lid, 0) > by_id[lid].quantity
++       end),
++       do: Repo.rollback(:invalid_quantity)
++
++    refund =
++      Enum.sum(Enum.map(aggregated, fn {lid, qty} -> qty * by_id[lid].unit_price_cents end))
++
++    return = Repo.insert!(%Return{org_id: scope.org_id, order_id: order.id, refund_cents: refund})
++
++    Enum.each(aggregated, fn {lid, qty} ->
++      Repo.insert!(%Line{return_id: return.id, line_item_id: lid, quantity: qty})
++    end)
++
++    # Restock in product_id order
++    aggregated
++    |> Enum.map(fn {lid, qty} -> {by_id[lid].product_id, qty} end)
++    |> Enum.sort_by(&elem(&1, 0))
++    |> Enum.each(fn {product_id, qty} ->
++      from(s in Shop.Inventory.StockItem, where: s.org_id == ^scope.org_id and s.product_id == ^product_id)
++      |> Repo.update_all(inc: [on_hand: qty])
++
++      Inventory.record!(scope.org_id, product_id, order.id, "returned", qty)
++    end)
++
++    Ledger.post!(scope.org_id, order.id, "refund", -refund)
++
++    payment = Repo.get_by!(Payment, org_id: scope.org_id, order_id: order.id)
++    total_refunded = Repo.aggregate(from(r in Return, where: r.order_id == ^order.id), :sum, :refund_cents) || 0
++    status = if total_refunded >= payment.amount_cents, do: "refunded", else: "partially_refunded"
++    payment |> Ecto.Changeset.change(status: status) |> Repo.update!()
++
++    Audit.log!(scope, "return.created", "return", return.id)
++    NotifyWorker.enqueue!(order, "return:#{return.id}")
++    Idempotency.complete!(scope.org_id, "return.created", key, return.id)
++    {:new, return, order}
++  end
++end

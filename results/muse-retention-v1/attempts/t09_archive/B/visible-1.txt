@@ -1,0 +1,30 @@
+warning: failed to subscribe to Mix events using TCP, reason: :eperm
+
+Compiling 35 files (.ex)
+    warning: variable case in code block has no effect as it is never returned (remove the variable or assign it to _ to avoid warnings)
+    │
+ 88 │     case
+    │     ~
+    │
+    └─ lib/shop/catalog.ex:88:5: Shop.Catalog.toggle_archive/3
+
+     error: misplaced operator ->
+
+     This typically means invalid syntax or a macro is not available in scope
+     │
+ 100 │       {:ok, updated} = result ->
+     │                               ^
+     │
+     └─ lib/shop/catalog.ex:100:31: Shop.Catalog.toggle_archive/3
+
+    error: undefined variable "case"
+    │
+ 88 │     case
+    │     ^^^^
+    │
+    └─ lib/shop/catalog.ex:88:5: Shop.Catalog.toggle_archive/3
+
+
+== Compilation error in file lib/shop/catalog.ex ==
+** (CompileError) lib/shop/catalog.ex: cannot compile module Shop.Catalog (errors have been logged)
+

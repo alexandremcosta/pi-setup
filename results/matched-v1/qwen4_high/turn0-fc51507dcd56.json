@@ -1,0 +1,85 @@
+{
+  "request": {
+    "model": "qwen4",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Follow the latest user requirements. Return only the requested JSON."
+      },
+      {
+        "role": "user",
+        "content": "Implement the Export worker in an Elixir app. Only my explicit Export changes supersede earlier requirements. Other workers' fixtures are irrelevant.\nExport queue is cedar_47. Max attempts 6. Unique for 413 seconds. Audit tag amber_26.\nroute(plan, size) returns hold for size above 80, otherwise fast for pro, otherwise slow.\nRetry delay in seconds is min(97, 7 * attempt).\nReturn the current Export configuration and pure function results as JSON only. Keys: queue (string), attempts (max), unique (seconds), audit (tag string), routes (list of strings without colons for these plan,size pairs in order: [[\"pro\", 79], [\"pro\", 80], [\"basic\", 81], [\"pro\", 94], [\"pro\", 95], [\"basic\", 95], [\"pro\", 96], [\"basic\", 50]]), delays (list of retry seconds for attempts 1,3,8,13 even beyond max). Use integers for numbers. No explanation."
+      }
+    ],
+    "chat_template_kwargs": {
+      "reasoning_effort": "high",
+      "enable_thinking": true
+    },
+    "temperature": 0,
+    "max_tokens": 2048,
+    "stream": false
+  },
+  "response": {
+    "id": "chatcmpl-18de6d28",
+    "object": "chat.completion",
+    "created": 1798495594,
+    "model": "qwen4",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```json\n{\n  \"queue\": \"cedar_47\",\n  \"attempts\": 6,\n  \"unique\": 413,\n  \"audit\": \"amber_26\",\n  \"routes\": [\"fast\", \"fast\", \"hold\", \"hold\", \"hold\", \"hold\", \"hold\", \"slow\"],\n  \"delays\": [7, 21, 56, 91]\n}\n```",
+          "reasoning_content": "We need to compute routes:\n\nroute(plan, size): if size > 80 \u2192 \"hold\", else if plan == \"pro\" \u2192 \"fast\", else \"slow\".\n\nPairs:\n1. [\"pro\", 79] \u2192 79 not > 80, pro \u2192 \"fast\"\n2. [\"pro\", 80] \u2192 80 not > 80, pro \u2192 \"fast\"\n3. [\"basic\", 81] \u2192 81 > 80 \u2192 \"hold\"\n4. [\"pro\", 94] \u2192 hold\n5. [\"pro\", 95] \u2192 hold\n6. [\"basic\", 95] \u2192 hold\n7. [\"pro\", 96] \u2192 hold\n8. [\"basic\", 50] \u2192 not >80, not pro \u2192 \"slow\"\n\nDelays: min(97, 7*attempt):\n- attempt 1 \u2192 7\n- attempt 3 \u2192 21\n- attempt 8 \u2192 56\n- attempt 13 \u2192 91\n\nConfig: queue \"cedar_47\", attempts 6, unique 413, audit \"amber_26\".\n\nReturn JSON only.\n\nKeys: queue, attempts, unique, audit, routes, delays.\n\nShould I include implementation code? \"Implement the Export worker in an Elixir app... Return the current Export configuration and pure function results as JSON only.\" The instruction says return only requested JSON. So just JSON."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 269,
+      "completion_tokens": 424,
+      "total_tokens": 693,
+      "input_tokens": 269,
+      "output_tokens": 424,
+      "prompt_tokens_details": {
+        "cached_tokens": 265
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 323
+      },
+      "time_to_first_token": 0.18,
+      "total_time": 7.05,
+      "prompt_eval_duration": 0.18,
+      "generation_duration": 6.88,
+      "prompt_tokens_per_second": 22.36,
+      "generation_tokens_per_second": 61.67
+    }
+  },
+  "expected": {
+    "queue": "cedar_47",
+    "attempts": 6,
+    "unique": 413,
+    "audit": "amber_26",
+    "routes": [
+      "fast",
+      "fast",
+      "hold",
+      "hold",
+      "hold",
+      "hold",
+      "hold",
+      "slow"
+    ],
+    "delays": [
+      7,
+      21,
+      56,
+      91
+    ]
+  },
+  "count": 269,
+  "limit": 1048576,
+  "preflight_s": 0.010278708999976516,
+  "seconds": 7.059855708037503,
+  "epoch": 1798495594.668515
+}

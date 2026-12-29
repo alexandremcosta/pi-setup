@@ -1,0 +1,103 @@
+--- a/lib/shop/coupons.ex
++++ b/lib/shop/coupons.ex
+@@ -0,0 +1,100 @@
++defmodule Shop.Coupons do
++  @moduledoc """
++  Percentage coupons.
++
++  A coupon belongs to an organization and codes are matched case-insensitively
++  inside it, so a code of another organization is simply unknown. Usage is not
++  counted in a counter column: the orders that reference the coupon are the
++  record of its use, and `max_uses` is the number of orders it may discount.
++
++  `redeem/3` locks the order row (`FOR UPDATE`) and then the coupon row, and
++  checks the pending status and the usage count under those locks. Two concurrent
++  redemptions of the same coupon are therefore serialized on the coupon row and
++  can never push it past `max_uses`.
++  """
++  import Ecto.Query
++  alias Shop.{Audit, Events, Repo, Scope}
++  alias Shop.Coupons.Coupon
++  alias Shop.Orders
++  alias Shop.Orders.Order
++
++  @doc """
++  Applies coupon `code` to the caller's pending order `order_id`.
++
++  Returns `{:ok, order}` with the discounted total. Redeeming a coupon the order
++  already uses changes nothing and publishes nothing.
++  """
++  def redeem(%Scope{} = scope, order_id, code) do
++    case Repo.transaction(fn -> redeem!(scope, order_id, code) end) do
++      {:ok, {:changed, order}} -> announce(scope.org_id, order)
++      {:ok, {:unchanged, order}} -> {:ok, order}
++      {:error, reason} -> {:error, reason}
++    end
++  end
++
++  defp redeem!(scope, order_id, code) do
++    order = pending_order!(scope, order_id)
++    coupon = coupon!(scope, code)
++
++    cond do
++      order.coupon_id == coupon.id -> {:unchanged, order}
++      expired?(coupon) -> Repo.rollback(:expired)
++      used_up?(coupon) -> Repo.rollback(:used_up)
++      order.coupon_id -> Repo.rollback(:already_applied)
++      true -> discount!(scope, order, coupon)
++    end
++  end
++
++  # Same ownership and state rules as every other order change: the row is locked
++  # first and the status is re-checked under the lock.
++  defp pending_order!(%Scope{} = scope, id) do
++    order = Orders.lock_order!(scope, id)
++    unless Scope.can_manage?(scope, order), do: Repo.rollback(:forbidden)
++    unless order.status == "pending", do: Repo.rollback(:invalid_state)
++    order
++  end
++
++  # The lock makes the usage count below stable for the rest of the transaction.
++  defp coupon!(%Scope{org_id: org_id}, code) when is_binary(code) do
++    query =
++      from c in Coupon,
++        where: c.org_id == ^org_id and fragment("lower(c0.code) = lower(?)", ^code),
++        lock: "FOR UPDATE"
++
++    case Repo.one(query) do
++      nil -> Repo.rollback(:invalid_coupon)
++      coupon -> coupon
++    end
++  end
++
++  defp coupon!(_, _), do: Repo.rollback(:invalid_coupon)
++
++  defp expired?(%Coupon{expires_on: nil}), do: false
++  defp expired?(%Coupon{expires_on: date}), do: Date.compare(date, Date.utc_today()) == :lt
++
++  defp used_up?(%Coupon{id: id, org_id: org_id, max_uses: max_uses}) do
++    orders =
++      from o in Order,
++        where: o.org_id == ^org_id and o.coupon_id == ^id,
++        select: count(o.id)
++
++    Repo.one(orders) >= max_uses
++  end
++
++  defp discount!(scope, order, coupon) do
++    discount = div(order.total_cents * coupon.percent, 100)
++
++    updated =
++      order
++      |> Ecto.Changeset.change(total_cents: order.total_cents - discount, coupon_id: coupon.id)
++      |> Repo.update!()
++
++    Audit.log!(scope, "order.discounted", "order", order.id)
++    {:changed, Repo.preload(updated, :line_items)}
++  end
++
++  defp announce(org_id, order) do
++    Events.publish(org_id, :orders, {:order_updated, order})
++    {:ok, order}
++  end
++end

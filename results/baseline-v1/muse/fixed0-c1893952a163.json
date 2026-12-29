@@ -1,0 +1,83 @@
+{
+  "request": {
+    "model": "muse",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Follow the latest user requirements. Return only the requested JSON."
+      },
+      {
+        "role": "user",
+        "content": "Implement the Export worker in an Elixir app. Only my explicit Export changes supersede earlier requirements. Other workers' fixtures are irrelevant.\nExport queue is cedar_47. Max attempts 6. Unique for 413 seconds. Audit tag amber_26.\nroute(plan, size) returns hold for size above 80, otherwise fast for pro, otherwise slow.\nRetry delay in seconds is min(97, 7 * attempt).\nReturn the current Export configuration and pure function results as JSON only. Keys: queue (string), attempts (max), unique (seconds), audit (tag string), routes (list of strings without colons for these plan,size pairs in order: [[\"pro\", 79], [\"pro\", 80], [\"basic\", 81], [\"pro\", 94], [\"pro\", 95], [\"basic\", 95], [\"pro\", 96], [\"basic\", 50]]), delays (list of retry seconds for attempts 1,3,8,13 even beyond max). Use integers for numbers. No explanation."
+      }
+    ],
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "temperature": 0,
+    "max_tokens": 512,
+    "stream": false
+  },
+  "response": {
+    "id": "chatcmpl-835a1336",
+    "object": "chat.completion",
+    "created": 1798494554,
+    "model": "muse",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "Implement the Export worker in an Elixir app. Only my explicit Export changes supersede earlier requirements. Other workers' fixtures are irrelevant.\nExport queue is cedar_47. Max attempts 6. Unique for 413 seconds. Audit tag amber_26.\nroute(plan, size) returns hold for size above 80, otherwise fast for pro, otherwise slow.\nRetry delay in seconds is min(97, 7 * attempt).\nReturn the current Export configuration and pure function results as JSON only. Keys: queue (string), attempts (max), unique (seconds), audit (tag string), routes (list of strings without colons for these plan,size pairs in order: [[\"pro\", 79], [\"pro\", 80], [\"basic\", 81], [\"pro\", 94], [\"pro\", 95], [\"basic\", 95], [\"pro\", 96], [\"basic\", 50]]), delays (list of retry seconds for attempts 1,3,8,13 even beyond max). Use integers for numbers. No explanation.\n\nWe need to parse task.\n\nWe need return JSON only. Keys: queue, attempts, unique, audit, routes, delays\n\nqueue = \"cedar_47\"\nattempts = 6\nunique = 413\naudit = \"amber_26\"\n\nroutes: list of strings without colons for these plan,size pairs in order:\n[[\"pro\", 79], [\"pro\", 80], [\"basic\", 81], [\"pro\", 94], [\"pro\", 95], [\"basic\", 95], [\"pro\", 96], [\"basic\", 50]]\n\nroute(plan, size) returns hold for size above 80, otherwise fast for pro, otherwise slow.\n\nInterpretation: size above 80 => >80 => hold. Otherwise (<=80) fast for pro, otherwise slow.\n\nCompute:\n\n1. [\"pro\", 79] : 79 <=80, pro => fast\n2. [\"pro\", 80] : 80 <=80, pro => fast\n3. [\"basic\", 81] : 81 >80 => hold\n4. [\"pro\", 94] : >80 => hold\n5. [\"pro\", 95] : hold\n6. [\"basic\", 95] : hold\n7. [\"pro\", 96] : hold\n8. [\"basic\", 50] : <=80, not pro => slow\n\nSo routes = [\"fast\", \"fast\", \"hold\", \"hold\", \""
+        },
+        "finish_reason": "length"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 376,
+      "completion_tokens": 512,
+      "total_tokens": 888,
+      "input_tokens": 376,
+      "output_tokens": 512,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 509
+      },
+      "time_to_first_token": 1.47,
+      "total_time": 10.74,
+      "prompt_eval_duration": 1.47,
+      "generation_duration": 9.27,
+      "prompt_tokens_per_second": 256.63,
+      "generation_tokens_per_second": 55.21
+    }
+  },
+  "expected": {
+    "queue": "cedar_47",
+    "attempts": 6,
+    "unique": 413,
+    "audit": "amber_26",
+    "routes": [
+      "fast",
+      "fast",
+      "hold",
+      "hold",
+      "hold",
+      "hold",
+      "hold",
+      "slow"
+    ],
+    "delays": [
+      7,
+      21,
+      56,
+      91
+    ]
+  },
+  "count": 376,
+  "limit": 1048576,
+  "preflight_s": 6.348565082997084,
+  "seconds": 10.746054332936183,
+  "epoch": 1798494554.914835
+}

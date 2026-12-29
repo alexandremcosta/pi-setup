@@ -1,0 +1,43 @@
+{
+ "start_visible": [
+  {
+   "exit": 2,
+   "tests": 4,
+   "failures": 1,
+   "ok": false,
+   "output": "warning: failed to subscribe to Mix events using TCP, reason: :eperm\n\nCompiling 34 files (.ex)\nGenerated shop app\nwarning: failed to subscribe to Mix events using TCP, reason: :eperm\n\nRunning ExUnit with seed: 0, max_cases: 1\n\n\n\n  1) test groups thousands (Shop.VisibleTest)\n     test/visible_test.exs:4\n     Assertion with == failed\n     code:  assert Shop.Money.format(123_456) == \"1,234.56\"\n     left:  \"1234.56\"\n     right: \"1,234.56\"\n     stacktrace:\n       test/visible_test.exs:5: (test)\n\n...\nFinished in 0.09 seconds (0.00s async, 0.09s sync)\n\nResult: 3/4 passed\nFailed: 1 test\n"
+  }
+ ],
+ "start_hidden": [
+  {
+   "exit": 2,
+   "tests": 5,
+   "failures": 2,
+   "ok": false,
+   "output": "warning: failed to subscribe to Mix events using TCP, reason: :eperm\n\nCompiling 34 files (.ex)\nGenerated shop app\nwarning: failed to subscribe to Mix events using TCP, reason: :eperm\n\nRunning ExUnit with seed: 0, max_cases: 1\n\n\n\n  1) test groups thousands (Shop.VisibleTest)\n     test/visible_test.exs:4\n     Assertion with == failed\n     code:  assert Shop.Money.format(123_456) == \"1,234.56\"\n     left:  \"1234.56\"\n     right: \"1,234.56\"\n     stacktrace:\n       test/visible_test.exs:5: (test)\n\n\n\n  2) test many sizes and signs (Shop.HiddenTest)\n     test/hidden_test.exs:4\n     Assertion with == failed\n     code:  assert Shop.Money.format(cents) == text\n     left:  \"1000.00\"\n     right: \"1,000.00\"\n     stacktrace:\n       test/hidden_test.exs:7: anonymous fn/2 in Shop.HiddenTest.\"test many sizes and signs\"/1\n       (elixir 1.20.0) lib/enum.ex:2622: Enum.\"-reduce/3-lists^foldl/2-0-\"/3\n       test/hidden_test.exs:5: (test)\n\n...\nFinished in 0.1 seconds (0.00s async, 0.1s sync)\n\nResult: 3/5 passed\nFailed: 2 tests\n"
+  }
+ ],
+ "reference": [
+  {
+   "exit": 0,
+   "tests": 5,
+   "failures": 0,
+   "ok": true,
+   "output": "warning: failed to subscribe to Mix events using TCP, reason: :eperm\n\nCompiling 34 files (.ex)\nGenerated shop app\nwarning: failed to subscribe to Mix events using TCP, reason: :eperm\n\nRunning ExUnit with seed: 0, max_cases: 1\n\n.....\nFinished in 0.1 seconds (0.00s async, 0.1s sync)\n\nResult: 5 passed\n"
+  },
+  {
+   "exit": 0,
+   "tests": 5,
+   "failures": 0,
+   "ok": true,
+   "output": "warning: failed to subscribe to Mix events using TCP, reason: :eperm\n\nCompiling 34 files (.ex)\nGenerated shop app\nwarning: failed to subscribe to Mix events using TCP, reason: :eperm\n\nRunning ExUnit with seed: 0, max_cases: 1\n\n.....\nFinished in 0.1 seconds (0.00s async, 0.1s sync)\n\nResult: 5 passed\n"
+  },
+  {
+   "exit": 0,
+   "tests": 5,
+   "failures": 0,
+   "ok": true,
+   "output": "warning: failed to subscribe to Mix events using TCP, reason: :eperm\n\nCompiling 34 files (.ex)\nGenerated shop app\nwarning: failed to subscribe to Mix events using TCP, reason: :eperm\n\nRunning ExUnit with seed: 0, max_cases: 1\n\n.....\nFinished in 0.1 seconds (0.00s async, 0.1s sync)\n\nResult: 5 passed\n"
+  }
+ ]
+}

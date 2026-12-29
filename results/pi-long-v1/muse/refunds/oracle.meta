@@ -1,0 +1,29 @@
+{
+  "expected": {
+    "query": "Refunds.eligible_ids/4",
+    "scope": "socket.assigns.org_id",
+    "status": "approved",
+    "minimum": 410,
+    "inclusive": false,
+    "limit": 2,
+    "queue": "returns",
+    "attempts": 3,
+    "args": {
+      "org_id": 13,
+      "ids": [
+        57,
+        58
+      ],
+      "marker": "cedar-61"
+    }
+  },
+  "order": [
+    "spec",
+    "rev1",
+    "log0",
+    "rev2",
+    "log1",
+    "log2",
+    "rev3"
+  ]
+}

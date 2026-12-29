@@ -1,0 +1,49 @@
+warning: failed to subscribe to Mix events using TCP, reason: :eperm
+
+Compiling 34 files (.ex)
+    warning: variable "socket" is unused (if the variable is not meant to be used, prefix it with an underscore)
+    │
+ 24 │   defp filter(socket, params) do
+    │               ~~~~~~
+    │
+    └─ lib/shop_web/live/orders_live.ex:24:15: ShopWeb.OrdersLive.filter/2
+
+    error: undefined function sigil_p/2 (expected ShopWeb.OrdersLive to define such a function or for it to be imported, but none are available)
+    │
+ 87 │       <a id="filter-cancelled" href={~p"/orders?status=cancelled"} data-phx-link="patch" data-phx-link-state="push">Cancelled</a>
+    │       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    │
+    └─ lib/shop_web/live/orders_live.ex:87: ShopWeb.OrdersLive.render/1
+
+    error: undefined function sigil_p/2 (expected ShopWeb.OrdersLive to define such a function or for it to be imported, but none are available)
+    │
+ 86 │       <a id="filter-shipped" href={~p"/orders?status=shipped"} data-phx-link="patch" data-phx-link-state="push">Shipped</a>
+    │       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    │
+    └─ lib/shop_web/live/orders_live.ex:86: ShopWeb.OrdersLive.render/1
+
+    error: undefined function sigil_p/2 (expected ShopWeb.OrdersLive to define such a function or for it to be imported, but none are available)
+    │
+ 85 │       <a id="filter-paid" href={~p"/orders?status=paid"} data-phx-link="patch" data-phx-link-state="push">Paid</a>
+    │       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    │
+    └─ lib/shop_web/live/orders_live.ex:85: ShopWeb.OrdersLive.render/1
+
+    error: undefined function sigil_p/2 (expected ShopWeb.OrdersLive to define such a function or for it to be imported, but none are available)
+    │
+ 84 │       <a id="filter-pending" href={~p"/orders?status=pending"} data-phx-link="patch" data-phx-link-state="push">Pending</a>
+    │       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    │
+    └─ lib/shop_web/live/orders_live.ex:84: ShopWeb.OrdersLive.render/1
+
+    error: undefined function sigil_p/2 (expected ShopWeb.OrdersLive to define such a function or for it to be imported, but none are available)
+    │
+ 83 │       <a id="filter-all" href={~p"/orders"} data-phx-link="patch" data-phx-link-state="push">All</a>
+    │       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    │
+    └─ lib/shop_web/live/orders_live.ex:83: ShopWeb.OrdersLive.render/1
+
+
+== Compilation error in file lib/shop_web/live/orders_live.ex ==
+** (CompileError) lib/shop_web/live/orders_live.ex: cannot compile module ShopWeb.OrdersLive (errors have been logged)
+

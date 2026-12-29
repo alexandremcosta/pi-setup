@@ -1,0 +1,29 @@
+{
+  "expected": {
+    "query": "Orders.eligible_ids/4",
+    "scope": "socket.assigns.org_id",
+    "status": "paid",
+    "minimum": 300,
+    "inclusive": true,
+    "limit": 2,
+    "queue": "tenant_reports",
+    "attempts": 6,
+    "args": {
+      "org_id": 7,
+      "ids": [
+        56,
+        52
+      ],
+      "marker": "walnut-38"
+    }
+  },
+  "order": [
+    "spec",
+    "log0",
+    "rev1",
+    "log1",
+    "rev2",
+    "rev3",
+    "log2"
+  ]
+}

@@ -1,0 +1,9 @@
+warning: failed to subscribe to Mix events using TCP, reason: :eperm
+
+Compiling 34 files (.ex)
+
+== Compilation error in file lib/shop_web/live/orders_live.ex ==
+** (ArgumentError) invalid right argument for operator "in", it expects a compile-time proper list or compile-time range on the right side when used in guard expressions, got: State.statuses()
+    (elixir 1.20.0) lib/kernel.ex:4737: Kernel.raise_on_invalid_args_in_2/1
+    (elixir 1.20.0) expanding macro: Kernel.in/2
+    lib/shop_web/live/orders_live.ex:19: ShopWeb.OrdersLive.handle_params/3

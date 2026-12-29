@@ -1,0 +1,20 @@
+--- a/lib/shop/money.ex
++++ b/lib/shop/money.ex
+@@ -7,6 +7,16 @@
+   def format(cents) when is_integer(cents) do
+     sign = if cents < 0, do: "-", else: ""
+     cents = abs(cents)
+-    "#{sign}#{div(cents, 100)}.#{cents |> rem(100) |> Integer.to_string() |> String.pad_leading(2, "0")}"
++    "#{sign}#{group(div(cents, 100))}.#{cents |> rem(100) |> Integer.to_string() |> String.pad_leading(2, "0")}"
++  end
++
++  defp group(n) do
++    n
++    |> Integer.to_string()
++    |> String.reverse()
++    |> String.graphemes()
++    |> Enum.chunk_every(3)
++    |> Enum.join(",")
++    |> String.reverse()
+   end
+ end

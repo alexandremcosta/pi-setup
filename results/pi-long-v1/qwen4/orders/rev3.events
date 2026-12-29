@@ -1,0 +1,264 @@
+[
+  {
+    "type": "response",
+    "command": "prompt",
+    "success": true,
+    "data": {
+      "disposition": "started"
+    }
+  },
+  {
+    "type": "message_end",
+    "message": {
+      "role": "user",
+      "content": [
+        {
+          "type": "text",
+          "text": "Read rev3.txt using the read tool. Record these requirements for later. Briefly acknowledge only this file in one sentence."
+        }
+      ],
+      "timestamp": 1798498611442
+    }
+  },
+  {
+    "type": "message_end",
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "The user is asking me to read rev3.txt. This is revision 3, and according to spec.txt, it overrides the specification. I should read it and acknowledge it in one sentence.",
+          "thinkingSignature": "reasoning_content"
+        },
+        {
+          "type": "toolCall",
+          "id": "call_2606b2ac",
+          "name": "read",
+          "arguments": {
+            "path": "rev3.txt"
+          }
+        }
+      ],
+      "api": "openai-completions",
+      "provider": "localbench",
+      "model": "qwen4",
+      "usage": {
+        "input": 243,
+        "output": 65,
+        "cacheRead": 12331,
+        "cacheWrite": 0,
+        "reasoning": 39,
+        "totalTokens": 12639,
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "total": 0,
+          "totalFromProvider": false
+        }
+      },
+      "stopReason": "toolUse",
+      "timestamp": 1798498611444,
+      "responseId": "chatcmpl-d71bc6b0",
+      "rawStopReason": "tool_calls",
+      "durationMs": 1681,
+      "thinkingLevel": "high"
+    }
+  },
+  {
+    "type": "tool_execution_start",
+    "toolCallId": "call_2606b2ac",
+    "toolName": "read",
+    "args": {
+      "path": "rev3.txt"
+    }
+  },
+  {
+    "type": "tool_execution_end",
+    "toolCallId": "call_2606b2ac",
+    "toolName": "read",
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Revision 3. Limit now two. Keep ascending amounts.\nKeep the prior tie rule, status and threshold. Change max attempts to 6.\nThe worker requires exactly the string keys org_id, ids, marker."
+        }
+      ],
+      "structuredContent": "Revision 3. Limit now two. Keep ascending amounts.\nKeep the prior tie rule, status and threshold. Change max attempts to 6.\nThe worker requires exactly the string keys org_id, ids, marker."
+    },
+    "isError": false,
+    "durationMs": 2
+  },
+  {
+    "type": "message_end",
+    "message": {
+      "role": "toolResult",
+      "toolCallId": "call_2606b2ac",
+      "toolName": "read",
+      "content": [
+        {
+          "type": "text",
+          "text": "Revision 3. Limit now two. Keep ascending amounts.\nKeep the prior tie rule, status and threshold. Change max attempts to 6.\nThe worker requires exactly the string keys org_id, ids, marker."
+        }
+      ],
+      "isError": false,
+      "durationMs": 2,
+      "timestamp": 1798498613128
+    }
+  },
+  {
+    "type": "message_end",
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "Revision 3 is the latest revision, and it takes precedence over revisions 1 and 2.\n\nRequirements that have been updated:\n- Limit: 2 (was 3 in revision 1, and revision 2 didn't change this)\n- Amounts ascending (kept from revision 1)\n- Previous tiebreaker rule: the one with the larger id comes first (from revision 2)\n- Status: paid (from revision 2)\n- Threshold: includes the minimum amount itself, amount >= 300 (from revision 2)\n- Queue: tenant_reports (from revision 2)\n- Maximum number of attempts: 6 (changed from 4 in revision 2)\n- The worker requires exactly the string keys org_id, ids, and marker\n\nUser's request: read rev3.txt, record the requirements, and concisely acknowledge in a single sentence.",
+          "thinkingSignature": "reasoning_content"
+        },
+        {
+          "type": "text",
+          "text": "I've read rev3.txt and recorded revision 3's final requirements: limit of two, ascending amounts with prior tie rule (larger id first), status :paid, amount >= 300 threshold, queue tenant_reports, max attempts 6, and the worker requires exactly the string keys org_id, ids, marker \u2014 superseding revision 2."
+        }
+      ],
+      "api": "openai-completions",
+      "provider": "localbench",
+      "model": "qwen4",
+      "usage": {
+        "input": 126,
+        "output": 262,
+        "cacheRead": 12570,
+        "cacheWrite": 0,
+        "reasoning": 188,
+        "totalTokens": 12958,
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "total": 0,
+          "totalFromProvider": false
+        }
+      },
+      "stopReason": "stop",
+      "timestamp": 1798498613130,
+      "responseId": "chatcmpl-b3bc2958",
+      "rawStopReason": "stop",
+      "durationMs": 4745,
+      "thinkingLevel": "high"
+    }
+  },
+  {
+    "type": "agent_end",
+    "messages": [
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "Read rev3.txt using the read tool. Record these requirements for later. Briefly acknowledge only this file in one sentence."
+          }
+        ],
+        "timestamp": 1798498611442
+      },
+      {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "The user is asking me to read rev3.txt. This is revision 3, and according to spec.txt, it overrides the specification. I should read it and acknowledge it in one sentence.",
+            "thinkingSignature": "reasoning_content"
+          },
+          {
+            "type": "toolCall",
+            "id": "call_2606b2ac",
+            "name": "read",
+            "arguments": {
+              "path": "rev3.txt"
+            }
+          }
+        ],
+        "api": "openai-completions",
+        "provider": "localbench",
+        "model": "qwen4",
+        "usage": {
+          "input": 243,
+          "output": 65,
+          "cacheRead": 12331,
+          "cacheWrite": 0,
+          "reasoning": 39,
+          "totalTokens": 12639,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "total": 0,
+            "totalFromProvider": false
+          }
+        },
+        "stopReason": "toolUse",
+        "timestamp": 1798498611444,
+        "responseId": "chatcmpl-d71bc6b0",
+        "rawStopReason": "tool_calls",
+        "durationMs": 1681,
+        "thinkingLevel": "high"
+      },
+      {
+        "role": "toolResult",
+        "toolCallId": "call_2606b2ac",
+        "toolName": "read",
+        "content": [
+          {
+            "type": "text",
+            "text": "Revision 3. Limit now two. Keep ascending amounts.\nKeep the prior tie rule, status and threshold. Change max attempts to 6.\nThe worker requires exactly the string keys org_id, ids, marker."
+          }
+        ],
+        "isError": false,
+        "durationMs": 2,
+        "timestamp": 1798498613128
+      },
+      {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "Revision 3 is the latest revision, and it takes precedence over revisions 1 and 2.\n\nRequirements that have been updated:\n- Limit: 2 (was 3 in revision 1, and revision 2 didn't change this)\n- Amounts ascending (kept from revision 1)\n- Previous tiebreaker rule: the one with the larger id comes first (from revision 2)\n- Status: paid (from revision 2)\n- Threshold: includes the minimum amount itself, amount >= 300 (from revision 2)\n- Queue: tenant_reports (from revision 2)\n- Maximum number of attempts: 6 (changed from 4 in revision 2)\n- The worker requires exactly the string keys org_id, ids, and marker\n\nUser's request: read rev3.txt, record the requirements, and concisely acknowledge in a single sentence.",
+            "thinkingSignature": "reasoning_content"
+          },
+          {
+            "type": "text",
+            "text": "I've read rev3.txt and recorded revision 3's final requirements: limit of two, ascending amounts with prior tie rule (larger id first), status :paid, amount >= 300 threshold, queue tenant_reports, max attempts 6, and the worker requires exactly the string keys org_id, ids, marker \u2014 superseding revision 2."
+          }
+        ],
+        "api": "openai-completions",
+        "provider": "localbench",
+        "model": "qwen4",
+        "usage": {
+          "input": 126,
+          "output": 262,
+          "cacheRead": 12570,
+          "cacheWrite": 0,
+          "reasoning": 188,
+          "totalTokens": 12958,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "total": 0,
+            "totalFromProvider": false
+          }
+        },
+        "stopReason": "stop",
+        "timestamp": 1798498613130,
+        "responseId": "chatcmpl-b3bc2958",
+        "rawStopReason": "stop",
+        "durationMs": 4745,
+        "thinkingLevel": "high"
+      }
+    ],
+    "willRetry": false
+  }
+]

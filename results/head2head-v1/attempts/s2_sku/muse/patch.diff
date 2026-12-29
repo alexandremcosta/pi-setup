@@ -1,0 +1,22 @@
+--- a/lib/shop/catalog/product.ex
++++ b/lib/shop/catalog/product.ex
+@@ -13,8 +13,19 @@
+   def changeset(product, attrs) do
+     product
+     |> cast(attrs, [:sku, :name, :price_cents])
++    |> normalize_field(:sku, &String.upcase/1)
++    |> normalize_field(:name, fn name -> name end)
+     |> validate_required([:sku, :name, :price_cents])
++    |> validate_length(:name, max: 120)
+     |> validate_number(:price_cents, greater_than_or_equal_to: 0)
+     |> unique_constraint([:org_id, :sku])
+   end
++
++  defp normalize_field(changeset, field, transform) do
++    case get_field(changeset, field) do
++      nil -> changeset
++      value when is_binary(value) -> put_change(changeset, field, value |> String.trim() |> transform.())
++      _ -> changeset
++    end
++  end
+ end

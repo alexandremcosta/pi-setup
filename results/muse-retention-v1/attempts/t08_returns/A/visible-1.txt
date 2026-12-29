@@ -1,0 +1,38 @@
+warning: failed to subscribe to Mix events using TCP, reason: :eperm
+
+Compiling 38 files (.ex)
+    warning: variable "org_id" is unused (if the variable is not meant to be used, prefix it with an underscore)
+    │
+ 52 │   def lines_of(%Scope{org_id: org_id}, return_id) do
+    │                               ~~~~~~
+    │
+    └─ lib/shop/returns.ex:52:31: Shop.Returns.lines_of/2
+
+Generated shop app
+warning: failed to subscribe to Mix events using TCP, reason: :eperm
+
+    warning: variable "org_id" is unused (if the variable is not meant to be used, prefix it with an underscore)
+    │
+ 52 │   def lines_of(%Scope{org_id: org_id}, return_id) do
+    │                               ~~~~~~
+    │
+    └─ lib/shop/returns.ex:52:31: Shop.Returns.lines_of/2
+
+Running ExUnit with seed: 0, max_cases: 1
+
+
+
+  1) test returning a unit restocks and refunds it (Shop.VisibleTest)
+     test/visible_test.exs:5
+     Assertion with == failed
+     code:  assert Billing.Ledger.balance(scope.org_id, "cash") == 500
+     left:  1500
+     right: 500
+     stacktrace:
+       test/visible_test.exs:14: (test)
+
+...
+Finished in 0.1 seconds (0.00s async, 0.1s sync)
+
+Result: 3/4 passed
+Failed: 1 test

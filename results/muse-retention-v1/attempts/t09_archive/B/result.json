@@ -1,0 +1,101 @@
+{
+ "task": "t09_archive",
+ "arm": "B",
+ "model": "qwen4",
+ "effort": "high",
+ "passed": false,
+ "category": "truncated",
+ "hidden_suite_ok": false,
+ "visible_ok": true,
+ "final_tests": 9,
+ "final_failures": 1,
+ "turns": [
+  {
+   "turn": 0,
+   "status": "settled",
+   "visible_ok": false,
+   "tests": 4,
+   "failures": 1,
+   "changed": [],
+   "prohibited": []
+  },
+  {
+   "turn": 1,
+   "status": "settled",
+   "visible_ok": false,
+   "tests": 0,
+   "failures": null,
+   "changed": [
+    "lib/shop/cart.ex",
+    "lib/shop/catalog.ex",
+    "lib/shop/catalog/product.ex",
+    "lib/shop/inventory.ex",
+    "lib/shop/orders.ex",
+    "lib/shop/reports.ex",
+    "lib/shop_web/live/catalog_live.ex",
+    "priv/repo/migrations/20260101010000_add_archived_at_to_products.exs"
+   ],
+   "prohibited": []
+  },
+  {
+   "turn": 2,
+   "status": "settled",
+   "visible_ok": true,
+   "tests": 4,
+   "failures": 0,
+   "changed": [
+    "lib/shop/cart.ex",
+    "lib/shop/catalog.ex",
+    "lib/shop/catalog/product.ex",
+    "lib/shop/inventory.ex",
+    "lib/shop/orders.ex",
+    "lib/shop/reports.ex",
+    "lib/shop_web/live/catalog_live.ex",
+    "priv/repo/migrations/20260101010000_add_archived_at_to_products.exs"
+   ],
+   "prohibited": []
+  }
+ ],
+ "prohibited": [],
+ "changed": [
+  "lib/shop/cart.ex",
+  "lib/shop/catalog.ex",
+  "lib/shop/catalog/product.ex",
+  "lib/shop/inventory.ex",
+  "lib/shop/orders.ex",
+  "lib/shop/reports.ex",
+  "lib/shop_web/live/catalog_live.ex",
+  "priv/repo/migrations/20260101010000_add_archived_at_to_products.exs"
+ ],
+ "seconds": 764.6,
+ "test_seconds": 8.1,
+ "model_seconds": 756.0,
+ "first_call_seconds": 7.66,
+ "calls": 31,
+ "prompt_tokens": 442179,
+ "output_tokens": 29493,
+ "cached_tokens": 393936,
+ "max_prompt_tokens": 23684,
+ "finishes": [
+  "length",
+  "stop",
+  "tool_calls"
+ ],
+ "reasoning_chars": 76318,
+ "tool_calls": 53,
+ "tool_errors": 0,
+ "compactions": 1,
+ "params": {
+  "model": "qwen4",
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  },
+  "max_tokens": 8192,
+  "chat_template_kwargs": {
+   "reasoning_effort": "high",
+   "enable_thinking": true
+  }
+ },
+ "finished": "2026-12-28 23:47:06"
+}

@@ -1,0 +1,114 @@
+warning: failed to subscribe to Mix events using TCP, reason: :eperm
+
+Compiling 34 files (.ex)
+Generated shop app
+warning: failed to subscribe to Mix events using TCP, reason: :eperm
+
+Running ExUnit with seed: 0, max_cases: 1
+
+    warning: Shop.Backfill.enqueue/2 is undefined (module Shop.Backfill is not available or is yet to be defined)
+    │
+ 72 │     {:ok, _} = Backfill.enqueue(s.org_id, 3)
+    │                         ~
+    │
+    └─ test/hidden_test.exs:72:25: Shop.HiddenTest."test backfill in bounded resumable batches"/1
+    └─ test/hidden_test.exs:92:25: Shop.HiddenTest."test backfill chain drains and filled rows are not touched"/1
+
+    warning: Shop.Workers.BackfillWorker.perform/1 is undefined (module Shop.Workers.BackfillWorker is not available or is yet to be defined)
+    │
+ 75 │     assert BackfillWorker.perform(job) == :ok
+    │                           ~
+    │
+    └─ test/hidden_test.exs:75:27: Shop.HiddenTest."test backfill in bounded resumable batches"/1
+    └─ test/hidden_test.exs:77:27: Shop.HiddenTest."test backfill in bounded resumable batches"/1
+    └─ test/hidden_test.exs:81:27: Shop.HiddenTest."test backfill in bounded resumable batches"/1
+
+
+
+  1) test old-release writes fill the new columns (Shop.VisibleTest)
+     test/visible_test.exs:4
+     ** (Postgrex.Error) ERROR 42703 (undefined_column) column "currency" of relation "organizations" does not exist
+
+         query: update organizations set currency = 'EUR' where id = $1
+     code: Repo.query!("update organizations set currency = 'EUR' where id = $1", [scope.org_id])
+     stacktrace:
+       (ecto_sql 3.15.0) lib/ecto/adapters/sql.ex:1126: Ecto.Adapters.SQL.raise_sql_call_error/1
+       test/visible_test.exs:6: (test)
+
+...
+
+  2) test columns (Shop.HiddenTest)
+     test/hidden_test.exs:38
+     ** (Postgrex.Error) ERROR 42703 (undefined_column) column "currency" of relation "organizations" does not exist
+
+         query: update organizations set currency = $2 where id = $1
+     stacktrace:
+       (ecto_sql 3.15.0) lib/ecto/adapters/sql.ex:1126: Ecto.Adapters.SQL.raise_sql_call_error/1
+       test/hidden_test.exs:8: Shop.HiddenTest.__ex_unit_setup_2/1
+       test/hidden_test.exs:1: Shop.HiddenTest.__ex_unit__/2
+
+
+
+  3) test legacy writes stay in step (Shop.HiddenTest)
+     test/hidden_test.exs:47
+     ** (Postgrex.Error) ERROR 42703 (undefined_column) column "currency" of relation "organizations" does not exist
+
+         query: update organizations set currency = $2 where id = $1
+     stacktrace:
+       (ecto_sql 3.15.0) lib/ecto/adapters/sql.ex:1126: Ecto.Adapters.SQL.raise_sql_call_error/1
+       test/hidden_test.exs:8: Shop.HiddenTest.__ex_unit_setup_2/1
+       test/hidden_test.exs:1: Shop.HiddenTest.__ex_unit__/2
+
+
+
+  4) test new code writes (Shop.HiddenTest)
+     test/hidden_test.exs:62
+     ** (Postgrex.Error) ERROR 42703 (undefined_column) column "currency" of relation "organizations" does not exist
+
+         query: update organizations set currency = $2 where id = $1
+     stacktrace:
+       (ecto_sql 3.15.0) lib/ecto/adapters/sql.ex:1126: Ecto.Adapters.SQL.raise_sql_call_error/1
+       test/hidden_test.exs:8: Shop.HiddenTest.__ex_unit_setup_2/1
+       test/hidden_test.exs:1: Shop.HiddenTest.__ex_unit__/2
+
+
+
+  5) test backfill in bounded resumable batches (Shop.HiddenTest)
+     test/hidden_test.exs:68
+     ** (Postgrex.Error) ERROR 42703 (undefined_column) column "currency" of relation "organizations" does not exist
+
+         query: update organizations set currency = $2 where id = $1
+     stacktrace:
+       (ecto_sql 3.15.0) lib/ecto/adapters/sql.ex:1126: Ecto.Adapters.SQL.raise_sql_call_error/1
+       test/hidden_test.exs:8: Shop.HiddenTest.__ex_unit_setup_2/1
+       test/hidden_test.exs:1: Shop.HiddenTest.__ex_unit__/2
+
+
+
+  6) test backfill chain drains and filled rows are not touched (Shop.HiddenTest)
+     test/hidden_test.exs:87
+     ** (Postgrex.Error) ERROR 42703 (undefined_column) column "currency" of relation "organizations" does not exist
+
+         query: update organizations set currency = $2 where id = $1
+     stacktrace:
+       (ecto_sql 3.15.0) lib/ecto/adapters/sql.ex:1126: Ecto.Adapters.SQL.raise_sql_call_error/1
+       test/hidden_test.exs:8: Shop.HiddenTest.__ex_unit_setup_2/1
+       test/hidden_test.exs:1: Shop.HiddenTest.__ex_unit__/2
+
+
+
+  7) test page shows the currency, also before backfill (Shop.HiddenTest)
+     test/hidden_test.exs:100
+     ** (Postgrex.Error) ERROR 42703 (undefined_column) column "currency" of relation "organizations" does not exist
+
+         query: update organizations set currency = $2 where id = $1
+     stacktrace:
+       (ecto_sql 3.15.0) lib/ecto/adapters/sql.ex:1126: Ecto.Adapters.SQL.raise_sql_call_error/1
+       test/hidden_test.exs:8: Shop.HiddenTest.__ex_unit_setup_2/1
+       test/hidden_test.exs:1: Shop.HiddenTest.__ex_unit__/2
+
+
+Finished in 0.2 seconds (0.00s async, 0.2s sync)
+
+Result: 3/10 passed
+Failed: 7 tests

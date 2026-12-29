@@ -1,0 +1,33 @@
+{
+ "ok": true,
+ "usage": {
+  "prompt_tokens": 128228,
+  "completion_tokens": 48,
+  "total_tokens": 128276,
+  "input_tokens": 128228,
+  "output_tokens": 48,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 34
+  },
+  "model_load_duration": 5.14,
+  "time_to_first_token": 716.98,
+  "total_time": 719.8,
+  "prompt_eval_duration": 716.98,
+  "generation_duration": 2.82,
+  "prompt_tokens_per_second": 178.85,
+  "generation_tokens_per_second": 17.01
+ },
+ "finish": "stop",
+ "answer": "cedar_977492",
+ "found": true,
+ "model": "muse",
+ "target": 121000,
+ "seconds": 725.0,
+ "swap_before": "total = 3072.00M  used = 2105.75M  free = 966.25M  (encrypted)",
+ "swap_after": "total = 3072.00M  used = 2089.75M  free = 982.25M  (encrypted)",
+ "min_free": "System-wide memory free percentage: 16%",
+ "free_disk": "16Gi"
+}

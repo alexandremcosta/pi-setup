@@ -1,0 +1,92 @@
+warning: failed to subscribe to Mix events using TCP, reason: :eperm
+
+Compiling 35 files (.ex)
+Generated shop app
+warning: failed to subscribe to Mix events using TCP, reason: :eperm
+
+Running ExUnit with seed: 0, max_cases: 1
+
+
+
+  1) test orders sharing a timestamp are neither lost nor repeated (Shop.VisibleTest)
+     test/visible_test.exs:5
+     Assertion with == failed
+     code:  assert Enum.map(a.entries ++ b.entries ++ c.entries, & &1.id) == Enum.reverse(ids)
+     left:  [5, 4, 5, 4]
+     right: [5, 4, 3, 2, 1]
+     stacktrace:
+       test/visible_test.exs:17: (test)
+
+...
+
+  2) test forward and backward walks agree for every page size (Shop.HiddenTest)
+     test/hidden_test.exs:28
+     Assertion with == failed
+     code:  assert Enum.flat_map(pages, &ids/1) == expected
+     left:  [10, 9, 6, 5]
+     right: [10, 9, 8, 7, 6, 5, 4]
+     stacktrace:
+       test/hidden_test.exs:31: anonymous fn/4 in Shop.HiddenTest."test forward and backward walks agree for every page size"/1
+       (elixir 1.20.0) lib/enum.ex:4659: Enum.reduce/3
+       test/hidden_test.exs:29: (test)
+
+
+
+  3) test exact multiple has no dangling cursor (Shop.HiddenTest)
+     test/hidden_test.exs:43
+     Expected truthy, got false
+     code: assert p.next_cursor == nil and p.prev_cursor == nil
+     stacktrace:
+       test/hidden_test.exs:45: (test)
+
+
+
+  4) test status filter applies to entries and cursors (Shop.HiddenTest)
+     test/hidden_test.exs:48
+     Expected truthy, got false
+     code: assert ids(second) == [b.id] and second.next_cursor == nil and second.prev_cursor != nil
+     stacktrace:
+       test/hidden_test.exs:54: (test)
+
+
+
+  5) test inserts between requests (Shop.HiddenTest)
+     test/hidden_test.exs:58
+     Assertion with == failed
+     code:  assert ids(b) == Enum.slice(expected, 3, 3)
+     left:  [6, 5, 4]
+     right: [7, 6, 5]
+     stacktrace:
+       test/hidden_test.exs:62: (test)
+
+
+
+  6) test limit is clamped and nil options are absent (Shop.HiddenTest)
+     test/hidden_test.exs:69
+     Assertion with == failed
+     code:  assert length(page(scope, limit: 0).entries) == 1
+     left:  0
+     right: 1
+     stacktrace:
+       test/hidden_test.exs:70: (test)
+
+
+
+  7) test bad cursors (Shop.HiddenTest)
+     test/hidden_test.exs:78
+     ** (MatchError) no match of right hand side value:
+
+         {:error, :invalid_format}
+
+     code: for bad <- ["", "x", "????", String.slice(good, 0, div(String.length(good), 2)), "garbage" <> good,
+     stacktrace:
+       (shop 0.1.0) lib/shop/orders/pagination.ex:17: Shop.Orders.Pagination.page/2
+       test/hidden_test.exs:84: anonymous fn/4 in Shop.HiddenTest."test bad cursors"/1
+       (elixir 1.20.0) lib/enum.ex:2622: Enum."-reduce/3-lists^foldl/2-0-"/3
+       test/hidden_test.exs:81: (test)
+
+.
+Finished in 0.2 seconds (0.00s async, 0.2s sync)
+
+Result: 4/11 passed
+Failed: 7 tests

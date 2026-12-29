@@ -1,0 +1,87 @@
+warning: failed to subscribe to Mix events using TCP, reason: :eperm
+
+Compiling 37 files (.ex)
+Generated shop app
+warning: failed to subscribe to Mix events using TCP, reason: :eperm
+
+Running ExUnit with seed: 0, max_cases: 1
+
+.......
+
+  1) test backfill in bounded resumable batches (Shop.HiddenTest)
+     test/hidden_test.exs:68
+     ** (MatchError) no match of right hand side value:
+
+         %Oban.Job{
+           __meta__: #Ecto.Schema.Metadata<:loaded, "public", "oban_jobs">,
+           id: 1,
+           state: "available",
+           queue: "default",
+           worker: "Shop.Workers.BackfillWorker",
+           args: %{"batch_size" => 3, "org_id" => 1},
+           meta: %{},
+           tags: [],
+           errors: [],
+           attempt: 0,
+           attempted_by: nil,
+           max_attempts: 5,
+           priority: nil,
+           attempted_at: nil,
+           cancelled_at: nil,
+           completed_at: nil,
+           discarded_at: nil,
+           inserted_at: nil,
+           scheduled_at: nil,
+           conf: nil,
+           conflict?: false,
+           replace: nil,
+           unique: nil,
+           unsaved_error: nil
+         }
+
+     code: {:ok, _} = Backfill.enqueue(s.org_id, 3)
+     stacktrace:
+       test/hidden_test.exs:72: (test)
+
+
+
+  2) test backfill chain drains and filled rows are not touched (Shop.HiddenTest)
+     test/hidden_test.exs:87
+     ** (MatchError) no match of right hand side value:
+
+         %Oban.Job{
+           __meta__: #Ecto.Schema.Metadata<:loaded, "public", "oban_jobs">,
+           id: 1,
+           state: "available",
+           queue: "default",
+           worker: "Shop.Workers.BackfillWorker",
+           args: %{"batch_size" => 4, "org_id" => 1},
+           meta: %{},
+           tags: [],
+           errors: [],
+           attempt: 0,
+           attempted_by: nil,
+           max_attempts: 5,
+           priority: nil,
+           attempted_at: nil,
+           cancelled_at: nil,
+           completed_at: nil,
+           discarded_at: nil,
+           inserted_at: nil,
+           scheduled_at: nil,
+           conf: nil,
+           conflict?: false,
+           replace: nil,
+           unique: nil,
+           unsaved_error: nil
+         }
+
+     code: {:ok, _} = Backfill.enqueue(s.org_id, 4)
+     stacktrace:
+       test/hidden_test.exs:92: (test)
+
+.
+Finished in 0.8 seconds (0.00s async, 0.8s sync)
+
+Result: 8/10 passed
+Failed: 2 tests

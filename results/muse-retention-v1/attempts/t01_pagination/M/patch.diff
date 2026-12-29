@@ -1,0 +1,141 @@
+--- a/lib/shop/orders/pagination.ex
++++ b/lib/shop/orders/pagination.ex
+@@ -1,27 +1,124 @@
+ defmodule Shop.Orders.Pagination do
+-  @moduledoc "Order history pages."
+   import Ecto.Query
+   alias Shop.{Repo, Scope}
+   alias Shop.Orders.Order
+ 
+   def page(%Scope{org_id: org_id}, opts) do
+-    limit = Keyword.get(opts, :limit, 20)
++    opts = if is_list(opts), do: opts, else: []
++    limit = clamp_limit(Keyword.get(opts, :limit, 20))
++    status = Keyword.get(opts, :status)
++    after_cursor = Keyword.get(opts, :after)
++    before_cursor = Keyword.get(opts, :before)
+ 
+-    query =
+-      from o in Order, where: o.org_id == ^org_id, order_by: [desc: o.inserted_at], limit: ^limit
++    with {:ok, after_pos} <- decode_opt(after_cursor),
++         {:ok, before_pos} <- decode_opt(before_cursor) do
++      base = from o in Order, where: o.org_id == ^org_id
+ 
+-    query =
+-      case opts[:after] do
+-        nil -> query
+-        cursor ->
+-          {:ok, at, _} = DateTime.from_iso8601(cursor)
+-          where(query, [o], o.inserted_at < ^at)
++      base =
++        if is_nil(status), do: base, else: where(base, [o], o.status == ^status)
++
++      entries =
++        cond do
++          not is_nil(after_pos) ->
++            base |> where_older(after_pos) |> order_by([o], desc: o.inserted_at, desc: o.id) |> limit(^limit) |> Repo.all()
++
++          not is_nil(before_pos) ->
++            # Fetch the `limit` entries closest to the cursor (smallest among
++            # those newer than cursor), then reverse to newest first.
++            base |> where_newer(before_pos) |> order_by([o], asc: o.inserted_at, asc: o.id) |> limit(^limit) |> Repo.all() |> Enum.reverse()
++
++          true ->
++            base |> order_by([o], desc: o.inserted_at, desc: o.id) |> limit(^limit) |> Repo.all()
++        end
++
++      if entries == [] do
++        {:ok, %{entries: [], next_cursor: nil, prev_cursor: nil}}
++      else
++        first = hd(entries)
++        last = List.last(entries)
++        next_exists? = exists_older?(base, last)
++        prev_exists? = exists_newer?(base, first)
++
++        {:ok,
++         %{
++           entries: entries,
++           next_cursor: if(next_exists?, do: encode(last), else: nil),
++           prev_cursor: if(prev_exists?, do: encode(first), else: nil)
++         }}
+       end
++    else
++      :invalid -> {:error, :invalid_cursor}
++    end
++  end
+ 
+-    entries = Repo.all(query)
+-    last = List.last(entries)
++  defp clamp_limit(limit) when is_integer(limit), do: limit |> max(1) |> min(100)
++  defp clamp_limit(_), do: 20
+ 
+-    {:ok,
+-     %{entries: entries, next_cursor: last && DateTime.to_iso8601(last.inserted_at), prev_cursor: nil}}
++  defp decode_opt(nil), do: {:ok, nil}
++  defp decode_opt(cursor) when is_binary(cursor) do
++    case decode(cursor) do
++      {:ok, pos} -> {:ok, pos}
++      :invalid -> :invalid
++    end
++  end
++  defp decode_opt(_), do: :invalid
++
++  defp where_older(query, {ts, id}) do
++    where(query, [o], o.inserted_at < ^ts or (o.inserted_at == ^ts and o.id < ^id))
++  end
++
++  defp where_newer(query, {ts, id}) do
++    where(query, [o], o.inserted_at > ^ts or (o.inserted_at == ^ts and o.id > ^id))
++  end
++
++  defp exists_older?(base, order) do
++    base |> where_older(position(order)) |> limit(1) |> Repo.one() |> is_nil() |> Kernel.not()
++  end
++
++  defp exists_newer?(base, order) do
++    base |> where_newer(position(order)) |> limit(1) |> Repo.one() |> is_nil() |> Kernel.not()
++  end
++
++  defp position(%Order{inserted_at: %DateTime{} = dt, id: id}), do: {dt, id}
++  defp position(%Order{inserted_at: %NaiveDateTime{} = ndt, id: id}), do: {DateTime.from_naive!(ndt, "Etc/UTC"), id}
++
++  # --- Cursor encoding: base64url(term) + "." + HMAC-SHA256 hex ---
++  defp encode(%Order{} = order) do
++    {dt, id} = position(order)
++    payload = :erlang.term_to_binary({1, DateTime.to_unix(dt, :microsecond), id})
++    encoded = Base.url_encode64(payload, padding: false)
++    encoded <> "." <> sign(encoded)
++  end
++
++  defp decode(cursor) do
++    with [encoded, sig] <- String.split(cursor, ".", parts: 2),
++         true <- sig == sign(encoded),
++         {:ok, payload} <- Base.url_decode64(encoded, padding: false),
++         {:ok, term} <- safe_binary_to_term(payload),
++         {1, usec, id} when is_integer(usec) and is_integer(id) <- term,
++         {:ok, dt} <- DateTime.from_unix(usec, :microsecond) do
++      {:ok, {dt, id}}
++    else
++      _ -> :invalid
++    end
++  rescue
++    _ -> :invalid
++  end
++
++  defp safe_binary_to_term(bin) do
++    {:ok, :erlang.binary_to_term(bin, [:safe])}
++  rescue
++    _ -> :invalid
++  end
++
++  defp sign(data) do
++    :crypto.mac(:hmac, :sha256, secret(), data) |> Base.encode16(case: :lower)
++  end
++
++  defp secret do
++    case Application.get_env(:shop, ShopWeb.Endpoint)[:secret_key_base] do
++      s when is_binary(s) and byte_size(s) > 0 -> s
++      _ -> "shop-pagination-signing-key"
++    end
+   end
+ end

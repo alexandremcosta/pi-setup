@@ -1,0 +1,9 @@
+warning: failed to subscribe to Mix events using TCP, reason: :eperm
+
+Compiling 37 files (.ex)
+
+== Compilation error in file lib/shop/orders/order.ex ==
+** (ArgumentError) unknown type :bigint for field :total_minor
+    (ecto 3.15.0) lib/ecto/schema.ex:2649: Ecto.Schema.check_field_type!/4
+    (ecto 3.15.0) lib/ecto/schema.ex:2017: Ecto.Schema.__field__/4
+    lib/shop/orders/order.ex:11: (module)

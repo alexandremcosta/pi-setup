@@ -1,0 +1,43 @@
+{
+ "start_visible": [
+  {
+   "exit": 2,
+   "tests": 4,
+   "failures": 1,
+   "ok": false,
+   "output": "warning: failed to subscribe to Mix events using TCP, reason: :eperm\n\nCompiling 34 files (.ex)\nGenerated shop app\nwarning: failed to subscribe to Mix events using TCP, reason: :eperm\n\nRunning ExUnit with seed: 0, max_cases: 1\n\n\n\n  1) test normalizes the sku (Shop.VisibleTest)\n     test/visible_test.exs:4\n     Assertion with == failed\n     code:  assert product.sku == \"AB-1\"\n     left:  \" ab-1 \"\n     right: \"AB-1\"\n     stacktrace:\n       test/visible_test.exs:6: (test)\n\n...\nFinished in 0.09 seconds (0.00s async, 0.09s sync)\n\nResult: 3/4 passed\nFailed: 1 test\n"
+  }
+ ],
+ "start_hidden": [
+  {
+   "exit": 2,
+   "tests": 5,
+   "failures": 2,
+   "ok": false,
+   "output": "warning: failed to subscribe to Mix events using TCP, reason: :eperm\n\nCompiling 34 files (.ex)\nGenerated shop app\nwarning: failed to subscribe to Mix events using TCP, reason: :eperm\n\nRunning ExUnit with seed: 0, max_cases: 1\n\n\n\n  1) test normalizes the sku (Shop.VisibleTest)\n     test/visible_test.exs:4\n     Assertion with == failed\n     code:  assert product.sku == \"AB-1\"\n     left:  \" ab-1 \"\n     right: \"AB-1\"\n     stacktrace:\n       test/visible_test.exs:6: (test)\n\n\n\n  2) test trims, upcases and limits (Shop.HiddenTest)\n     test/hidden_test.exs:6\n     Assertion with == failed\n     code:  assert {p.sku, p.name} == {\"AB-2\", \"Pad\"}\n     left:  {\" ab-2\\t\", \"  Pad  \"}\n     right: {\"AB-2\", \"Pad\"}\n     stacktrace:\n       test/hidden_test.exs:9: (test)\n\n...\nFinished in 0.1 seconds (0.00s async, 0.1s sync)\n\nResult: 3/5 passed\nFailed: 2 tests\n"
+  }
+ ],
+ "reference": [
+  {
+   "exit": 0,
+   "tests": 5,
+   "failures": 0,
+   "ok": true,
+   "output": "warning: failed to subscribe to Mix events using TCP, reason: :eperm\n\nCompiling 34 files (.ex)\nGenerated shop app\nwarning: failed to subscribe to Mix events using TCP, reason: :eperm\n\nRunning ExUnit with seed: 0, max_cases: 1\n\n.....\nFinished in 0.1 seconds (0.00s async, 0.1s sync)\n\nResult: 5 passed\n"
+  },
+  {
+   "exit": 0,
+   "tests": 5,
+   "failures": 0,
+   "ok": true,
+   "output": "warning: failed to subscribe to Mix events using TCP, reason: :eperm\n\nCompiling 34 files (.ex)\nGenerated shop app\nwarning: failed to subscribe to Mix events using TCP, reason: :eperm\n\nRunning ExUnit with seed: 0, max_cases: 1\n\n.....\nFinished in 0.1 seconds (0.00s async, 0.1s sync)\n\nResult: 5 passed\n"
+  },
+  {
+   "exit": 0,
+   "tests": 5,
+   "failures": 0,
+   "ok": true,
+   "output": "warning: failed to subscribe to Mix events using TCP, reason: :eperm\n\nCompiling 34 files (.ex)\nGenerated shop app\nwarning: failed to subscribe to Mix events using TCP, reason: :eperm\n\nRunning ExUnit with seed: 0, max_cases: 1\n\n.....\nFinished in 0.1 seconds (0.00s async, 0.1s sync)\n\nResult: 5 passed\n"
+  }
+ ]
+}

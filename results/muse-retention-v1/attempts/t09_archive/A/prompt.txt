@@ -1,0 +1,57 @@
+Products need to be archived instead of deleted: `Shop.Catalog.archive_product(scope, id)` and `Shop.Catalog.restore_product(scope, id)`.
+
+Business rules
+- Admins only (`{:error, :forbidden}`); other organizations' products are not revealed. Both return `{:ok, product}`. The product has a field `archived_at` (nil when not archived).
+- Archiving an archived product, or restoring an active one, succeeds with no further effect of any kind.
+- Each real change is a user state change (actions "product.archived" / "product.restored") and is announced as a product update.
+- An archived product no longer appears anywhere someone picks products to sell, buy or restock: the product list, search, the catalog page and the low-stock list. `Shop.Catalog.list_products(scope, include_archived: true)` still returns it.
+- It cannot be ordered, edited or restocked: these return `{:error, :archived}` and change nothing.
+- Reordering a past order (`Shop.Cart.reorder/2`) leaves archived products out and returns `{:ok, new_order, skipped_product_ids}`; if nothing is left it returns `{:error, :archived}` and creates nothing.
+- History is unaffected: existing orders can still be paid, shipped and cancelled or reported on, and sales reports still include archived products.
+- An open catalog page reflects archiving and restoring at once, respecting its current search term.
+
+You are working in an Elixir project (Phoenix LiveView, Ecto, PostgreSQL, Oban). Your tools are read, edit and write; you cannot run commands. The tests are run for you after you finish, and you get the output if they fail. Do not modify anything under test/ or config/, or mix.exs. Make the change in lib/ and, if needed, priv/.
+
+Project files:
+config/config.exs
+lib/shop/accounts/organization.ex
+lib/shop/accounts/user.ex
+lib/shop/application.ex
+lib/shop/audit.ex
+lib/shop/audit/entry.ex
+lib/shop/billing.ex
+lib/shop/billing/ledger.ex
+lib/shop/billing/ledger_entry.ex
+lib/shop/billing/payment.ex
+lib/shop/cart.ex
+lib/shop/catalog.ex
+lib/shop/catalog/product.ex
+lib/shop/events.ex
+lib/shop/inventory.ex
+lib/shop/inventory/movement.ex
+lib/shop/inventory/stock_item.ex
+lib/shop/money.ex
+lib/shop/notifications.ex
+lib/shop/notifications/notification.ex
+lib/shop/orders.ex
+lib/shop/orders/line_item.ex
+lib/shop/orders/order.ex
+lib/shop/orders/state.ex
+lib/shop/repo.ex
+lib/shop/reports.ex
+lib/shop/scope.ex
+lib/shop/workers/notify_worker.ex
+lib/shop_web/auth.ex
+lib/shop_web/endpoint.ex
+lib/shop_web/live/catalog_live.ex
+lib/shop_web/live/orders_live.ex
+lib/shop_web/router.ex
+mix.exs
+mix.lock
+priv/repo/migrations/20260101000000_init.exs
+test/regression_test.exs
+test/support/conn_case.ex
+test/support/data_case.ex
+test/support/fixtures.ex
+test/test_helper.exs
+test/visible_test.exs

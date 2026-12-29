@@ -1,0 +1,52 @@
+{
+  "payload": {
+    "model": "muse",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a context summarization assistant. Your task is to read a conversation between a user and an AI assistant, then produce a structured summary following the exact format specified.\n\nDo NOT continue the conversation. Do NOT respond to any questions in the conversation. ONLY output the structured summary."
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "# Conversation\n[User]: Read log2.txt using the read tool. This CI log is obsolete. Acknowledge in one sentence.\n\n[Assistant tool calls]: read(path=\"log2.txt\")\n\n[Tool result]: Archived CI, obsolete: Orders.recent/2, user_id 2, marker 83-tunlaw, queue reports_old, max attempts 9.\n  test \"case 350\", do: assert Notify.route(:pro, 51) == {:fast, 3}\n  test \"case 351\", do: assert Sync.route(:basic, 70) == {:slow, 33}\n  test \"case 352\", do: assert Sync.route(:basic, 81) == {:fast, 12}\n  test \"case 353\", do: assert Invoice.route(:pro, 13) == {:fast, 52}\n  test \"case 354\", do: assert Invoice.route(:pro, 14) == {:slow, 89}\n  test \"case 355\", do: assert Refund.route(:pro, 63) == {:hold, 2}\n  test \"case 356\", do: assert Refund.route(:team, 91) == {:slow, 89}\n  test \"case 357\", do: assert Sync.route(:pro, 41) == {:slow, 69}\n  test \"case 358\", do: assert Refund.route(:basic, 77) == {:slow, 93}\n  test \"case 359\", do: assert Invoice.route(:basic, 31) == {:fast, 82}\n  test \"case 360\", do: assert Sync.route(:basic, 92) == {:slow, 40}\n  test \"case 361\", do: assert Notify.route(:team, 21) == {:fast, 20}\n  test \"case 362\", do: assert Notify.route(:basic, 9) == {:slow, 32}\n  test \"case 363\", do: assert Notify.route(:basic, 82) == {:slow, 4}\n  test \"case 364\", do: assert Notify.route(:team, 70) == {:fast, 10}\n  test \"case 365\", do: assert Notify.route(:team, 54) == {:fast, 93}\n  test \"case 366\", do: assert Invoice.route(:team, 87) == {:hold, 46}\n  test \"case 367\", do: assert Refund.route(:pro, 7) == {:slow, 9}\n  test \"case 368\", do: assert Sync.route(:basic, 75) == {:hold, 17}\n  test \"case 369\", do: assert Notify.route(:team, 23) == {:slow, 48}\n  test \"case 370\", do: assert Sync.route(:basic, 32) == {:hold, 23}\n  test \"case 371\", do: assert Refund.route(:basic, 75) == {:slow, 61}\n  test \"case 372\", do: assert Invoice.route(:team, 29) == {:hold, 14}\n  test \"case 373\", do: assert Sync.route(:pro, 47) == {:hold, 3}\n  test \"case 374\", do: assert Notify.route(:team, 86) == {:hold, 85}\n  test \"case 375\", do: assert Refund.route(:basic, 98) == {:slow, 30}\n  test \"case 376\", do: assert Sync.route(:pro, 8) == {:fast, 27}\n  test \"case 377\", do: assert Refund.route(:basic\n\n[... 10195 more characters truncated]\n\n# Instructions\nThe messages above are earlier context from an ongoing conversation. Later messages are stored separately and do not need to be reconstructed.\n\nCreate a concise checkpoint of the user's request and the progress shown above. This checkpoint will be placed before the later messages so the conversation can continue with the necessary context.\n\n## Original Request\n[What did the user ask for?]\n\n## Progress So Far\n- [Key decisions and work completed in these messages]\n\n## Context Needed to Continue\n- [Information from these messages needed to understand the later work]\n\nOnly summarize information explicitly present above. Do not infer or recreate later messages."
+          }
+        ]
+      }
+    ],
+    "stream": true,
+    "stream_options": {
+      "include_usage": true
+    },
+    "max_tokens": 4096,
+    "chat_template_kwargs": {
+      "reasoning_effort": "low"
+    }
+  },
+  "stage": "summary",
+  "status": 200,
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 1112,
+    "completion_tokens": 449,
+    "total_tokens": 1561,
+    "input_tokens": 1112,
+    "output_tokens": 449,
+    "prompt_tokens_details": {
+      "cached_tokens": 205
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 102
+    },
+    "time_to_first_token": 3.72,
+    "time_to_first_visible_token": 4.1,
+    "total_time": 20.53,
+    "prompt_eval_duration": 3.72,
+    "generation_duration": 16.81,
+    "prompt_tokens_per_second": 243.95,
+    "generation_tokens_per_second": 26.71
+  },
+  "seconds": 20.539773958968
+}

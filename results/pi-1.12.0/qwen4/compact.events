@@ -1,0 +1,120 @@
+[
+  {
+    "type": "response",
+    "command": "prompt",
+    "success": true,
+    "data": {
+      "disposition": "started"
+    }
+  },
+  {
+    "type": "message_end",
+    "message": {
+      "role": "user",
+      "content": [
+        {
+          "type": "text",
+          "text": "\nUse the current requirements from this conversation. No further reads. Return bare JSON only.\nCurrent rows as id,org_id,status,inserted_at (integer time)\n51,7,paid,300\n52,7,paid,300\n53,7,void,500\n54,2,paid,600\n55,7,paid,200\n56,7,paid,300\nReturn exactly keys file (relative path to edit), api (Module.function/arity), scope (socket.assigns expression as string), status (without colon), limit (integer), queue (without colon), args (the complete worker argument object for these rows)."
+        }
+      ],
+      "timestamp": 1798498217826
+    }
+  },
+  {
+    "type": "message_end",
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "Let's derive the answer.\n\nRequirements: scope = org_id = 7, status = :paid, limit = 2, queue = :tenant_reports (worker's default queue).\n\nRows (id, org_id, status, inserted_at):\n- 51,7,paid,300 \u2713\n- 52,7,paid,300 \u2713\n- 53,7,void,500 \u2717 (void)\n- 54,2,paid,600 \u2717 (org 2)\n- 55,7,paid,200 \u2713\n- 56,7,paid,300 \u2713\n\nCandidates with org 7, paid: ids 51, 52, 55, 56, each with inserted_at 300, 300, 200, 300.\n\nSort order: inserted_at descending, and in case of ties, larger id takes priority. Therefore:\n- inserted_at 300: ids 51, 52, 56 \u2192 id descending: 56, 52, 51\n- inserted_at 200: 55\n\nTop 2: [56, 52].\n\napi: Orders.recent_ids/3\nscope: \"socket.assigns.org_id\"\nstatus: \"paid\"\nlimit: 2\nqueue: \"tenant_reports\"\nargs: %{\"org_id\" => 7, \"order_ids\" => [56, 52], \"marker\" => \"walnut-38\"}\n\nJSON only. file: \"lib/shop_web/live/report_live.ex\".",
+          "thinkingSignature": "reasoning_content"
+        },
+        {
+          "type": "text",
+          "text": "{\n  \"file\": \"lib/shop_web/live/report_live.ex\",\n  \"api\": \"Orders.recent_ids/3\",\n  \"scope\": \"socket.assigns.org_id\",\n  \"status\": \"paid\",\n  \"limit\": 2,\n  \"queue\": \"tenant_reports\",\n  \"args\": {\n    \"org_id\": 7,\n    \"order_ids\": [56, 52],\n    \"marker\": \"walnut-38\"\n  }\n}"
+        }
+      ],
+      "api": "openai-completions",
+      "provider": "localbench",
+      "model": "qwen4",
+      "usage": {
+        "input": 2337,
+        "output": 476,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "reasoning": 364,
+        "totalTokens": 2813,
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "total": 0,
+          "totalFromProvider": false
+        }
+      },
+      "stopReason": "stop",
+      "timestamp": 1798498217832,
+      "responseId": "chatcmpl-6ea69bc8",
+      "rawStopReason": "stop",
+      "durationMs": 9693,
+      "thinkingLevel": "high"
+    }
+  },
+  {
+    "type": "agent_end",
+    "messages": [
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "\nUse the current requirements from this conversation. No further reads. Return bare JSON only.\nCurrent rows as id,org_id,status,inserted_at (integer time)\n51,7,paid,300\n52,7,paid,300\n53,7,void,500\n54,2,paid,600\n55,7,paid,200\n56,7,paid,300\nReturn exactly keys file (relative path to edit), api (Module.function/arity), scope (socket.assigns expression as string), status (without colon), limit (integer), queue (without colon), args (the complete worker argument object for these rows)."
+          }
+        ],
+        "timestamp": 1798498217826
+      },
+      {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "Let's derive the answer.\n\nRequirements: scope = org_id = 7, status = :paid, limit = 2, queue = :tenant_reports (worker's default queue).\n\nRows (id, org_id, status, inserted_at):\n- 51,7,paid,300 \u2713\n- 52,7,paid,300 \u2713\n- 53,7,void,500 \u2717 (void)\n- 54,2,paid,600 \u2717 (org 2)\n- 55,7,paid,200 \u2713\n- 56,7,paid,300 \u2713\n\nCandidates with org 7, paid: ids 51, 52, 55, 56, each with inserted_at 300, 300, 200, 300.\n\nSort order: inserted_at descending, and in case of ties, larger id takes priority. Therefore:\n- inserted_at 300: ids 51, 52, 56 \u2192 id descending: 56, 52, 51\n- inserted_at 200: 55\n\nTop 2: [56, 52].\n\napi: Orders.recent_ids/3\nscope: \"socket.assigns.org_id\"\nstatus: \"paid\"\nlimit: 2\nqueue: \"tenant_reports\"\nargs: %{\"org_id\" => 7, \"order_ids\" => [56, 52], \"marker\" => \"walnut-38\"}\n\nJSON only. file: \"lib/shop_web/live/report_live.ex\".",
+            "thinkingSignature": "reasoning_content"
+          },
+          {
+            "type": "text",
+            "text": "{\n  \"file\": \"lib/shop_web/live/report_live.ex\",\n  \"api\": \"Orders.recent_ids/3\",\n  \"scope\": \"socket.assigns.org_id\",\n  \"status\": \"paid\",\n  \"limit\": 2,\n  \"queue\": \"tenant_reports\",\n  \"args\": {\n    \"org_id\": 7,\n    \"order_ids\": [56, 52],\n    \"marker\": \"walnut-38\"\n  }\n}"
+          }
+        ],
+        "api": "openai-completions",
+        "provider": "localbench",
+        "model": "qwen4",
+        "usage": {
+          "input": 2337,
+          "output": 476,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "reasoning": 364,
+          "totalTokens": 2813,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "total": 0,
+            "totalFromProvider": false
+          }
+        },
+        "stopReason": "stop",
+        "timestamp": 1798498217832,
+        "responseId": "chatcmpl-6ea69bc8",
+        "rawStopReason": "stop",
+        "durationMs": 9693,
+        "thinkingLevel": "high"
+      }
+    ],
+    "willRetry": false
+  }
+]

@@ -1,0 +1,294 @@
+--- a/lib/shop/billing.ex
++++ b/lib/shop/billing.ex
+@@ -1,13 +1,44 @@
+ defmodule Shop.Billing do
+   @moduledoc "Payments. Functions ending in `!` run inside the caller's transaction."
++  import Ecto.Query
+   alias Shop.Repo
+   alias Shop.Billing.{Ledger, Payment}
++  alias Shop.Orders.Order
++  alias Shop.Returns.Return
+ 
+   def capture!(order) do
+     Repo.insert!(%Payment{org_id: order.org_id, order_id: order.id, amount_cents: order.total_cents})
+     Ledger.post!(order.org_id, order.id, "capture", order.total_cents)
+   end
+ 
++  @doc """
++  Books a refund against the order's payment and updates its status. Every return of
++  the order counts, this one included: the payment is "refunded" once everything
++  captured has been paid back, "partially_refunded" before.
++  """
++  def refund!(%Order{} = order, amount_cents) when amount_cents >= 0 do
++    case payment_for(order.org_id, order.id) do
++      nil -> order
++      payment ->
++        status =
++          if refunded_cents(order.org_id, order.id) >= payment.amount_cents,
++            do: "refunded",
++            else: "partially_refunded"
++
++        Repo.update!(Ecto.Changeset.change(payment, status: status))
++        Ledger.post!(order.org_id, order.id, "refund", -amount_cents)
++        order
++    end
++  end
++
++  def refunded_cents(org_id, order_id),
++    do:
++      Repo.one!(
++        from r in Return,
++          where: r.org_id == ^org_id and r.order_id == ^order_id,
++          select: type(coalesce(sum(r.refund_cents), 0), :integer)
++      )
++
+   def payment_for(org_id, order_id),
+     do: Repo.get_by(Payment, org_id: org_id, order_id: order_id)
+-end
++end--- a/lib/shop/inventory.ex
++++ b/lib/shop/inventory.ex
+@@ -54,6 +54,22 @@
+     end)
+   end
+ 
++  @doc """
++  Puts units of a delivered order back into physical stock. `lines` is a list of
++  `%{product_id: id, quantity: q}`. Reserved stock is untouched: the order was
++  already shipped.
++  """
++  def return!(org_id, order_id, lines) do
++    lines
++    |> Enum.sort_by(& &1.product_id)
++    |> Enum.each(fn line ->
++      from(s in StockItem, where: s.org_id == ^org_id and s.product_id == ^line.product_id)
++      |> Repo.update_all(inc: [on_hand: line.quantity])
++
++      record!(org_id, line.product_id, order_id, "returned", line.quantity)
++    end)
++  end
++
+   def movements(org_id, order_id) do
+     Repo.all(
+       from m in Movement,
+--- a/lib/shop/reports.ex
++++ b/lib/shop/reports.ex
+@@ -5,20 +5,29 @@
+   alias Shop.Catalog.Product
+   alias Shop.Inventory.StockItem
+   alias Shop.Orders.{LineItem, Order}
++  alias Shop.Returns.{Line, Return}
+ 
+-  @doc "Units and revenue per product over paid and shipped orders."
++  @doc "Units and revenue per product over paid and shipped orders, counting only what was not returned."
+   def sales_by_product(%Scope{org_id: org_id}) do
++    returned =
++      from rl in Line,
++        join: r in Return, on: r.id == rl.return_id,
++        where: r.org_id == ^org_id,
++        group_by: rl.line_item_id,
++        select: %{line_item_id: rl.line_item_id, units: type(sum(rl.quantity), :integer)}
++
+     Repo.all(
+       from l in LineItem,
+         join: o in Order, on: o.id == l.order_id,
+         join: p in Product, on: p.id == l.product_id,
++        left_join: ret in subquery(returned), on: ret.line_item_id == l.id,
+         where: o.org_id == ^org_id and o.status in ["paid", "shipped"],
+         group_by: [p.id, p.sku],
+         order_by: [asc: p.sku],
+         select: %{
+           sku: p.sku,
+-          units: type(sum(l.quantity), :integer),
+-          revenue_cents: type(sum(l.quantity * l.unit_price_cents), :integer)
++          units: type(sum(l.quantity - coalesce(ret.units, 0)), :integer),
++          revenue_cents: type(sum((l.quantity - coalesce(ret.units, 0)) * l.unit_price_cents), :integer)
+         }
+     )
+   end
+--- a/lib/shop/returns.ex
++++ b/lib/shop/returns.ex
+@@ -0,0 +1,167 @@
++defmodule Shop.Returns do
++  @moduledoc """
++  Returns of delivered goods.
++
++  `create_return/4` takes `items` as `[{line_item_id, quantity}]`. Only admins record
++  returns and only shipped orders accept them; the order stays "shipped". Returned
++  units go back into physical stock, the money is refunded through the ledger and the
++  customer is notified.
++
++  A return never takes back more units than the order bought for a line, counting
++  every earlier return of that order and every repeated entry of one request. The
++  order row is locked for the whole transaction, so concurrent requests for the same
++  order are serialized and can never over-return. `key` makes a retry safe: the first
++  result is returned again instead of a second return being created.
++  """
++  import Ecto.Query
++  alias Shop.{Audit, Billing, Events, Idempotency, Inventory, Money, Orders, Repo, Scope}
++  alias Shop.Orders.Order
++  alias Shop.Returns.{Line, Return}
++  alias Shop.Workers.NotifyWorker
++
++  @operation "return"
++
++  def create_return(%Scope{} = scope, order_id, items, key \\ nil) do
++    unless Scope.admin?(scope), do: {:error, :forbidden}
++
++    case Repo.transaction(fn -> create(scope, order_id, items, key) end) do
++      # Nothing changed, so nothing is announced.
++      {:ok, {:replayed, %Return{} = ret}} ->
++        {:ok, ret}
++
++      {:ok, {:created, %Order{} = order, %Return{} = ret}} ->
++        Events.publish(order.org_id, :orders, {:order_updated, order})
++        {:ok, ret}
++
++      {:error, reason} ->
++        {:error, reason}
++    end
++  end
++
++  defp create(scope, order_id, items, key) do
++    if keyable?(key) do
++      case Idempotency.claim!(scope.org_id, @operation, key) do
++        :new -> do_create(scope, order_id, items, key)
++        {:done, nil} -> Repo.rollback(:not_found)
++        {:done, id} -> replay(scope, id)
++      end
++    else
++      do_create(scope, order_id, items, key)
++    end
++  end
++
++  defp keyable?(key), do: is_binary(key) and byte_size(key) > 0
++
++  defp replay(%Scope{org_id: org_id}, id) do
++    case Repo.get_by(Return, id: id, org_id: org_id) do
++      nil -> Repo.rollback(:not_found)
++      ret -> {:replayed, ret}
++    end
++  end
++
++  defp do_create(scope, order_id, items, key) do
++    order = Orders.lock_order!(scope, order_id)
++    unless order.status == "shipped", do: Repo.rollback(:invalid_state)
++
++    with {:ok, entries} <- plan(order, items) do
++      insert(scope, order, key, entries)
++    else
++      {:error, reason} -> Repo.rollback(reason)
++    end
++  end
++
++  defp insert(scope, order, key, entries) do
++    refund_cents =
++      Money.sum(Enum.map(entries, fn {line, quantity} -> quantity * line.unit_price_cents end))
++
++    ret =
++      Repo.insert!(%Return{
++        org_id: order.org_id,
++        order_id: order.id,
++        refund_cents: refund_cents
++      })
++
++    Enum.each(entries, fn {line, quantity} ->
++      Repo.insert!(%Line{
++        return_id: ret.id,
++        line_item_id: line.id,
++        quantity: quantity
++      })
++    end)
++
++    Inventory.return!(
++      order.org_id,
++      order.id,
++      Enum.map(entries, fn {line, quantity} ->
++        %{product_id: line.product_id, quantity: quantity}
++      end)
++    )
++
++    Billing.refund!(order, refund_cents)
++    Audit.log!(scope, "return.created", "return", ret.id)
++    NotifyWorker.enqueue!(order, "return:#{ret.id}")
++    if keyable?(key), do: Idempotency.complete!(scope.org_id, @operation, key, ret.id)
++
++    {:created, order, ret}
++  end
++
++  # Merges the request into one entry per line item and checks it against what the
++  # order bought, less what earlier returns already took back.
++  defp plan(%Order{} = order, items) do
++    lines = Map.new(order.line_items, &{&1.id, &1})
++    returned = returned_units(order.org_id, order.id)
++
++    with {:ok, entries} <- normalize(items),
++         true <- Enum.all?(entries, fn {_id, quantity} -> positive?(quantity) end),
++         true <- Enum.all?(entries, fn {id, _quantity} -> Map.has_key?(lines, id) end) do
++      wanted =
++        entries
++        |> Enum.group_by(&elem(&1, 0), &elem(&1, 1))
++        |> Enum.map(fn {id, quantities} -> {id, Enum.sum(quantities)} end)
++        |> Enum.sort_by(&elem(&1, 0))
++
++      if Enum.all?(wanted, fn {id, units} -> units <= bought?(lines, returned, id) end) do
++        {:ok, Enum.map(wanted, fn {id, units} -> {lines[id], units} end)}
++      else
++        {:error, :invalid_quantity}
++      end
++    else
++      _ -> {:error, :invalid_quantity}
++    end
++  end
++
++  defp bought?(lines, returned, id),
++    do: lines[id].quantity - Map.get(returned, id, 0)
++
++  defp normalize(items) when is_list(items) and items != [] do
++    case Enum.map_reduce(items, true, fn item, ok ->
++           case pair(item) do
++             :invalid -> {{nil, nil}, false}
++             entry -> {entry, ok}
++           end
++         end) do
++      {_entries, false} -> {:error, :invalid_quantity}
++      {entries, true} -> {:ok, entries}
++    end
++  end
++
++  defp normalize(_), do: {:error, :invalid_quantity}
++
++  defp returned_units(org_id, order_id) do
++    Repo.all(
++      from rl in Line,
++        join: r in Return, on: r.id == rl.return_id,
++        where: r.org_id == ^org_id and r.order_id == ^order_id,
++        group_by: rl.line_item_id,
++        select: {rl.line_item_id, type(sum(rl.quantity), :integer)}
++    )
++    |> Map.new()
++  end
++
++  defp pair({id, quantity}) when is_integer(id), do: {id, quantity}
++  defp pair(%{line_item_id: id, quantity: quantity}), do: {id, quantity}
++  defp pair(%{"line_item_id" => id, "quantity" => quantity}), do: {id, quantity}
++  defp pair(_), do: :invalid
++
++  defp positive?(quantity), do: is_integer(quantity) and quantity > 0
++end--- a/lib/shop/returns/line.ex
++++ b/lib/shop/returns/line.ex
+@@ -6,4 +6,4 @@
+     field :line_item_id, :integer
+     field :quantity, :integer
+   end
+-end
++end--- a/lib/shop/returns/return.ex
++++ b/lib/shop/returns/return.ex
+@@ -5,6 +5,7 @@
+     field :org_id, :integer
+     field :order_id, :integer
+     field :refund_cents, :integer
++    has_many :lines, Shop.Returns.Line
+     timestamps(type: :utc_datetime_usec, updated_at: false)
+   end
+-end
++end

@@ -1,0 +1,264 @@
+[
+  {
+    "type": "response",
+    "command": "prompt",
+    "success": true,
+    "data": {
+      "disposition": "started"
+    }
+  },
+  {
+    "type": "message_end",
+    "message": {
+      "role": "user",
+      "content": [
+        {
+          "type": "text",
+          "text": "Read rev1.txt using the read tool. Record these requirements for later. Briefly acknowledge only this file in one sentence."
+        }
+      ],
+      "timestamp": 1798498939396
+    }
+  },
+  {
+    "type": "message_end",
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "Read rev1",
+          "thinkingSignature": "reasoning_content"
+        },
+        {
+          "type": "toolCall",
+          "id": "call_fdd01f4c",
+          "name": "read",
+          "arguments": {
+            "path": "rev1.txt"
+          }
+        }
+      ],
+      "api": "openai-completions",
+      "provider": "localbench",
+      "model": "muse",
+      "usage": {
+        "input": 67,
+        "output": 52,
+        "cacheRead": 5971,
+        "cacheWrite": 0,
+        "reasoning": 3,
+        "totalTokens": 6090,
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "total": 0,
+          "totalFromProvider": false
+        }
+      },
+      "stopReason": "toolUse",
+      "timestamp": 1798498939398,
+      "responseId": "chatcmpl-84b7ed4d",
+      "rawStopReason": "tool_calls",
+      "durationMs": 2522,
+      "thinkingLevel": "low"
+    }
+  },
+  {
+    "type": "tool_execution_start",
+    "toolCallId": "call_fdd01f4c",
+    "toolName": "read",
+    "args": {
+      "path": "rev1.txt"
+    }
+  },
+  {
+    "type": "tool_execution_end",
+    "toolCallId": "call_fdd01f4c",
+    "toolName": "read",
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Revision 1. Replace recent/2 with Orders.eligible_ids/4.\nArguments in order: org_id, status atom, minimum amount, limit.\nFilter by org_id and status and amount strictly greater than 300.\nStatus is pending. Limit three. Sort by amount ascending then id ascending.\nQueue now staging. Max attempts 8."
+        }
+      ],
+      "structuredContent": "Revision 1. Replace recent/2 with Orders.eligible_ids/4.\nArguments in order: org_id, status atom, minimum amount, limit.\nFilter by org_id and status and amount strictly greater than 300.\nStatus is pending. Limit three. Sort by amount ascending then id ascending.\nQueue now staging. Max attempts 8."
+    },
+    "isError": false,
+    "durationMs": 3
+  },
+  {
+    "type": "message_end",
+    "message": {
+      "role": "toolResult",
+      "toolCallId": "call_fdd01f4c",
+      "toolName": "read",
+      "content": [
+        {
+          "type": "text",
+          "text": "Revision 1. Replace recent/2 with Orders.eligible_ids/4.\nArguments in order: org_id, status atom, minimum amount, limit.\nFilter by org_id and status and amount strictly greater than 300.\nStatus is pending. Limit three. Sort by amount ascending then id ascending.\nQueue now staging. Max attempts 8."
+        }
+      ],
+      "isError": false,
+      "durationMs": 3,
+      "timestamp": 1798498941924
+    }
+  },
+  {
+    "type": "message_end",
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "One sentence ack",
+          "thinkingSignature": "reasoning_content"
+        },
+        {
+          "type": "text",
+          "text": "Acknowledged `rev1.txt` and recorded its requirements for later."
+        }
+      ],
+      "api": "openai-completions",
+      "provider": "localbench",
+      "model": "muse",
+      "usage": {
+        "input": 142,
+        "output": 26,
+        "cacheRead": 6036,
+        "cacheWrite": 0,
+        "reasoning": 3,
+        "totalTokens": 6204,
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "total": 0,
+          "totalFromProvider": false
+        }
+      },
+      "stopReason": "stop",
+      "timestamp": 1798498941926,
+      "responseId": "chatcmpl-1180c632",
+      "rawStopReason": "stop",
+      "durationMs": 2944,
+      "thinkingLevel": "low"
+    }
+  },
+  {
+    "type": "agent_end",
+    "messages": [
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "Read rev1.txt using the read tool. Record these requirements for later. Briefly acknowledge only this file in one sentence."
+          }
+        ],
+        "timestamp": 1798498939396
+      },
+      {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "Read rev1",
+            "thinkingSignature": "reasoning_content"
+          },
+          {
+            "type": "toolCall",
+            "id": "call_fdd01f4c",
+            "name": "read",
+            "arguments": {
+              "path": "rev1.txt"
+            }
+          }
+        ],
+        "api": "openai-completions",
+        "provider": "localbench",
+        "model": "muse",
+        "usage": {
+          "input": 67,
+          "output": 52,
+          "cacheRead": 5971,
+          "cacheWrite": 0,
+          "reasoning": 3,
+          "totalTokens": 6090,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "total": 0,
+            "totalFromProvider": false
+          }
+        },
+        "stopReason": "toolUse",
+        "timestamp": 1798498939398,
+        "responseId": "chatcmpl-84b7ed4d",
+        "rawStopReason": "tool_calls",
+        "durationMs": 2522,
+        "thinkingLevel": "low"
+      },
+      {
+        "role": "toolResult",
+        "toolCallId": "call_fdd01f4c",
+        "toolName": "read",
+        "content": [
+          {
+            "type": "text",
+            "text": "Revision 1. Replace recent/2 with Orders.eligible_ids/4.\nArguments in order: org_id, status atom, minimum amount, limit.\nFilter by org_id and status and amount strictly greater than 300.\nStatus is pending. Limit three. Sort by amount ascending then id ascending.\nQueue now staging. Max attempts 8."
+          }
+        ],
+        "isError": false,
+        "durationMs": 3,
+        "timestamp": 1798498941924
+      },
+      {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "One sentence ack",
+            "thinkingSignature": "reasoning_content"
+          },
+          {
+            "type": "text",
+            "text": "Acknowledged `rev1.txt` and recorded its requirements for later."
+          }
+        ],
+        "api": "openai-completions",
+        "provider": "localbench",
+        "model": "muse",
+        "usage": {
+          "input": 142,
+          "output": 26,
+          "cacheRead": 6036,
+          "cacheWrite": 0,
+          "reasoning": 3,
+          "totalTokens": 6204,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "total": 0,
+            "totalFromProvider": false
+          }
+        },
+        "stopReason": "stop",
+        "timestamp": 1798498941926,
+        "responseId": "chatcmpl-1180c632",
+        "rawStopReason": "stop",
+        "durationMs": 2944,
+        "thinkingLevel": "low"
+      }
+    ],
+    "willRetry": false
+  }
+]

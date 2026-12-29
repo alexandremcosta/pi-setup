@@ -1,0 +1,45 @@
+warning: failed to subscribe to Mix events using TCP, reason: :eperm
+
+Compiling 37 files (.ex)
+Generated shop app
+warning: failed to subscribe to Mix events using TCP, reason: :eperm
+
+Running ExUnit with seed: 0, max_cases: 1
+
+
+
+  1) test picks the earliest expiry across several lots (Shop.VisibleTest)
+     test/visible_test.exs:5
+     match (=) failed
+     code:  assert {:ok, [a, b]} = Lots.allocate(scope, order.id, [{p.id, 3}], today: ~D[2027-01-01])
+     left:  {:ok, [a, b]}
+     right: {:ok,
+             {:ok,
+              [
+                %Shop.Lots.Allocation{
+                  __meta__: #Ecto.Schema.Metadata<:loaded, "lot_allocations">,
+                  id: 1,
+                  org_id: 1,
+                  order_id: 1,
+                  product_id: 1,
+                  lot_id: 2,
+                  quantity: 2
+                },
+                %Shop.Lots.Allocation{
+                  __meta__: #Ecto.Schema.Metadata<:loaded, "lot_allocations">,
+                  id: 2,
+                  org_id: 1,
+                  order_id: 1,
+                  product_id: 1,
+                  lot_id: 1,
+                  quantity: 1
+                }
+              ]}}
+     stacktrace:
+       test/visible_test.exs:13: (test)
+
+...
+Finished in 0.1 seconds (0.00s async, 0.1s sync)
+
+Result: 3/4 passed
+Failed: 1 test

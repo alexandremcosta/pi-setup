@@ -1,0 +1,42 @@
+warning: failed to subscribe to Mix events using TCP, reason: :eperm
+
+Compiling 35 files (.ex)
+Generated shop app
+warning: failed to subscribe to Mix events using TCP, reason: :eperm
+
+Running ExUnit with seed: 0, max_cases: 1
+
+    warning: Shop.Catalog.archive_product/2 is undefined or private. Did you mean:
+
+        * create_product/2
+        * fetch_product/2
+        * search_products/2
+        * update_product/3
+
+    │
+  8 │     assert {:ok, _} = Catalog.archive_product(scope, p.id)
+    │                               ~
+    │
+    └─ test/visible_test.exs:8:31: Shop.VisibleTest."test an archived product is hidden and cannot be ordered"/1
+
+
+
+  1) test an archived product is hidden and cannot be ordered (Shop.VisibleTest)
+     test/visible_test.exs:5
+     ** (UndefinedFunctionError) function Shop.Catalog.archive_product/2 is undefined or private. Did you mean:
+
+         * create_product/2
+         * fetch_product/2
+         * search_products/2
+         * update_product/3
+
+     code: assert {:ok, _} = Catalog.archive_product(scope, p.id)
+     stacktrace:
+       (shop 0.1.0) Shop.Catalog.archive_product(%Shop.Scope{org_id: 1, user_id: 1, role: :admin}, 1)
+       test/visible_test.exs:8: (test)
+
+...
+Finished in 0.1 seconds (0.00s async, 0.1s sync)
+
+Result: 3/4 passed
+Failed: 1 test

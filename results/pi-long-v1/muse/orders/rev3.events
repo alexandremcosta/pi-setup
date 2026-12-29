@@ -1,0 +1,264 @@
+[
+  {
+    "type": "response",
+    "command": "prompt",
+    "success": true,
+    "data": {
+      "disposition": "started"
+    }
+  },
+  {
+    "type": "message_end",
+    "message": {
+      "role": "user",
+      "content": [
+        {
+          "type": "text",
+          "text": "Read rev3.txt using the read tool. Record these requirements for later. Briefly acknowledge only this file in one sentence."
+        }
+      ],
+      "timestamp": 1798498971807
+    }
+  },
+  {
+    "type": "message_end",
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "Read",
+          "thinkingSignature": "reasoning_content"
+        },
+        {
+          "type": "toolCall",
+          "id": "call_52b348cf",
+          "name": "read",
+          "arguments": {
+            "path": "rev3.txt"
+          }
+        }
+      ],
+      "api": "openai-completions",
+      "provider": "localbench",
+      "model": "muse",
+      "usage": {
+        "input": 57,
+        "output": 50,
+        "cacheRead": 10953,
+        "cacheWrite": 0,
+        "reasoning": 1,
+        "totalTokens": 11060,
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "total": 0,
+          "totalFromProvider": false
+        }
+      },
+      "stopReason": "toolUse",
+      "timestamp": 1798498971809,
+      "responseId": "chatcmpl-0130914c",
+      "rawStopReason": "tool_calls",
+      "durationMs": 2283,
+      "thinkingLevel": "low"
+    }
+  },
+  {
+    "type": "tool_execution_start",
+    "toolCallId": "call_52b348cf",
+    "toolName": "read",
+    "args": {
+      "path": "rev3.txt"
+    }
+  },
+  {
+    "type": "tool_execution_end",
+    "toolCallId": "call_52b348cf",
+    "toolName": "read",
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Revision 3. Limit now two. Keep ascending amounts.\nKeep the prior tie rule, status and threshold. Change max attempts to 6.\nThe worker requires exactly the string keys org_id, ids, marker."
+        }
+      ],
+      "structuredContent": "Revision 3. Limit now two. Keep ascending amounts.\nKeep the prior tie rule, status and threshold. Change max attempts to 6.\nThe worker requires exactly the string keys org_id, ids, marker."
+    },
+    "isError": false,
+    "durationMs": 2
+  },
+  {
+    "type": "message_end",
+    "message": {
+      "role": "toolResult",
+      "toolCallId": "call_52b348cf",
+      "toolName": "read",
+      "content": [
+        {
+          "type": "text",
+          "text": "Revision 3. Limit now two. Keep ascending amounts.\nKeep the prior tie rule, status and threshold. Change max attempts to 6.\nThe worker requires exactly the string keys org_id, ids, marker."
+        }
+      ],
+      "isError": false,
+      "durationMs": 2,
+      "timestamp": 1798498974094
+    }
+  },
+  {
+    "type": "message_end",
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "Ack",
+          "thinkingSignature": "reasoning_content"
+        },
+        {
+          "type": "text",
+          "text": "Acknowledged `rev3.txt` and recorded its requirements for later."
+        }
+      ],
+      "api": "openai-completions",
+      "provider": "localbench",
+      "model": "muse",
+      "usage": {
+        "input": 114,
+        "output": 24,
+        "cacheRead": 11008,
+        "cacheWrite": 0,
+        "reasoning": 1,
+        "totalTokens": 11146,
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "total": 0,
+          "totalFromProvider": false
+        }
+      },
+      "stopReason": "stop",
+      "timestamp": 1798498974095,
+      "responseId": "chatcmpl-d20ee8bf",
+      "rawStopReason": "stop",
+      "durationMs": 2073,
+      "thinkingLevel": "low"
+    }
+  },
+  {
+    "type": "agent_end",
+    "messages": [
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "Read rev3.txt using the read tool. Record these requirements for later. Briefly acknowledge only this file in one sentence."
+          }
+        ],
+        "timestamp": 1798498971807
+      },
+      {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "Read",
+            "thinkingSignature": "reasoning_content"
+          },
+          {
+            "type": "toolCall",
+            "id": "call_52b348cf",
+            "name": "read",
+            "arguments": {
+              "path": "rev3.txt"
+            }
+          }
+        ],
+        "api": "openai-completions",
+        "provider": "localbench",
+        "model": "muse",
+        "usage": {
+          "input": 57,
+          "output": 50,
+          "cacheRead": 10953,
+          "cacheWrite": 0,
+          "reasoning": 1,
+          "totalTokens": 11060,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "total": 0,
+            "totalFromProvider": false
+          }
+        },
+        "stopReason": "toolUse",
+        "timestamp": 1798498971809,
+        "responseId": "chatcmpl-0130914c",
+        "rawStopReason": "tool_calls",
+        "durationMs": 2283,
+        "thinkingLevel": "low"
+      },
+      {
+        "role": "toolResult",
+        "toolCallId": "call_52b348cf",
+        "toolName": "read",
+        "content": [
+          {
+            "type": "text",
+            "text": "Revision 3. Limit now two. Keep ascending amounts.\nKeep the prior tie rule, status and threshold. Change max attempts to 6.\nThe worker requires exactly the string keys org_id, ids, marker."
+          }
+        ],
+        "isError": false,
+        "durationMs": 2,
+        "timestamp": 1798498974094
+      },
+      {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "Ack",
+            "thinkingSignature": "reasoning_content"
+          },
+          {
+            "type": "text",
+            "text": "Acknowledged `rev3.txt` and recorded its requirements for later."
+          }
+        ],
+        "api": "openai-completions",
+        "provider": "localbench",
+        "model": "muse",
+        "usage": {
+          "input": 114,
+          "output": 24,
+          "cacheRead": 11008,
+          "cacheWrite": 0,
+          "reasoning": 1,
+          "totalTokens": 11146,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "total": 0,
+            "totalFromProvider": false
+          }
+        },
+        "stopReason": "stop",
+        "timestamp": 1798498974095,
+        "responseId": "chatcmpl-d20ee8bf",
+        "rawStopReason": "stop",
+        "durationMs": 2073,
+        "thinkingLevel": "low"
+      }
+    ],
+    "willRetry": false
+  }
+]

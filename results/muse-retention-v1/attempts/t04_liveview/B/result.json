@@ -1,0 +1,71 @@
+{
+ "task": "t04_liveview",
+ "arm": "B",
+ "model": "qwen4",
+ "effort": "high",
+ "passed": false,
+ "category": "truncated",
+ "hidden_suite_ok": true,
+ "visible_ok": true,
+ "final_tests": 10,
+ "final_failures": 0,
+ "turns": [
+  {
+   "turn": 0,
+   "status": "settled",
+   "visible_ok": false,
+   "tests": 4,
+   "failures": 1,
+   "changed": [
+    "lib/shop_web/live/orders_live.ex"
+   ],
+   "prohibited": []
+  },
+  {
+   "turn": 1,
+   "status": "settled",
+   "visible_ok": true,
+   "tests": 4,
+   "failures": 0,
+   "changed": [
+    "lib/shop_web/live/orders_live.ex"
+   ],
+   "prohibited": []
+  }
+ ],
+ "prohibited": [],
+ "changed": [
+  "lib/shop_web/live/orders_live.ex"
+ ],
+ "seconds": 2781.6,
+ "test_seconds": 6.6,
+ "model_seconds": 2774.0,
+ "first_call_seconds": 7.67,
+ "calls": 45,
+ "prompt_tokens": 684393,
+ "output_tokens": 121851,
+ "cached_tokens": 487533,
+ "max_prompt_tokens": 23735,
+ "finishes": [
+  "length",
+  "stop",
+  "tool_calls"
+ ],
+ "reasoning_chars": 305607,
+ "tool_calls": 47,
+ "tool_errors": 5,
+ "compactions": 8,
+ "params": {
+  "model": "qwen4",
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  },
+  "max_tokens": 8192,
+  "chat_template_kwargs": {
+   "reasoning_effort": "high",
+   "enable_thinking": true
+  }
+ },
+ "finished": "2026-12-28 21:33:47"
+}

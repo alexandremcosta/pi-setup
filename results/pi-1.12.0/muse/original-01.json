@@ -1,0 +1,101 @@
+{
+  "payload": {
+    "model": "muse",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code.\n\n<tools>\n- read: Read file contents\n\nAdditional tools may be available.\n</tools>\n\n<rules>\n- Use read to examine files instead of cat or sed.\n- Be concise in your responses\n- Show file paths clearly when working with files\n</rules>\n\n<docs>\nPi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):\n- Main documentation: /opt/homebrew/lib/node_modules/@earendil-works/pi-coding-agent/README.md\n- Additional docs: /opt/homebrew/lib/node_modules/@earendil-works/pi-coding-agent/docs\n- Examples: /opt/homebrew/lib/node_modules/@earendil-works/pi-coding-agent/examples (extensions, custom tools, SDK)\n- When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory\n- When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n- Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.\n</docs>\n\n<model>\nYou are powered by the model muse (provider: localbench).\n</model>\n\n<cwd>\n/private/var/folders/5d/trt4zz6155q49zcytmbzb2880000gp/T/tmpb1oyugtq/fixture\n</cwd>"
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "Read report.txt using the read tool. Summarize the initial constraints."
+          }
+        ]
+      },
+      {
+        "role": "assistant",
+        "content": null,
+        "reasoning_content": "Read report.txt",
+        "tool_calls": [
+          {
+            "id": "call_c32c32f7",
+            "type": "function",
+            "function": {
+              "name": "read",
+              "arguments": "{\"path\":\"report.txt\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "content": "LiveView export review. Preserve the tenant scope and audit marker walnut-38.\nInitial request: show at most 25 recent orders, enqueue exports on reports_old.\nlib/shop_web/live/report_live.ex (current, buggy)\ndef handle_event(\"export\", _, socket) do\n  ids = Orders.recent(socket.assigns.user.id, 25)\n  %{\"ids\" => ids} |> ReportJob.new() |> Oban.insert()\n  {:noreply, socket}\nend\nThe LiveView has assigns org_id=7 and user.id=2. Only this file should change.\n",
+        "tool_call_id": "call_c32c32f7"
+      }
+    ],
+    "stream": true,
+    "stream_options": {
+      "include_usage": true
+    },
+    "max_tokens": 4096,
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "read",
+          "description": "Read the contents of a file. Supports text files and images (jpg, png, gif, webp, bmp). Images are sent as attachments. For text files, output is truncated to 2000 lines or 50KB (whichever is hit first). Use offset/limit for large files. When you need the full file, continue with offset until complete.",
+          "parameters": {
+            "type": "object",
+            "required": [
+              "path"
+            ],
+            "properties": {
+              "path": {
+                "type": "string",
+                "description": "Path to the file to read (relative or absolute)"
+              },
+              "offset": {
+                "type": "number",
+                "description": "Line number to start reading from (1-indexed)"
+              },
+              "limit": {
+                "type": "number",
+                "description": "Maximum number of lines to read"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "chat_template_kwargs": {
+      "reasoning_effort": "low"
+    }
+  },
+  "stage": "original",
+  "status": 200,
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 1402,
+    "completion_tokens": 136,
+    "total_tokens": 1538,
+    "input_tokens": 1402,
+    "output_tokens": 136,
+    "prompt_tokens_details": {
+      "cached_tokens": 1209
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 5
+    },
+    "time_to_first_token": 0.78,
+    "time_to_first_visible_token": 1.1,
+    "total_time": 3.74,
+    "prompt_eval_duration": 0.78,
+    "generation_duration": 2.96,
+    "prompt_tokens_per_second": 248.71,
+    "generation_tokens_per_second": 45.9
+  },
+  "seconds": 3.7498274170793593
+}

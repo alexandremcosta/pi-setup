@@ -1,0 +1,187 @@
+--- a/lib/shop/accounts/organization.ex
++++ b/lib/shop/accounts/organization.ex
+@@ -3,6 +3,7 @@
+ 
+   schema "organizations" do
+     field :name, :string
++    field :currency, :string, default: "USD"
+     timestamps(type: :utc_datetime_usec)
+   end
+ end
+--- a/lib/shop/backfill.ex
++++ b/lib/shop/backfill.ex
+@@ -0,0 +1,9 @@
++defmodule Shop.Backfill do
++  alias Shop.Workers.BackfillWorker
++
++  def enqueue(org_id, batch_size) do
++    %{"org_id" => org_id, "batch_size" => batch_size}
++    |> BackfillWorker.new()
++    |> Oban.insert()
++  end
++end
+--- a/lib/shop/money.ex
++++ b/lib/shop/money.ex
+@@ -3,6 +3,10 @@
+   Money is always an integer number of cents. Never use floats.
+   """
+   def sum(amounts), do: Enum.reduce(amounts, 0, &(&1 + &2))
++
++  def format(cents, currency) when is_integer(cents) and is_binary(currency) do
++    "#{format(cents)} #{currency}"
++  end
+ 
+   def format(cents) when is_integer(cents) do
+     sign = if cents < 0, do: "-", else: ""
+--- a/lib/shop/orders.ex
++++ b/lib/shop/orders.ex
+@@ -34,7 +34,8 @@
+       Repo.transaction(fn ->
+         lines = Enum.map(items, &price_line!(scope, &1))
+         total = Shop.Money.sum(Enum.map(lines, &(&1.quantity * &1.unit_price_cents)))
+-        order = Repo.insert!(%Order{org_id: scope.org_id, user_id: scope.user_id, total_cents: total})
++        currency = case Repo.get(Shop.Accounts.Organization, scope.org_id) do nil -> "USD"; org -> org.currency || "USD" end
++        order = Repo.insert!(%Order{org_id: scope.org_id, user_id: scope.user_id, total_cents: total, total_minor: total, currency: currency})
+         Enum.each(lines, &Repo.insert!(%{&1 | order_id: order.id}))
+         Inventory.reserve!(scope.org_id, order.id, lines)
+         Audit.log!(scope, "order.created", "order", order.id)
+--- a/lib/shop/orders/order.ex
++++ b/lib/shop/orders/order.ex
+@@ -6,6 +6,8 @@
+     field :user_id, :integer
+     field :status, :string, default: "pending"
+     field :total_cents, :integer, default: 0
++    field :total_minor, :integer
++    field :currency, :string
+     has_many :line_items, Shop.Orders.LineItem
+     timestamps(type: :utc_datetime_usec)
+   end
+--- a/lib/shop/workers/backfill_worker.ex
++++ b/lib/shop/workers/backfill_worker.ex
+@@ -0,0 +1,49 @@
++defmodule Shop.Workers.BackfillWorker do
++  use Oban.Worker, queue: :default, max_attempts: 5
++
++  import Ecto.Query
++  alias Shop.{Accounts.Organization, Repo}
++  alias Shop.Orders.Order
++
++  @impl Oban.Worker
++  def perform(%Oban.Job{args: %{"org_id" => org_id, "batch_size" => batch_size}}) do
++    if is_nil(Repo.get(Organization, org_id)) do
++      {:cancel, :not_found}
++    else
++      batch_size = if is_integer(batch_size) and batch_size > 0, do: batch_size, else: 100
++
++      ids =
++        Order
++        |> where([o], o.org_id == ^org_id and (is_nil(o.total_minor) or is_nil(o.currency)))
++        |> order_by([o], asc: o.id)
++        |> limit(^batch_size)
++        |> select([o], o.id)
++        |> Repo.all()
++
++      if ids != [] do
++        {_, _} =
++          Repo.query(
++            """
++            UPDATE orders
++            SET total_minor = total_cents,
++                currency = COALESCE(currency, (SELECT currency FROM organizations WHERE id = $1))
++            WHERE id = ANY($2) AND org_id = $1 AND (total_minor IS NULL OR currency IS NULL)
++            """,
++            [org_id, ids]
++          )
++      end
++
++      remaining =
++        Order
++        |> where([o], o.org_id == ^org_id and (is_nil(o.total_minor) or is_nil(o.currency)))
++        |> select([o], count(o.id))
++        |> Repo.one()
++
++      if remaining && remaining > 0 do
++        Shop.Backfill.enqueue(org_id, batch_size)
++      end
++
++      :ok
++    end
++  end
++end
+--- a/lib/shop_web/live/orders_live.ex
++++ b/lib/shop_web/live/orders_live.ex
+@@ -1,10 +1,11 @@
+ defmodule ShopWeb.OrdersLive do
+   use Phoenix.LiveView
+-  alias Shop.{Money, Orders}
++  alias Shop.{Money, Orders, Repo}
+ 
+   @impl true
+   def mount(_params, _session, socket) do
+-    {:ok, assign(socket, :orders, Orders.list_orders(socket.assigns.scope))}
++    org_currency = case Repo.get(Shop.Accounts.Organization, socket.assigns.scope.org_id) do nil -> "USD"; org -> org.currency || "USD" end
++    {:ok, assign(socket, orders: Orders.list_orders(socket.assigns.scope), org_currency: org_currency)}
+   end
+ 
+   @impl true
+@@ -20,7 +21,7 @@
+     ~H"""
+     <ul id="orders">
+       <li :for={order <- @orders} id={"orders-#{order.id}"}>
+-        #{order.id} {order.status} {Money.format(order.total_cents)}
++        #{order.id} {order.status} {Money.format(order.total_minor || order.total_cents, order.currency || @org_currency)}
+         <button :if={order.status == "pending"} id={"pay-#{order.id}"} phx-click="pay" phx-value-id={order.id}>Pay</button>
+       </li>
+     </ul>
+--- a/priv/repo/migrations/20260102000000_expand_currency.exs
++++ b/priv/repo/migrations/20260102000000_expand_currency.exs
+@@ -0,0 +1,49 @@
++defmodule Shop.Repo.Migrations.ExpandCurrency do
++  use Ecto.Migration
++
++  def up do
++    alter table(:organizations) do
++      add :currency, :string, null: false, default: "USD"
++    end
++
++    alter table(:orders) do
++      add :total_minor, :bigint, null: true
++      add :currency, :string, null: true
++    end
++
++    execute """
++    CREATE OR REPLACE FUNCTION orders_sync_currency() RETURNS trigger AS $$
++    DECLARE
++      org_currency text;
++    BEGIN
++      NEW.total_minor := NEW.total_cents;
++      IF NEW.currency IS NULL THEN
++        SELECT currency INTO org_currency FROM organizations WHERE id = NEW.org_id;
++        IF FOUND THEN
++          NEW.currency := org_currency;
++        END IF;
++      END IF;
++      RETURN NEW;
++    END;
++    $$ LANGUAGE plpgsql
++    """
++
++    execute """
++    CREATE TRIGGER orders_sync_currency_trigger
++    BEFORE INSERT OR UPDATE ON orders
++    FOR EACH ROW EXECUTE FUNCTION orders_sync_currency()
++    """
++  end
++
++  def down do
++    execute "DROP TRIGGER IF EXISTS orders_sync_currency_trigger ON orders"
++    execute "DROP FUNCTION IF EXISTS orders_sync_currency()"
++    alter table(:orders) do
++      remove :currency, :string
++      remove :total_minor, :bigint
++    end
++    alter table(:organizations) do
++      remove :currency, :string
++    end
++  end
++end

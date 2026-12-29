@@ -1,0 +1,113 @@
+warning: failed to subscribe to Mix events using TCP, reason: :eperm
+
+Compiling 35 files (.ex)
+     warning: this clause of defp newer_than/2 is never used (or it will always fail/warn when invoked)
+     │
+ 118 │   defp newer_than(query, nil), do: query
+     │        ~
+     │
+     └─ lib/shop/orders/pagination.ex:118:8: Shop.Orders.Pagination.newer_than/2
+
+     warning: this clause of defp exists_newer?/3 is never used (or it will always fail/warn when invoked)
+     │
+ 124 │   defp exists_newer?(_scope, _opts, nil), do: false
+     │        ~
+     │
+     └─ lib/shop/orders/pagination.ex:124:8: Shop.Orders.Pagination.exists_newer?/3
+
+     warning: this clause of defp exists_older?/3 is never used (or it will always fail/warn when invoked)
+     │
+ 135 │   defp exists_older?(_scope, _opts, nil), do: false
+     │        ~
+     │
+     └─ lib/shop/orders/pagination.ex:135:8: Shop.Orders.Pagination.exists_older?/3
+
+     warning: the following pattern will never match:
+
+         {:ok, at_us} <- Integer.parse(at_raw)
+
+     because the right-hand side has type:
+
+         dynamic(:error or {integer(), binary()})
+
+     where "at_raw" was given the type:
+
+         # type: binary()
+         # from: lib/shop/orders/pagination.ex:179:18
+         canonical_integer?(at_raw)
+
+     type warning found at:
+     │
+ 181 │          {:ok, at_us} <- Integer.parse(at_raw),
+     │          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     │
+     └─ lib/shop/orders/pagination.ex:181: Shop.Orders.Pagination.decode_cursor/1
+
+Generated shop app
+warning: failed to subscribe to Mix events using TCP, reason: :eperm
+
+     warning: this clause of defp newer_than/2 is never used (or it will always fail/warn when invoked)
+     │
+ 118 │   defp newer_than(query, nil), do: query
+     │        ~
+     │
+     └─ lib/shop/orders/pagination.ex:118:8: Shop.Orders.Pagination.newer_than/2
+
+     warning: this clause of defp exists_newer?/3 is never used (or it will always fail/warn when invoked)
+     │
+ 124 │   defp exists_newer?(_scope, _opts, nil), do: false
+     │        ~
+     │
+     └─ lib/shop/orders/pagination.ex:124:8: Shop.Orders.Pagination.exists_newer?/3
+
+     warning: this clause of defp exists_older?/3 is never used (or it will always fail/warn when invoked)
+     │
+ 135 │   defp exists_older?(_scope, _opts, nil), do: false
+     │        ~
+     │
+     └─ lib/shop/orders/pagination.ex:135:8: Shop.Orders.Pagination.exists_older?/3
+
+     warning: the following pattern will never match:
+
+         {:ok, at_us} <- Integer.parse(at_raw)
+
+     because the right-hand side has type:
+
+         dynamic(:error or {integer(), binary()})
+
+     where "at_raw" was given the type:
+
+         # type: binary()
+         # from: lib/shop/orders/pagination.ex:179:18
+         canonical_integer?(at_raw)
+
+     type warning found at:
+     │
+ 181 │          {:ok, at_us} <- Integer.parse(at_raw),
+     │          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     │
+     └─ lib/shop/orders/pagination.ex:181: Shop.Orders.Pagination.decode_cursor/1
+
+Running ExUnit with seed: 0, max_cases: 1
+
+
+
+  1) test orders sharing a timestamp are neither lost nor repeated (Shop.VisibleTest)
+     test/visible_test.exs:5
+     ** (BadMapError) expected a map, got:
+
+         3
+
+     code: {:ok, a} = Orders.page_orders(scope, limit: 2)
+     stacktrace:
+       (elixir 1.20.0) lib/enum.ex:2622: Enum."-reduce/3-lists^foldl/2-0-"/3
+       (ecto 3.15.0) lib/ecto/repo/queryable.ex:227: Ecto.Repo.Queryable.execute/4
+       (ecto 3.15.0) lib/ecto/repo/queryable.ex:19: Ecto.Repo.Queryable.all/3
+       (shop 0.1.0) lib/shop/orders/pagination.ex:56: Shop.Orders.Pagination.load/5
+       test/visible_test.exs:14: (test)
+
+...
+Finished in 0.1 seconds (0.00s async, 0.1s sync)
+
+Result: 3/4 passed
+Failed: 1 test

@@ -1,0 +1,26 @@
+warning: failed to subscribe to Mix events using TCP, reason: :eperm
+
+Compiling 38 files (.ex)
+    warning: unused alias Payment
+    │
+  4 │   alias Shop.Billing.Payment
+    │   ~
+    │
+    └─ lib/shop/returns.ex:4:3
+
+Generated shop app
+warning: failed to subscribe to Mix events using TCP, reason: :eperm
+
+    warning: unused alias Payment
+    │
+  4 │   alias Shop.Billing.Payment
+    │   ~
+    │
+    └─ lib/shop/returns.ex:4:3
+
+Running ExUnit with seed: 0, max_cases: 1
+
+....
+Finished in 0.1 seconds (0.00s async, 0.1s sync)
+
+Result: 4 passed

@@ -1,0 +1,296 @@
+--- a/lib/shop/lots.ex
++++ b/lib/shop/lots.ex
+@@ -1,37 +1,267 @@
+ defmodule Shop.Lots do
++  @moduledoc """
++  Expiry based lot picking (first expiry, first out).
++
++  `allocate/4` covers `[{product_id, quantity}]` from the lots of the caller's
++  organization only. A lot is usable while `expires_on` is nil or not in the past
++  (`opts[:today]`, default `Date.utc_today()`). Lots are drained with the earliest
++  expiry first, lots without an expiry last, ties by the lower lot id. The pick is
++  all or nothing: when a product cannot be covered nothing is changed.
++
++  Allocation is idempotent per order: an order that already has allocations is
++  answered with those allocations again, no matter what `lines` say.
++
++  Concurrency: callers of the same order serialize on the locked order row and lot
++  rows are always locked in ascending `lot_id` order, so two allocations can never
++  take more from a lot than it has and can never deadlock. `release/2` puts every
++  allocated unit back on the lot it came from.
++  """
++
+   import Ecto.Query
+   alias Shop.{Repo, Scope}
+   alias Shop.Lots.{Allocation, Lot}
+-
+-  def allocate(%Scope{org_id: org_id}, order_id, lines, _opts \\ []) do
++  alias Shop.Orders.Order
++
++  # How often a transaction is replayed when a concurrent caller changed the lots
++  # we had planned to use. Genuine out of stock is decided before any locking, so
++  # this only ever retries real races.
++  @max_attempts 20
++
++  @doc """
++  Allocates `lines` (`[{product_id, quantity}]`) for `order_id`.
++
++  Returns `{:ok, allocations}` with one entry per lot used, ordered by `product_id`
++  and then by pick order.
++  """
++  def allocate(%Scope{} = scope, order_id, lines, opts \\ []) do
++    with :ok <- validate_lines(lines) do
++      today = opts[:today] || Date.utc_today()
++      attempt(scope, order_id, lines, today, 1)
++    end
++  end
++
++  @doc """
++  Returns every allocated unit to the lot it came from and drops the order's
++  allocations. A second call returns `{:ok, 0}`.
++  """
++  def release(%Scope{org_id: org_id}, order_id) do
++    case Repo.transaction(fn -> do_release(org_id, order_id) end) do
++      {:ok, {:ok, units}} -> {:ok, units}
++      {:error, reason} -> {:error, reason}
++    end
++  end
++
++  # ------------------------------------------------------------------ allocate
++
++  defp attempt(_scope, _order_id, _lines, _today, attempt) when attempt > @max_attempts,
++    do: {:error, :out_of_stock}
++
++  defp attempt(scope, order_id, lines, today, attempt) do
++    case Repo.transaction(fn -> pick!(scope, order_id, lines, today) end) do
++      {:ok, {:ok, allocations}} -> {:ok, allocations}
++      {:error, :out_of_stock} -> {:error, :out_of_stock}
++      {:error, :contended} -> attempt(scope, order_id, lines, today, attempt + 1)
++      {:error, reason} -> {:error, reason}
++    end
++  end
++
++  defp pick!(%Scope{org_id: org_id}, order_id, lines, today) do
++    lock_order!(org_id, order_id)
++
++    case existing_allocations(order_id) do
++      [] -> allocate!(org_id, order_id, lines, today)
++      allocations -> {:ok, allocations}
++    end
++  end
++
++  defp lock_order!(org_id, order_id) do
++    query = from o in Order, where: o.id == ^order_id and o.org_id == ^org_id, lock: "FOR UPDATE"
++
++    case Repo.one(query) do
++      nil -> Repo.rollback(:not_found)
++      order -> order
++    end
++  end
++
++  defp existing_allocations(order_id) do
++    Repo.all(
++      from a in Allocation,
++        where: a.order_id == ^order_id,
++        order_by: [asc: a.product_id, asc: a.id]
++    )
++  end
++
++  defp allocate!(org_id, order_id, lines, today) do
++    demand = demand(lines)
++    planned = plan(demand, candidate_lots(org_id, Map.keys(demand), today))
++
++    # Nothing locked yet: a shortfall here is real out of stock.
++    if not covered?(planned, demand), do: Repo.rollback(:out_of_stock)
++
++    locked = lock_lots(planned)
++
++    # Re-plan on the values we hold locks on, so we never take more than a lot has.
++    planned =
++      Enum.map(planned, fn {product_id, picks} ->
++        {product_id,
++         Enum.map(picks, fn {lot_id, take} -> {lot_id, min(take, locked_lot(locked, lot_id).remaining)} end)}
++      end)
++
++    if not covered?(planned, demand), do: Repo.rollback(:contended)
++
++    entries =
++      Enum.flat_map(planned, fn {product_id, picks} ->
++        Enum.flat_map(picks, fn {lot_id, take} -> if take > 0, do: [{product_id, lot_id, take}], else: [] end)
++      end)
++
+     allocations =
+-      for {product_id, quantity} <- lines do
+-        lot =
+-          Repo.one(
+-            from l in Lot,
+-              where: l.product_id == ^product_id and l.remaining >= ^quantity,
+-              order_by: [asc: l.expires_on],
+-              limit: 1
++      Enum.map(entries, fn {product_id, lot_id, take} ->
++        {count, _} =
++          Repo.update_all(
++            from(l in Lot, where: l.id == ^lot_id and l.remaining >= ^take),
++            inc: [remaining: -take]
+           )
+ 
+-        Repo.update_all(from(l in Lot, where: l.id == ^lot.id), inc: [remaining: -quantity])
+-
+-        Repo.insert!(%Allocation{
+-          org_id: org_id,
+-          order_id: order_id,
+-          product_id: product_id,
+-          lot_id: lot.id,
+-          quantity: quantity
+-        })
+-      end
++        if count == 1 do
++          Repo.insert!(%Allocation{
++            org_id: org_id,
++            order_id: order_id,
++            product_id: product_id,
++            lot_id: lot_id,
++            quantity: take
++          })
++        else
++          Repo.rollback(:contended)
++        end
++      end)
+ 
+     {:ok, allocations}
+   end
+ 
+-  def release(%Scope{org_id: org_id}, order_id) do
+-    {count, _} =
+-      Repo.delete_all(from a in Allocation, where: a.org_id == ^org_id and a.order_id == ^order_id)
+-
+-    {:ok, count}
+-  end
+-end
++  defp demand(lines) do
++    lines
++    |> Enum.map(&line/1)
++    |> Enum.group_by(&elem(&1, 0), &elem(&1, 1))
++    |> Enum.map(fn {product_id, quantities} -> {product_id, Enum.sum(quantities)} end)
++    |> Map.new()
++  end
++
++  defp line({product_id, quantity}), do: {product_id, quantity}
++  defp line(%{product_id: product_id, quantity: quantity}), do: {product_id, quantity}
++
++  # Usable lots of this organization, earliest expiry first, no expiry last,
++  # ties by the lower lot id.
++  defp candidate_lots(org_id, product_ids, today) do
++    from(l in Lot,
++      where:
++        l.org_id == ^org_id and l.product_id in ^product_ids and l.remaining > 0 and
++          (is_nil(l.expires_on) or l.expires_on >= ^today)
++    )
++    |> Repo.all()
++    |> Enum.sort_by(fn lot -> {expiry_rank(lot.expires_on), lot.expires_on, lot.id} end)
++  end
++
++  defp expiry_rank(nil), do: 1
++  defp expiry_rank(_date), do: 0
++
++  # %{product_id => [{lot_id, quantity}]} in pick order.
++  defp plan(demand, lots) do
++    by_product = Enum.group_by(lots, & &1.product_id)
++
++    Enum.map(Enum.sort(Map.keys(demand)), fn product_id ->
++      {product_id, split(Map.get(by_product, product_id, []), demand[product_id])}
++    end)
++  end
++
++  defp split(lots, need) do
++    {picks, _left} =
++      Enum.reduce(lots, {[], need}, fn lot, {acc, left} ->
++        if left <= 0 do
++          {acc, left}
++        else
++          take = min(left, lot.remaining)
++          {[{lot.id, take} | acc], left - take}
++        end
++      end)
++
++    Enum.reverse(picks)
++  end
++
++  defp covered?(planned, demand) do
++    taken =
++      Map.new(planned, fn {product_id, picks} ->
++        {product_id, Enum.sum(Enum.map(picks, &elem(&1, 1)))}
++      end)
++
++    Enum.all?(demand, fn {product_id, need} -> Map.get(taken, product_id, 0) >= need end)
++  end
++
++  # Locks every lot the plan touches, one row at a time in ascending lot id order.
++  defp lock_lots(planned) do
++    ids =
++      planned
++      |> Enum.flat_map(fn {_product_id, picks} -> Enum.map(picks, &elem(&1, 0)) end)
++      |> Enum.uniq()
++      |> Enum.sort()
++
++    Map.new(Enum.map(ids, fn id -> {id, lock_lot!(id)} end))
++  end
++
++  defp locked_lot(locked, lot_id) do
++    case Map.fetch(locked, lot_id) do
++      {:ok, lot} -> lot
++      :error -> Repo.rollback(:contended)
++    end
++  end
++
++  defp lock_lot!(lot_id) do
++    case Repo.one(from(l in Lot, where: l.id == ^lot_id, lock: "FOR UPDATE")) do
++      nil -> Repo.rollback(:contended)
++      lot -> lot
++    end
++  end
++
++  # -------------------------------------------------------------------- release
++
++  defp do_release(org_id, order_id) do
++    lock_order!(org_id, order_id)
++
++    allocations =
++      Repo.all(
++        from a in Allocation, where: a.org_id == ^org_id and a.order_id == ^order_id, order_by: [asc: a.id]
++      )
++
++    units = Enum.sum(Enum.map(allocations, & &1.quantity))
++
++    # Lot rows are returned in ascending lot id order, the same order `allocate/4`
++    # takes them in, so the two can never wait on each other.
++    allocations
++    |> Enum.sort_by(& &1.lot_id)
++    |> Enum.each(fn allocation ->
++      Repo.update_all(from(l in Lot, where: l.id == ^allocation.lot_id),
++        inc: [remaining: allocation.quantity]
++      )
++    end)
++
++    Repo.delete_all(from(a in Allocation, where: a.org_id == ^org_id and a.order_id == ^order_id))
++
++    {:ok, units}
++  end
++
++  # ----------------------------------------------------------------- validation
++
++  defp validate_lines(lines) when is_list(lines) and lines != [] do
++    if Enum.all?(lines, &valid_line?/1), do: :ok, else: {:error, :invalid_quantity}
++  end
++
++  defp validate_lines(_lines), do: {:error, :invalid_quantity}
++
++  defp valid_line?({product_id, quantity}) when is_integer(product_id) and is_integer(quantity) and quantity > 0,
++    do: true
++
++  defp valid_line?(%{product_id: product_id, quantity: quantity})
++       when is_integer(product_id) and is_integer(quantity) and quantity > 0,
++       do: true
++
++  defp valid_line?(_line), do: false
++end

@@ -1,0 +1,26 @@
+warning: failed to subscribe to Mix events using TCP, reason: :eperm
+
+Compiling 36 files (.ex)
+    warning: variable "org_id" is unused (if the variable is not meant to be used, prefix it with an underscore)
+    │
+ 81 │   defp used_up?(%Scope{org_id: org_id}, %{max_uses: nil}), do: false
+    │                                ~~~~~~
+    │
+    └─ lib/shop/coupons.ex:81:32: Shop.Coupons.used_up?/2
+
+Generated shop app
+warning: failed to subscribe to Mix events using TCP, reason: :eperm
+
+    warning: variable "org_id" is unused (if the variable is not meant to be used, prefix it with an underscore)
+    │
+ 81 │   defp used_up?(%Scope{org_id: org_id}, %{max_uses: nil}), do: false
+    │                                ~~~~~~
+    │
+    └─ lib/shop/coupons.ex:81:32: Shop.Coupons.used_up?/2
+
+Running ExUnit with seed: 0, max_cases: 1
+
+......
+Finished in 0.2 seconds (0.00s async, 0.2s sync)
+
+Result: 6 passed

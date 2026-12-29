@@ -1,0 +1,1 @@
+Product input needs cleaning in `Shop.Catalog.Product.changeset/2`: trim surrounding whitespace from `sku` and `name`, store `sku` in upper case, and reject names longer than 120 characters. A sku or name that is only whitespace is invalid.

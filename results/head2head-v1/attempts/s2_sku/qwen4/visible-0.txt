@@ -1,0 +1,71 @@
+warning: failed to subscribe to Mix events using TCP, reason: :eperm
+
+Compiling 34 files (.ex)
+Generated shop app
+warning: failed to subscribe to Mix events using TCP, reason: :eperm
+
+Running ExUnit with seed: 0, max_cases: 1
+
+
+
+  1) test normalizes the sku (Shop.VisibleTest)
+     test/visible_test.exs:4
+     ** (BadArityError) #Function<3.95911200/1 in Shop.Catalog.Product.validate_present/2> with arity 1 called with 2 arguments (:sku, "AB-1")
+     code: {:ok, product} = Shop.Catalog.create_product(scope(), %{sku: " ab-1 ", name: "Pen", price_cents: 1})
+     stacktrace:
+       (ecto 3.15.0) lib/ecto/changeset.ex:2521: Ecto.Changeset.validate_change/3
+       (elixir 1.20.0) lib/enum.ex:2622: Enum."-reduce/3-lists^foldl/2-0-"/3
+       (shop 0.1.0) lib/shop/catalog/product.ex:17: Shop.Catalog.Product.changeset/2
+       (shop 0.1.0) lib/shop/catalog.ex:29: Shop.Catalog.create_product/2
+       test/visible_test.exs:5: (test)
+
+
+
+  2) test create, pay and ship an order (Shop.RegressionTest)
+     test/regression_test.exs:5
+     ** (BadArityError) #Function<3.95911200/1 in Shop.Catalog.Product.validate_present/2> with arity 1 called with 2 arguments (:sku, "SKU-2818")
+     code: product = stocked_product(scope, 5)
+     stacktrace:
+       (ecto 3.15.0) lib/ecto/changeset.ex:2521: Ecto.Changeset.validate_change/3
+       (elixir 1.20.0) lib/enum.ex:2622: Enum."-reduce/3-lists^foldl/2-0-"/3
+       (shop 0.1.0) lib/shop/catalog/product.ex:17: Shop.Catalog.Product.changeset/2
+       (shop 0.1.0) lib/shop/catalog.ex:29: Shop.Catalog.create_product/2
+       (shop 0.1.0) test/support/fixtures.ex:16: Shop.Fixtures.product/2
+       (shop 0.1.0) test/support/fixtures.ex:22: Shop.Fixtures.stocked_product/3
+       test/regression_test.exs:7: (test)
+
+
+
+  3) test rejects insufficient stock without side effects (Shop.RegressionTest)
+     test/regression_test.exs:16
+     ** (BadArityError) #Function<3.95911200/1 in Shop.Catalog.Product.validate_present/2> with arity 1 called with 2 arguments (:sku, "SKU-2882")
+     code: product = stocked_product(scope, 1)
+     stacktrace:
+       (ecto 3.15.0) lib/ecto/changeset.ex:2521: Ecto.Changeset.validate_change/3
+       (elixir 1.20.0) lib/enum.ex:2622: Enum."-reduce/3-lists^foldl/2-0-"/3
+       (shop 0.1.0) lib/shop/catalog/product.ex:17: Shop.Catalog.Product.changeset/2
+       (shop 0.1.0) lib/shop/catalog.ex:29: Shop.Catalog.create_product/2
+       (shop 0.1.0) test/support/fixtures.ex:16: Shop.Fixtures.product/2
+       (shop 0.1.0) test/support/fixtures.ex:22: Shop.Fixtures.stocked_product/3
+       test/regression_test.exs:18: (test)
+
+
+
+  4) test another organization cannot see an order (Shop.RegressionTest)
+     test/regression_test.exs:23
+     ** (BadArityError) #Function<3.95911200/1 in Shop.Catalog.Product.validate_present/2> with arity 1 called with 2 arguments (:sku, "SKU-2946")
+     code: product = stocked_product(scope)
+     stacktrace:
+       (ecto 3.15.0) lib/ecto/changeset.ex:2521: Ecto.Changeset.validate_change/3
+       (elixir 1.20.0) lib/enum.ex:2622: Enum."-reduce/3-lists^foldl/2-0-"/3
+       (shop 0.1.0) lib/shop/catalog/product.ex:17: Shop.Catalog.Product.changeset/2
+       (shop 0.1.0) lib/shop/catalog.ex:29: Shop.Catalog.create_product/2
+       (shop 0.1.0) test/support/fixtures.ex:16: Shop.Fixtures.product/2
+       (shop 0.1.0) test/support/fixtures.ex:22: Shop.Fixtures.stocked_product/3
+       test/regression_test.exs:25: (test)
+
+
+Finished in 0.09 seconds (0.00s async, 0.09s sync)
+
+Result: 0/4 passed
+Failed: 4 tests

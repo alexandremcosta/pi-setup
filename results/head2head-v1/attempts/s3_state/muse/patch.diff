@@ -1,0 +1,9 @@
+--- a/lib/shop/orders/state.ex
++++ b/lib/shop/orders/state.ex
+@@ -10,4 +10,6 @@
+ 
+   def statuses, do: ~w(pending paid shipped cancelled)
+   def allowed?(from, to), do: to in Map.get(@transitions, from, [])
++  def next(status), do: Map.get(@transitions, status, [])
++  def terminal?(status), do: status in statuses() and next(status) == []
+ end

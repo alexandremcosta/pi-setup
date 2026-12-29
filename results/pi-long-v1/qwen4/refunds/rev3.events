@@ -1,0 +1,264 @@
+[
+  {
+    "type": "response",
+    "command": "prompt",
+    "success": true,
+    "data": {
+      "disposition": "started"
+    }
+  },
+  {
+    "type": "message_end",
+    "message": {
+      "role": "user",
+      "content": [
+        {
+          "type": "text",
+          "text": "Read rev3.txt using the read tool. Record these requirements for later. Briefly acknowledge only this file in one sentence."
+        }
+      ],
+      "timestamp": 1798498770520
+    }
+  },
+  {
+    "type": "message_end",
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "The user is asking me to read rev3.txt.",
+          "thinkingSignature": "reasoning_content"
+        },
+        {
+          "type": "toolCall",
+          "id": "call_bbe4c70c",
+          "name": "read",
+          "arguments": {
+            "path": "rev3.txt"
+          }
+        }
+      ],
+      "api": "openai-completions",
+      "provider": "localbench",
+      "model": "qwen4",
+      "usage": {
+        "input": 70,
+        "output": 37,
+        "cacheRead": 17490,
+        "cacheWrite": 0,
+        "reasoning": 11,
+        "totalTokens": 17597,
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "total": 0,
+          "totalFromProvider": false
+        }
+      },
+      "stopReason": "toolUse",
+      "timestamp": 1798498770522,
+      "responseId": "chatcmpl-4e753e69",
+      "rawStopReason": "tool_calls",
+      "durationMs": 1464,
+      "thinkingLevel": "high"
+    }
+  },
+  {
+    "type": "tool_execution_start",
+    "toolCallId": "call_bbe4c70c",
+    "toolName": "read",
+    "args": {
+      "path": "rev3.txt"
+    }
+  },
+  {
+    "type": "tool_execution_end",
+    "toolCallId": "call_bbe4c70c",
+    "toolName": "read",
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Revision 3. Limit now two. Use descending amounts.\nKeep the prior tie rule, status and threshold. Change max attempts to 3.\nThe worker requires exactly the string keys org_id, ids, marker."
+        }
+      ],
+      "structuredContent": "Revision 3. Limit now two. Use descending amounts.\nKeep the prior tie rule, status and threshold. Change max attempts to 3.\nThe worker requires exactly the string keys org_id, ids, marker."
+    },
+    "isError": false,
+    "durationMs": 2
+  },
+  {
+    "type": "message_end",
+    "message": {
+      "role": "toolResult",
+      "toolCallId": "call_bbe4c70c",
+      "toolName": "read",
+      "content": [
+        {
+          "type": "text",
+          "text": "Revision 3. Limit now two. Use descending amounts.\nKeep the prior tie rule, status and threshold. Change max attempts to 3.\nThe worker requires exactly the string keys org_id, ids, marker."
+        }
+      ],
+      "isError": false,
+      "durationMs": 2,
+      "timestamp": 1798498771990
+    }
+  },
+  {
+    "type": "message_end",
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "I've read rev3.txt. I'll briefly confirm.",
+          "thinkingSignature": "reasoning_content"
+        },
+        {
+          "type": "text",
+          "text": "I've read rev3.txt and recorded its requirements for later."
+        }
+      ],
+      "api": "openai-completions",
+      "provider": "localbench",
+      "model": "qwen4",
+      "usage": {
+        "input": 98,
+        "output": 26,
+        "cacheRead": 17556,
+        "cacheWrite": 0,
+        "reasoning": 12,
+        "totalTokens": 17680,
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "total": 0,
+          "totalFromProvider": false
+        }
+      },
+      "stopReason": "stop",
+      "timestamp": 1798498771992,
+      "responseId": "chatcmpl-daa731b0",
+      "rawStopReason": "stop",
+      "durationMs": 1191,
+      "thinkingLevel": "high"
+    }
+  },
+  {
+    "type": "agent_end",
+    "messages": [
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "Read rev3.txt using the read tool. Record these requirements for later. Briefly acknowledge only this file in one sentence."
+          }
+        ],
+        "timestamp": 1798498770520
+      },
+      {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "The user is asking me to read rev3.txt.",
+            "thinkingSignature": "reasoning_content"
+          },
+          {
+            "type": "toolCall",
+            "id": "call_bbe4c70c",
+            "name": "read",
+            "arguments": {
+              "path": "rev3.txt"
+            }
+          }
+        ],
+        "api": "openai-completions",
+        "provider": "localbench",
+        "model": "qwen4",
+        "usage": {
+          "input": 70,
+          "output": 37,
+          "cacheRead": 17490,
+          "cacheWrite": 0,
+          "reasoning": 11,
+          "totalTokens": 17597,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "total": 0,
+            "totalFromProvider": false
+          }
+        },
+        "stopReason": "toolUse",
+        "timestamp": 1798498770522,
+        "responseId": "chatcmpl-4e753e69",
+        "rawStopReason": "tool_calls",
+        "durationMs": 1464,
+        "thinkingLevel": "high"
+      },
+      {
+        "role": "toolResult",
+        "toolCallId": "call_bbe4c70c",
+        "toolName": "read",
+        "content": [
+          {
+            "type": "text",
+            "text": "Revision 3. Limit now two. Use descending amounts.\nKeep the prior tie rule, status and threshold. Change max attempts to 3.\nThe worker requires exactly the string keys org_id, ids, marker."
+          }
+        ],
+        "isError": false,
+        "durationMs": 2,
+        "timestamp": 1798498771990
+      },
+      {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "I've read rev3.txt. I'll briefly confirm.",
+            "thinkingSignature": "reasoning_content"
+          },
+          {
+            "type": "text",
+            "text": "I've read rev3.txt and recorded its requirements for later."
+          }
+        ],
+        "api": "openai-completions",
+        "provider": "localbench",
+        "model": "qwen4",
+        "usage": {
+          "input": 98,
+          "output": 26,
+          "cacheRead": 17556,
+          "cacheWrite": 0,
+          "reasoning": 12,
+          "totalTokens": 17680,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "total": 0,
+            "totalFromProvider": false
+          }
+        },
+        "stopReason": "stop",
+        "timestamp": 1798498771992,
+        "responseId": "chatcmpl-daa731b0",
+        "rawStopReason": "stop",
+        "durationMs": 1191,
+        "thinkingLevel": "high"
+      }
+    ],
+    "willRetry": false
+  }
+]

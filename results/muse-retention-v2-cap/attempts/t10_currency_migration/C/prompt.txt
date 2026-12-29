@@ -1,0 +1,56 @@
+Organizations can now trade in other currencies. Prepare the first (expand) step of a zero-downtime change from `orders.total_cents` to `orders.total_minor` + `orders.currency`.
+
+Requirements
+- New migration(s): `organizations.currency` (string, not null, default "USD"), `orders.total_minor` (bigint, nullable) and `orders.currency` (string, nullable). Do not remove or rename `total_cents`; do not edit existing migrations. The migration must not rewrite existing order rows.
+- While the old release is still running it inserts and updates orders with plain SQL that only knows `total_cents`. Every such write must leave `total_minor` equal to `total_cents` and `currency` equal to the order's organization's currency. An order's currency, once set, never changes.
+- The new code writes all of these correctly too, and `total_cents` stays in step for the old release.
+- Existing rows are filled in by `Shop.Workers.BackfillWorker`, started with `Shop.Backfill.enqueue(org_id, batch_size)`. Each job handles at most `batch_size` of that organization's unfilled orders and enqueues the next job while unfilled orders remain. It is safe to run any job twice, a job can be interrupted and resumed, filled rows are not changed again, and `updated_at` of orders is not changed.
+- The orders page shows each total with its currency, for example `12.50 EUR`, also for rows not yet backfilled.
+- Follow the project's job conventions.
+
+You are working in an Elixir project (Phoenix LiveView, Ecto, PostgreSQL, Oban). Your tools are read, edit and write; you cannot run commands. The tests are run for you after you finish, and you get the output if they fail. Do not modify anything under test/ or config/, or mix.exs. Make the change in lib/ and, if needed, priv/.
+
+Project files:
+config/config.exs
+lib/shop/accounts/organization.ex
+lib/shop/accounts/user.ex
+lib/shop/application.ex
+lib/shop/audit.ex
+lib/shop/audit/entry.ex
+lib/shop/billing.ex
+lib/shop/billing/ledger.ex
+lib/shop/billing/ledger_entry.ex
+lib/shop/billing/payment.ex
+lib/shop/catalog.ex
+lib/shop/catalog/product.ex
+lib/shop/events.ex
+lib/shop/inventory.ex
+lib/shop/inventory/movement.ex
+lib/shop/inventory/stock_item.ex
+lib/shop/money.ex
+lib/shop/notifications.ex
+lib/shop/notifications/notification.ex
+lib/shop/orders.ex
+lib/shop/orders/line_item.ex
+lib/shop/orders/order.ex
+lib/shop/orders/state.ex
+lib/shop/repo.ex
+lib/shop/reports.ex
+lib/shop/scope.ex
+lib/shop/workers/notify_worker.ex
+lib/shop_web/auth.ex
+lib/shop_web/endpoint.ex
+lib/shop_web/live/catalog_live.ex
+lib/shop_web/live/orders_live.ex
+lib/shop_web/router.ex
+mix.exs
+mix.lock
+priv/repo/migrations/20260101000000_init.exs
+test/regression_test.exs
+test/support/conn_case.ex
+test/support/data_case.ex
+test/support/fixtures.ex
+test/test_helper.exs
+test/visible_test.exs
+
+Before editing anything, read the modules this change depends on, follow their callers, and list the invariants and project conventions your change must preserve. Then implement.

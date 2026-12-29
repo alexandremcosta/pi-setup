@@ -1,0 +1,173 @@
+--- a/lib/shop/pricing.ex
++++ b/lib/shop/pricing.ex
+@@ -1,18 +1,157 @@
+ defmodule Shop.Pricing do
+-  def invoice(lines, discount_cents, tax_bp) do
+-    gross_total = Enum.sum(Enum.map(lines, &(&1.quantity * &1.unit_price_cents)))
++  @moduledoc """
++  Invoice pricing and partial refunds.
+ 
+-    rows =
+-      Enum.map(lines, fn line ->
+-        gross = line.quantity * line.unit_price_cents
+-        discount = round(discount_cents * gross / gross_total)
+-        net = gross - discount
+-        tax = round(net * tax_bp / 10_000)
+-        %{id: line.id, quantity: line.quantity, gross: gross, discount: discount, net: net, tax: tax, total: net + tax}
+-      end)
++  Every amount is an integer number of cents and every computation is done with
++  integer arithmetic only (no floats), so results stay exact for amounts up to
++  10^15 and beyond.
+ 
+-    {:ok, rows}
++  Discount and tax are both split across lines with the largest remainder
++  method: each line first gets the floor of its exact share and the leftover
++  cents are handed out one at a time to the lines with the largest fractional
++  remainders, ties going to the lower id. Both splits therefore sum exactly to
++  the amount being split.
++  """
++
++  @basis_points 10_000
++
++  @doc """
++  Builds one row per line, in the order of `lines`.
++
++  `tax_bp` is the tax rate in basis points (825 = 8.25%).
++  """
++  def invoice(lines, discount_cents, tax_bp)
++      when is_list(lines) and is_integer(discount_cents) and is_integer(tax_bp) and tax_bp >= 0 do
++    gross_total = lines |> Enum.map(&gross_of/1) |> sum()
++
++    cond do
++      discount_cents < 0 or discount_cents > gross_total ->
++        {:error, :invalid_discount}
++
++      true ->
++        ids = Enum.map(lines, & &1.id)
++        grosses = Enum.map(lines, &gross_of/1)
++        discounts = allocate(discount_cents, grosses, ids)
++
++        rows =
++          Enum.zip(lines, discounts)
++          |> Enum.map(fn {line, discount} ->
++            gross = gross_of(line)
++
++            %{
++              id: line.id,
++              quantity: line.quantity,
++              gross: gross,
++              discount: discount,
++              net: gross - discount,
++              tax: 0,
++              total: gross - discount
++            }
++          end)
++
++        net_total = rows |> Enum.map(& &1.net) |> sum()
++        tax_total = round_half_up(net_total * tax_bp, @basis_points)
++        nets = Enum.map(rows, & &1.net)
++        taxes = allocate(tax_total, nets, ids)
++
++        rows =
++          rows
++          |> Enum.zip(taxes)
++          |> Enum.map(fn {row, tax} -> %{row | tax: tax, total: row.net + tax} end)
++
++        {:ok, rows}
++    end
+   end
+ 
+-  def refund(row, _already, quantity), do: {:ok, round(row.total / row.quantity) * quantity}
+-end
++  @doc """
++  Refunds `quantity` more units of an invoice row.
++
++  After any sequence of refunds covering `k` units in total, the refunded sum is
++  exactly `floor(row.total * k / row.quantity)`, so the last refund picks up the
++  rounding remainder.
++  """
++  def refund(row, already_refunded_quantity, quantity) do
++    with {:ok, total} <- fetch(row, :total),
++         {:ok, row_quantity} <- fetch(row, :quantity) do
++      cond do
++        not is_integer(already_refunded_quantity) or already_refunded_quantity < 0 ->
++          {:error, :invalid_quantity}
++
++        not is_integer(quantity) or quantity < 1 ->
++          {:error, :invalid_quantity}
++
++        already_refunded_quantity + quantity > row_quantity ->
++          {:error, :invalid_quantity}
++
++        true ->
++          {:ok,
++           cumulative(total, row_quantity, already_refunded_quantity + quantity) -
++             cumulative(total, row_quantity, already_refunded_quantity)}
++      end
++    end
++  end
++
++  defp gross_of(%{quantity: quantity, unit_price_cents: unit_price_cents})
++       when is_integer(quantity) and is_integer(unit_price_cents),
++       do: quantity * unit_price_cents
++
++  @doc false
++  def cumulative(total, quantity, units) when units >= 0 and quantity > 0,
++    do: div(total * units, quantity)
++
++  def cumulative(_total, _quantity, _units), do: 0
++
++  # Largest remainder allocation of `total` over `bases`, returning one share per
++  # basis in the same order. Ties on the fractional remainder go to the lower id.
++  defp allocate(total, bases, ids) when total >= 0 do
++    basis_total = sum(bases)
++
++    if basis_total == 0 do
++      # Every basis amount is zero: every share is zero.
++      Enum.map(bases, fn _ -> 0 end)
++    else
++      parts =
++        Enum.zip(bases, ids)
++        |> Enum.map(fn {base, id} ->
++          share = div(total * base, basis_total)
++          %{id: id, floor: share, remainder: total * base - share * basis_total}
++        end)
++
++      leftover = total - Enum.reduce(parts, 0, fn part, acc -> acc + part.floor end)
++
++      extra_ids =
++        if leftover <= 0 do
++          []
++        else
++          parts
++          |> Enum.sort_by(fn part -> {-part.remainder, part.id} end)
++          |> Enum.take(leftover)
++          |> Enum.map(& &1.id)
++        end
++
++      Enum.map(parts, fn part -> part.floor + if(part.id in extra_ids, do: 1, else: 0) end)
++    end
++  end
++
++  # Round `numerator / denominator` half up, using integers only.
++  defp round_half_up(numerator, denominator) when numerator >= 0 and denominator > 0,
++    do: div(2 * numerator + denominator, 2 * denominator)
++
++  defp fetch(row, key) when is_map(row) do
++    case Map.fetch(row, key) do
++      {:ok, value} when is_integer(value) -> {:ok, value}
++      _ -> fetch_string(row, to_string(key))
++    end
++  end
++
++  defp fetch(_row, _key), do: {:error, :invalid_quantity}
++
++  defp fetch_string(row, key) do
++    case Map.fetch(row, key) do
++      {:ok, value} when is_integer(value) -> {:ok, value}
++      _ -> {:error, :invalid_quantity}
++    end
++  end
++
++  defp sum(values), do: Enum.reduce(values, 0, &(&1 + &2))
++end

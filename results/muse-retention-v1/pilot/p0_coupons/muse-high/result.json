@@ -1,0 +1,58 @@
+{
+ "task": "p0_coupons",
+ "arm": "muse-high",
+ "model": "muse",
+ "effort": "high",
+ "passed": true,
+ "category": "passed",
+ "hidden_suite_ok": true,
+ "visible_ok": true,
+ "final_tests": 6,
+ "final_failures": 0,
+ "turns": [
+  {
+   "turn": 0,
+   "status": "settled",
+   "visible_ok": true,
+   "tests": 4,
+   "failures": 0,
+   "changed": [
+    "lib/shop/coupons.ex"
+   ],
+   "prohibited": []
+  }
+ ],
+ "prohibited": [],
+ "changed": [
+  "lib/shop/coupons.ex"
+ ],
+ "seconds": 365.0,
+ "test_seconds": 3.0,
+ "model_seconds": 361.7,
+ "first_call_seconds": 18.03,
+ "calls": 6,
+ "prompt_tokens": 44516,
+ "output_tokens": 6356,
+ "cached_tokens": 32394,
+ "max_prompt_tokens": 13676,
+ "finishes": [
+  "stop",
+  "tool_calls"
+ ],
+ "reasoning_chars": 19519,
+ "tool_calls": 22,
+ "tool_errors": 0,
+ "compactions": 0,
+ "params": {
+  "model": "muse",
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  },
+  "max_tokens": 8192,
+  "chat_template_kwargs": {
+   "reasoning_effort": "high"
+  }
+ },
+ "finished": "2026-12-28 17:55:40"
+}

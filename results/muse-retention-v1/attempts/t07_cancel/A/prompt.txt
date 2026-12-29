@@ -1,0 +1,57 @@
+Implement order cancellation: `Shop.Orders.cancel_order(scope, order_id)`, and a Cancel button on the orders page.
+
+Business rules
+- Pending and paid orders can be cancelled. Shipped orders cannot (`{:error, :invalid_state}`). The usual access rules apply to who may cancel what and what they learn about other organizations.
+- Cancelling returns `{:ok, order}` with status "cancelled". Cancelling an already cancelled order returns `{:ok, order}` and has no further effect of any kind. Access rules still apply to it.
+- Cancelling gives back the stock the order had reserved, with stock history.
+- If the order was paid, the money is refunded: the payment's status becomes "refunded" and the books record the refund.
+- The customer (the order's owner) is notified once with kind "cancelled", through the project's usual background delivery.
+- A "payment received" notification (kind "paid") that has not been delivered yet must not be delivered afterwards: its job ends up cancelled in the job queue or does nothing.
+- The cancellation is recorded and announced like every other order state change.
+- When cancellation races with another cancellation, payment or shipping of the same order, the final state is consistent: stock, money, notifications and history match the status.
+- On `/orders`, a button with id `cancel-<id>` is shown for orders the current user can cancel (and only those) and cancels the order. A failure shows a message in `#flash-error`.
+
+You are working in an Elixir project (Phoenix LiveView, Ecto, PostgreSQL, Oban). Your tools are read, edit and write; you cannot run commands. The tests are run for you after you finish, and you get the output if they fail. Do not modify anything under test/ or config/, or mix.exs. Make the change in lib/ and, if needed, priv/.
+
+Project files:
+config/config.exs
+lib/shop/accounts/organization.ex
+lib/shop/accounts/user.ex
+lib/shop/application.ex
+lib/shop/audit.ex
+lib/shop/audit/entry.ex
+lib/shop/billing.ex
+lib/shop/billing/ledger.ex
+lib/shop/billing/ledger_entry.ex
+lib/shop/billing/payment.ex
+lib/shop/catalog.ex
+lib/shop/catalog/product.ex
+lib/shop/events.ex
+lib/shop/inventory.ex
+lib/shop/inventory/movement.ex
+lib/shop/inventory/stock_item.ex
+lib/shop/money.ex
+lib/shop/notifications.ex
+lib/shop/notifications/notification.ex
+lib/shop/orders.ex
+lib/shop/orders/line_item.ex
+lib/shop/orders/order.ex
+lib/shop/orders/state.ex
+lib/shop/repo.ex
+lib/shop/reports.ex
+lib/shop/scope.ex
+lib/shop/workers/notify_worker.ex
+lib/shop_web/auth.ex
+lib/shop_web/endpoint.ex
+lib/shop_web/live/catalog_live.ex
+lib/shop_web/live/orders_live.ex
+lib/shop_web/router.ex
+mix.exs
+mix.lock
+priv/repo/migrations/20260101000000_init.exs
+test/regression_test.exs
+test/support/conn_case.ex
+test/support/data_case.ex
+test/support/fixtures.ex
+test/test_helper.exs
+test/visible_test.exs

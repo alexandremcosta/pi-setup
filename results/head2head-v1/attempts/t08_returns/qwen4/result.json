@@ -1,0 +1,67 @@
+{
+ "task": "t08_returns",
+ "arm": "qwen4",
+ "model": "qwen4",
+ "effort": "high",
+ "passed": true,
+ "category": "passed",
+ "hidden_suite_ok": true,
+ "visible_ok": true,
+ "final_tests": 8,
+ "final_failures": 0,
+ "turns": [
+  {
+   "turn": 0,
+   "status": "settled",
+   "visible_ok": true,
+   "tests": 4,
+   "failures": 0,
+   "changed": [
+    "lib/shop/billing.ex",
+    "lib/shop/inventory.ex",
+    "lib/shop/reports.ex",
+    "lib/shop/returns.ex"
+   ],
+   "prohibited": []
+  }
+ ],
+ "prohibited": [],
+ "changed": [
+  "lib/shop/billing.ex",
+  "lib/shop/inventory.ex",
+  "lib/shop/reports.ex",
+  "lib/shop/returns.ex"
+ ],
+ "seconds": 422.7,
+ "test_seconds": 2.9,
+ "model_seconds": 419.1,
+ "first_call_seconds": 7.75,
+ "calls": 25,
+ "prompt_tokens": 378749,
+ "output_tokens": 15574,
+ "cached_tokens": 356012,
+ "max_prompt_tokens": 28363,
+ "finishes": [
+  "stop",
+  "tool_calls"
+ ],
+ "reasoning_chars": 41694,
+ "tool_calls": 45,
+ "tool_errors": 0,
+ "compactions": 0,
+ "params": {
+  "model": "qwen4",
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  },
+  "max_tokens": 32768,
+  "chat_template_kwargs": {
+   "reasoning_effort": "high",
+   "enable_thinking": true
+  }
+ },
+ "finished": "2026-12-29 15:00:30",
+ "passed_v1_rule": true,
+ "category_v1_rule": "passed"
+}

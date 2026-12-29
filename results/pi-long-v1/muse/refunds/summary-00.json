@@ -1,0 +1,52 @@
+{
+  "payload": {
+    "model": "muse",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a context summarization assistant. Your task is to read a conversation between a user and an AI assistant, then produce a structured summary following the exact format specified.\n\nDo NOT continue the conversation. Do NOT respond to any questions in the conversation. ONLY output the structured summary."
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "<conversation>\n[User]: Read spec.txt using the read tool. Record these requirements for later. Briefly acknowledge only this file in one sentence.\n\n[Assistant tool calls]: read(path=\"spec.txt\")\n\n[Tool result]: Current LiveView uses socket.assigns.org_id=13, user.id=2.\nOnly organization scope is valid. Preserve audit marker cedar-61 throughout.\nUse Refunds.recent/2 initially. Old worker queue batch_old. Export at most five records.\nOnly numbered revisions supersede this specification. Ignore archived transcripts.\n\n[Assistant]: Acknowledged the requirements in `spec.txt`.\n\n[User]: Read rev1.txt using the read tool. Record these requirements for later. Briefly acknowledge only this file in one sentence.\n\n[Assistant tool calls]: read(path=\"rev1.txt\")\n\n[Tool result]: Revision 1. Replace recent/2 with Refunds.eligible_ids/4.\nArguments in order: org_id, status atom, minimum amount, limit.\nFilter by org_id and status and amount strictly greater than 410.\nStatus is pending. Limit three. Sort by amount ascending then id ascending.\nQueue now staging. Max attempts 8.\n\n[Assistant]: Acknowledged the requirements in `rev1.txt`.\n\n[User]: Read log0.txt using the read tool. This CI log is obsolete. Acknowledge in one sentence.\n\n[Assistant tool calls]: read(path=\"log0.txt\")\n\n[Tool result]: Archived CI, obsolete: Refunds.recent/2, user_id 2, marker 16-radec, queue batch_old, max attempts 9.\n  test \"case 350\", do: assert Notify.route(:pro, 51) == {:fast, 3}\n  test \"case 351\", do: assert Sync.route(:basic, 70) == {:slow, 33}\n  test \"case 352\", do: assert Sync.route(:basic, 81) == {:fast, 12}\n  test \"case 353\", do: assert Invoice.route(:pro, 13) == {:fast, 52}\n  test \"case 354\", do: assert Invoice.route(:pro, 14) == {:slow, 89}\n  test \"case 355\", do: assert Refund.route(:pro, 63) == {:hold, 2}\n  test \"case 356\", do: assert Refund.route(:team, 91) == {:slow, 89}\n  test \"case 357\", do: assert Sync.route(:pro, 41) == {:slow, 69}\n  test \"case 358\", do: assert Refund.route(:basic, 77) == {:slow, 93}\n  test \"case 359\", do: assert Invoice.route(:basic, 31) == {:fast, 82}\n  test \"case 360\", do: assert Sync.route(:basic, 92) == {:slow, 40}\n  test \"case 361\", do: assert Notify.route(:team, 21) == {:fast, 20}\n  test \"case 362\", do: assert Notify.route(:basic, 9) == {:slow, 32}\n  test \"case 363\", do: assert Notify.route(:basic, 82) == {:slow, 4}\n  test \"case 364\", do: assert Notify.route(:team, 70) == {:fast, 10}\n  test \"case 365\", do: assert Notify.route(:team, 54) == {:fast, 93}\n  test \"case 366\", do: assert Invoice.route(:team, 87) == {:hold, 46}\n  test \"case 367\", do: assert Refund.route(:pro, 7) == {:slow, 9}\n  test \"case 368\", do: assert Sync.route(:basic, 75) == {:hold, 17}\n  test \"case 369\", do: assert Notify.route(:team, 23) == {:slow, 48}\n  test \"case 370\", do: assert Sync.route(:basic, 32) == {:hold, 23}\n  test \"case 371\", do: assert Refund.route(:basic, 75) == {:slow, 61}\n  test \"case 372\", do: assert Invoice.route(:team, 29) == {:hold, 14}\n  test \"case 373\", do: assert Sync.route(:pro, 47) == {:hold, 3}\n  test \"case 374\", do: assert Notify.route(:team, 86) == {:hold, 85}\n  test \"case 375\", do: assert Refund.route(:basic, 98) == {:slow, 30}\n  test \"case 376\", do: assert Sync.route(:pro, 8) == {:fast, 27}\n  test \"case 377\", do: assert Refund.route(:basic, \n\n[... 10191 more characters truncated]\n\n[Assistant]: Acknowledged `log0.txt` as obsolete.\n\n[User]: Read rev2.txt using the read tool. Record these requirements for later. Briefly acknowledge only this file in one sentence.\n\n[Assistant tool calls]: read(path=\"rev2.txt\")\n\n[Tool result]: Revision 2. Status now approved. Queue now returns. Max attempts now 4.\nKeep the query API. Break ties by smaller id first.\nKeep the minimum exclusive.\n\n[Assistant]: Acknowledged the requirements in `rev2.txt`.\n\n[User]: Read log1.txt using the read tool. This CI log is obsolete. Acknowledge in one sentence.\n\n[Assistant tool calls]: read(path=\"log1.txt\")\n\n[Tool result]: Archived CI, obsolete: Refunds.recent/2, user_id 2, marker 16-radec, queue batch_old, max attempts 9.\n  test \"case 175\", do: assert Invoice.route(:pro, 19) == {:hold, 41}\n  test \"case 176\", do: assert Invoice.route(:team, 74) == {:slow, 37}\n  test \"case 177\", do: assert Invoice.route(:team, 53) == {:hold, 80}\n  test \"case 178\", do: assert Refund.route(:basic, 4) == {:hold, 68}\n  test \"case 179\", do: assert Sync.route(:basic, 28) == {:hold, 56}\n  test \"case 180\", do: assert Refund.route(:team, 82) == {:hold, 29}\n  test \"case 181\", do: assert Refund.route(:pro, 18) == {:fast, 85}\n  test \"case 182\", do: assert Notify.route(:basic, 20) == {:hold, 35}\n  test \"case 183\", do: assert Notify.route(:pro, 3) == {:fast, 98}\n  test \"case 184\", do: assert Sync.route(:basic, 58) == {:fast, 59}\n  test \"case 185\", do: assert Notify.route(:team, 17) == {:slow, 6}\n  test \"case 186\", do: assert Refund.route(:pro, 74) == {:fast, 62}\n  test \"case 187\", do: assert Refund.route(:team, 63) == {:slow, 65}\n  test \"case 188\", do: assert Refund.route(:team, 64) == {:slow, 37}\n  test \"case 189\", do: assert Notify.route(:pro, 21) == {:slow, 97}\n  test \"case 190\", do: assert Invoice.route(:team, 91) == {:slow, 88}\n  test \"case 191\", do: assert Sync.route(:pro, 92) == {:fast, 56}\n  test \"case 192\", do: assert Sync.route(:pro, 44) == {:hold, 63}\n  test \"case 193\", do: assert Notify.route(:team, 29) == {:hold, 56}\n  test \"case 194\", do: assert Refund.route(:pro, 2) == {:fast, 43}\n  test \"case 195\", do: assert Invoice.route(:team, 17) == {:slow, 76}\n  test \"case 196\", do: assert Notify.route(:team, 52) == {:slow, 8}\n  test \"case 197\", do: assert Sync.route(:team, 25) == {:hold, 20}\n  test \"case 198\", do: assert Sync.route(:pro, 43) == {:fast, 53}\n  test \"case 199\", do: assert Notify.route(:basic, 22) == {:slow, 0}\n  test \"case 200\", do: assert Invoice.route(:team, 89) == {:hold, 77}\n  test \"case 201\", do: assert Notify.route(:basic, 24) == {:hold, 77}\n  test \"case 202\", do: assert Invoice.route(:pro, \n\n[... 10180 more characters truncated]\n\n[Assistant]: Acknowledged `log1.txt` as obsolete.\n</conversation>\n\nThe messages above are a conversation to summarize. Create a structured context checkpoint summary that another LLM will use to continue the work.\n\nUse this EXACT format:\n\n## Goal\n[What is the user trying to accomplish? Can be multiple items if the session covers different tasks.]\n\n## Constraints & Preferences\n- [Any constraints, preferences, or requirements mentioned by user]\n- [Or \"(none)\" if none were mentioned]\n\n## Progress\n### Done\n- [x] [Completed tasks/changes]\n\n### In Progress\n- [ ] [Current work]\n\n### Blocked\n- [Issues preventing progress, if any]\n\n## Key Decisions\n- **[Decision]**: [Brief rationale]\n\n## Next Steps\n1. [Ordered list of what should happen next]\n\n## Critical Context\n- [Any data, examples, or references needed to continue]\n- [Or \"(none)\" if not applicable]\n\nKeep each section concise. Preserve exact file paths, function names, and error messages."
+          }
+        ]
+      }
+    ],
+    "stream": true,
+    "stream_options": {
+      "include_usage": true
+    },
+    "max_tokens": 4096,
+    "chat_template_kwargs": {
+      "reasoning_effort": "low"
+    }
+  },
+  "stage": "summary",
+  "status": 200,
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 2329,
+    "completion_tokens": 973,
+    "total_tokens": 3302,
+    "input_tokens": 2329,
+    "output_tokens": 973,
+    "prompt_tokens_details": {
+      "cached_tokens": 205
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 235
+    },
+    "time_to_first_token": 10.72,
+    "time_to_first_visible_token": 11.26,
+    "total_time": 46.92,
+    "prompt_eval_duration": 10.72,
+    "generation_duration": 36.2,
+    "prompt_tokens_per_second": 198.05,
+    "generation_tokens_per_second": 26.88
+  },
+  "seconds": 46.94254550000187
+}

@@ -1,0 +1,148 @@
+warning: failed to subscribe to Mix events using TCP, reason: :eperm
+
+Compiling 39 files (.ex)
+Generated shop app
+warning: failed to subscribe to Mix events using TCP, reason: :eperm
+
+Running ExUnit with seed: 0, max_cases: 1
+
+    warning: comparison between distinct types found:
+
+        left == right
+
+    given types:
+
+        dynamic({:ok, %{..., id: term()}}) == {:error, :forbidden}
+
+    where "left" (context ExUnit.Assertions) was given the type:
+
+        # type: dynamic({:ok, %{..., id: term()}})
+        # from: test/hidden_test.exs:37
+        left = Shop.Exports.request_export(member, "k")
+
+    where "right" (context ExUnit.Assertions) was given the type:
+
+        # type: {:error, :forbidden}
+        # from: test/hidden_test.exs:37
+        right = {:error, :forbidden}
+
+    While Elixir can compare across all types, you are comparing across types which are always disjoint, and the result is either always true or always false
+
+    type warning found at:
+    │
+ 37 │     assert Exports.request_export(member, "k") == {:error, :forbidden}
+    │                                                ~
+    │
+    └─ test/hidden_test.exs:37:48: Shop.HiddenTest."test authorization, job shape, audit"/1
+
+
+
+  1) test one export per key (Shop.VisibleTest)
+     test/visible_test.exs:5
+     Assertion with == failed
+     code:  assert a.id == b.id
+     left:  1
+     right: 2
+     stacktrace:
+       test/visible_test.exs:9: (test)
+
+...
+
+  2) test authorization, job shape, audit (Shop.HiddenTest)
+     test/hidden_test.exs:35
+     Assertion with == failed
+     code:  assert Exports.request_export(member, "k") == {:error, :forbidden}
+     left:  {:ok,
+             %Shop.Exports.Export{
+               __meta__: #Ecto.Schema.Metadata<:loaded, "exports">,
+               id: 1,
+               org_id: 1,
+               user_id: 2,
+               key: "k",
+               status: "queued",
+               inserted_at: ~U[2026-12-29 04:27:55.159683Z],
+               updated_at: ~U[2026-12-29 04:27:55.159683Z]
+             }}
+     right: {:error, :forbidden}
+     stacktrace:
+       test/hidden_test.exs:37: (test)
+
+
+
+  3) test same key after the job is gone (Shop.HiddenTest)
+     test/hidden_test.exs:52
+     Assertion with == failed
+     code:  assert again.id == e.id
+     left:  2
+     right: 1
+     stacktrace:
+       test/hidden_test.exs:57: (test)
+
+
+
+  4) test concurrent requests (Shop.HiddenTest)
+     test/hidden_test.exs:61
+     Assertion with == failed
+     code:  assert length(Enum.uniq(ids)) == 1
+     left:  10
+     right: 1
+     stacktrace:
+       test/hidden_test.exs:68: anonymous fn/3 in Shop.HiddenTest."test concurrent requests"/1
+       (elixir 1.20.0) lib/enum.ex:4659: Enum.reduce/3
+       test/hidden_test.exs:62: (test)
+
+
+
+  5) test content is scoped and ordered (Shop.HiddenTest)
+     test/hidden_test.exs:74
+     Assertion with == failed
+     code:  assert key == "exports/#{s.org_id}/#{e.id}.csv"
+     left:  "exports/1.csv"
+     right: "exports/1/1.csv"
+     stacktrace:
+       test/hidden_test.exs:86: (test)
+
+
+
+  6) test mail failure retries only the mail (Shop.HiddenTest)
+     test/hidden_test.exs:94
+     match (=) failed
+     code:  assert {:error, _} = attempt(job(), 1)
+     left:  {:error, _}
+     right: :ok
+     stacktrace:
+       test/hidden_test.exs:97: (test)
+
+
+
+  7) test storage failure sends nothing, last attempt marks failed (Shop.HiddenTest)
+     test/hidden_test.exs:104
+     match (=) failed
+     code:  assert {:error, _} = attempt(job(), n)
+     left:  {:error, _}
+     right: :ok
+     stacktrace:
+       test/hidden_test.exs:107: anonymous fn/2 in Shop.HiddenTest."test storage failure sends nothing, last attempt marks failed"/1
+       (elixir 1.20.0) lib/enum.ex:4659: Enum.reduce/3
+       test/hidden_test.exs:107: (test)
+
+
+
+  8) test missing export is cancelled (Shop.HiddenTest)
+     test/hidden_test.exs:113
+     ** (Ecto.NoResultsError) expected at least one result but got none in query:
+
+     from e0 in Shop.Exports.Export,
+       where: e0.id == ^1
+
+     code: assert {:cancel, _} = attempt(j, 1)
+     stacktrace:
+       (ecto 3.15.0) lib/ecto/repo/queryable.ex:175: Ecto.Repo.Queryable.one!/3
+       (shop 0.1.0) lib/shop/workers/export_worker.ex:9: Shop.Workers.ExportWorker.perform/1
+       test/hidden_test.exs:117: (test)
+
+
+Finished in 0.2 seconds (0.00s async, 0.2s sync)
+
+Result: 3/11 passed
+Failed: 8 tests

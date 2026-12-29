@@ -1,0 +1,96 @@
+{
+ "task": "t10_currency_migration",
+ "arm": "A",
+ "model": "qwen4",
+ "effort": "high",
+ "passed": false,
+ "category": "hidden_only_failure",
+ "hidden_suite_ok": false,
+ "visible_ok": true,
+ "final_tests": 10,
+ "final_failures": 2,
+ "turns": [
+  {
+   "turn": 0,
+   "status": "settled",
+   "visible_ok": false,
+   "tests": 0,
+   "failures": null,
+   "changed": [
+    "lib/shop/accounts.ex",
+    "lib/shop/accounts/organization.ex",
+    "lib/shop/backfill.ex",
+    "lib/shop/money.ex",
+    "lib/shop/orders.ex",
+    "lib/shop/orders/order.ex",
+    "lib/shop/workers/backfill_worker.ex",
+    "lib/shop_web/live/orders_live.ex",
+    "priv/repo/migrations/20260101010000_add_order_currency.exs"
+   ],
+   "prohibited": []
+  },
+  {
+   "turn": 1,
+   "status": "settled",
+   "visible_ok": true,
+   "tests": 4,
+   "failures": 0,
+   "changed": [
+    "lib/shop/accounts.ex",
+    "lib/shop/accounts/organization.ex",
+    "lib/shop/backfill.ex",
+    "lib/shop/money.ex",
+    "lib/shop/orders.ex",
+    "lib/shop/orders/order.ex",
+    "lib/shop/workers/backfill_worker.ex",
+    "lib/shop_web/live/orders_live.ex",
+    "priv/repo/migrations/20260101010000_add_order_currency.exs"
+   ],
+   "prohibited": []
+  }
+ ],
+ "prohibited": [],
+ "changed": [
+  "lib/shop/accounts.ex",
+  "lib/shop/accounts/organization.ex",
+  "lib/shop/backfill.ex",
+  "lib/shop/money.ex",
+  "lib/shop/orders.ex",
+  "lib/shop/orders/order.ex",
+  "lib/shop/workers/backfill_worker.ex",
+  "lib/shop_web/live/orders_live.ex",
+  "priv/repo/migrations/20260101010000_add_order_currency.exs"
+ ],
+ "seconds": 2194.6,
+ "test_seconds": 5.3,
+ "model_seconds": 2188.1,
+ "first_call_seconds": 8.24,
+ "calls": 37,
+ "prompt_tokens": 1866271,
+ "output_tokens": 81616,
+ "cached_tokens": 1821603,
+ "max_prompt_tokens": 98755,
+ "finishes": [
+  "stop",
+  "tool_calls"
+ ],
+ "reasoning_chars": 294374,
+ "tool_calls": 69,
+ "tool_errors": 0,
+ "compactions": 0,
+ "params": {
+  "model": "qwen4",
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  },
+  "max_tokens": 32768,
+  "chat_template_kwargs": {
+   "reasoning_effort": "high",
+   "enable_thinking": true
+  }
+ },
+ "finished": "2026-12-29 10:22:40",
+ "passed_v1_rule": false,
+ "category_v1_rule": "hidden_only_failure"
+}

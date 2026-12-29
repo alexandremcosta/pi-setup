@@ -1,0 +1,99 @@
+{
+  "request": {
+    "model": "qwen4",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Follow the latest user requirements. Return only the requested JSON."
+      },
+      {
+        "role": "user",
+        "content": "Implement the Export worker in an Elixir app. Only my explicit Export changes supersede earlier requirements. Other workers' fixtures are irrelevant.\nExport queue is cedar_47. Max attempts 6. Unique for 413 seconds. Audit tag amber_26.\nroute(plan, size) returns hold for size above 80, otherwise fast for pro, otherwise slow.\nRetry delay in seconds is min(97, 7 * attempt).\nReturn the current Export configuration and pure function results as JSON only. Keys: queue (string), attempts (max), unique (seconds), audit (tag string), routes (list of strings without colons for these plan,size pairs in order: [[\"pro\", 79], [\"pro\", 80], [\"basic\", 81], [\"pro\", 94], [\"pro\", 95], [\"basic\", 95], [\"pro\", 96], [\"basic\", 50]]), delays (list of retry seconds for attempts 1,3,8,13 even beyond max). Use integers for numbers. No explanation."
+      },
+      {
+        "role": "assistant",
+        "content": "{\"queue\": \"cedar_47\", \"attempts\": 6, \"unique\": 413, \"audit\": \"amber_26\", \"routes\": [\"fast\", \"fast\", \"hold\", \"hold\", \"hold\", \"hold\", \"hold\", \"slow\"], \"delays\": [7, 21, 56, 91]}"
+      },
+      {
+        "role": "user",
+        "content": "Unrelated regression fixtures:\n  test \"case 0\", do: assert Invoice.route(:basic, 21) == {:fast, 51}\n  test \"case 1\", do: assert Invoice.route(:team, 52) == {:hold, 15}\n  test \"case 2\", do: assert Notify.route(:pro, 58) == {:hold, 4}\n  test \"case 3\", do: assert Invoice.route(:pro, 55) == {:fast, 20}\n  test \"case 4\", do: assert Sync.route(:pro, 82) == {:slow, 53}\n  test \"case 5\", do: assert Refund.route(:basic, 90) == {:slow, 81}\n  test \"case 6\", do: assert Invoice.route(:team, 94) == {:hold, 18}\n  test \"case 7\", do: assert Sync.route(:team, 70) == {:slow, 49}\n  test \"case 8\", do: assert Invoice.route(:basic, 43) == {:fast, 75}\n  test \"case 9\", do: assert Refund.route(:team, 79) == {:fast, 5}\n  test \"case 10\", do: assert Invoice.route(:pro, 47) == {:slow, 83}\n  test \"case 11\", do: assert Notify.route(:pro, 39) == {:slow, 71}\n  test \"case 12\", do: assert Notify.route(:basic, 89) == {:fast, 47}\n  test \"case 13\", do: assert Refund.route(:pro, 36) == {:hold, 5}\n  test \"case 14\", do: assert Sync.route(:pro, 1) == {:slow, 56}\n  test \"case 15\", do: assert Refund.route(:team, 96) == {:slow, 94}\n  test \"case 16\", do: assert Invoice.route(:basic, 56) == {:hold, 57}\n  test \"case 17\", do: assert Notify.route(:team, 68) == {:slow, 3}\n  test \"case 18\", do: assert Refund.route(:pro, 26) == {:hold, 48}\n  test \"case 19\", do: assert Notify.route(:basic, 57) == {:hold, 34}\n  test \"case 20\", do: assert Notify.route(:basic, 80) == {:fast, 33}\n  test \"case 21\", do: assert Sync.route(:basic, 89) == {:hold, 90}\n  test \"case 22\", do: assert Sync.route(:basic, 89) == {:hold, 77}\n  test \"case 23\", do: assert Notify.route(:pro, 41) == {:fast, 36}\n  test \"case 24\", do: assert Sync.route(:team, 78) == {:slow, 28}\n  test \"case 25\", do: assert Notify.route(:team, 31) == {:hold, 13}\n  test \"case 26\", do: assert Notify.route(:basic, 92) == {:hold, 72}\n  test \"case 27\", do: assert Refund.route(:basic, 45) == {:hold, 96}\n  test \"case 28\", do: assert Sync.route(:team, 67) == {:slow, 76}\n  test \"case 29\", do: assert Notify.route(:basic, 47) == {:hold, 84}\n  test \"case 30\", do: assert Notify.route(:pro, 32) == {:hold, 13}\n  test \"case 31\", do: assert Refund.route(:basic, 51) == {:hold, 7}\n  test \"case 32\", do: assert Sync.route(:team, 18) == {:fast, 26}\n  test \"case 33\", do: assert Invoice.route(:pro, 47) == {:slow, 50}\n  test \"case 34\", do: assert Refund.route(:basic, 63) == {:slow, 17}\n  test \"case 35\", do: assert Invoice.route(:team, 27) == {:hold, 44}\n  test \"case 36\", do: assert Refund.route(:pro, 71) == {:fast, 51}\n  test \"case 37\", do: assert Notify.route(:basic, 78) == {:hold, 94}\n  test \"case 38\", do: assert Sync.route(:pro, 78) == {:fast, 92}\n  test \"case 39\", do: assert Sync.route(:basic, 58) == {:hold, 7}\n  test \"case 40\", do: assert Refund.route(:pro, 60) == {:hold, 15}\n  test \"case 41\", do: assert Sync.route(:pro, 7) == {:slow, 96}\n  test \"case 42\", do: assert Sync.route(:team, 44) == {:slow, 4}\n  test \"case 43\", do: assert Refund.route(:team, 47) == {:fast, 24}\n  test \"case 44\", do: assert Sync.route(:team, 54) == {:fast, 67}\n  test \"case 45\", do: assert Refund.route(:team, 93) == {:fast, 56}\n  test \"case 46\", do: assert Refund.route(:team, 88) == {:fast, 85}\n  test \"case 47\", do: assert Notify.route(:pro, 94) == {:hold, 4}\n  test \"case 48\", do: assert Notify.route(:basic, 9) == {:slow, 47}\n  test \"case 49\", do: assert Refund.route(:basic, 65) == {:slow, 73}\n  test \"case 50\", do: assert Invoice.route(:basic, 83) == {:slow, 39}\n  test \"case 51\", do: assert Invoice.route(:pro, 88) == {:fast, 85}\n  test \"case 52\", do: assert Refund.route(:pro, 82) == {:slow, 8}\n  test \"case 53\", do: assert Invoice.route(:basic, 38) == {:fast, 19}\n  test \"case 54\", do: assert Notify.route(:pro, 45) == {:fast, 26}\n  test \"case 55\", do: assert Invoice.route(:pro, 41) == {:hold, 72}\n  test \"case 56\", do: assert Notify.route(:basic, 13) == {:hold, 39}\n  test \"case 57\", do: assert Refund.route(:basic, 98) == {:hold, 39}\n  test \"case 58\", do: assert Refund.route(:team, 1) == {:slow, 33}\n  test \"case 59\", do: assert Invoice.route(:team, 44) == {:slow, 79}\n  test \"case 60\", do: assert Notify.route(:pro, 46) == {:slow, 57}\n  test \"case 61\", do: assert Notify.route(:team, 34) == {:hold, 27}\n  test \"case 62\", do: assert Refund.route(:pro, 27) == {:fast, 3}\n  test \"case 63\", do: assert Sync.route(:basic, 66) == {:hold, 91}\n  test \"case 64\", do: assert Invoice.route(:pro, 5) == {:fast, 51}\n  test \"case 65\", do: assert Invoice.route(:pro, 0) == {:hold, 63}\n  test \"case 66\", do: assert Invoice.route(:basic, 24) == {:hold, 49}\n  test \"case 67\", do: assert Invoice.route(:basic, 0) == {:fast, 3}\n  test \"case 68\", do: assert Refund.route(:basic, 40) == {:hold, 82}\n  test \"case 69\", do: assert Invoice.route(:team, 33) == {:hold, 54}\n  test \"case 70\", do: assert Invoice.route(:team, 57) == {:hold, 92}\n  test \"case 71\", do: assert Invoice.route(:team, 98) == {:hold, 6}\n  test \"case 72\", do: assert Invoice.route(:pro, 76) == {:slow, 63}\n  test \"case 73\", do: assert Invoice.route(:team, 42) == {:fast, 19}\n  test \"case 74\", do: assert Sync.route(:basic, 40) == {:slow, 37}\n  test \"case 75\", do: assert Invoice.route(:basic, 31) == {:fast, 86}\n  test \"case 76\", do: assert Refund.route(:team, 78) == {:fast, 2}\n  test \"case 77\", do: assert Invoice.route(:team, 56) == {:hold, 68}\n  test \"case 78\", do: assert Invoice.route(:team, 91) == {:fast, 92}\n  test \"case 79\", do: assert Refund.route(:pro, 67) == {:hold, 49}\n  test \"case 80\", do: assert Invoice.route(:basic, 12) == {:slow, 51}\n  test \"case 81\", do: assert Notify.route(:team, 17) == {:slow, 79}\n  test \"case 82\", do: assert Invoice.route(:team, 80) == {:hold, 83}\n  test \"case 83\", do: assert Sync.route(:team, 11) == {:slow, 23}\n  test \"case 84\", do: assert Invoice.route(:team, 79) == {:slow, 78}\n  test \"case 85\", do: assert Sync.route(:basic, 31) == {:fast, 83}\n  test \"case 86\", do: assert Notify.route(:team, 58) == {:hold, 68}\n  test \"case 87\", do: assert Refund.route(:team, 42) == {:fast, 11}\n  test \"case 88\", do: assert Refund.route(:team, 74) == {:fast, 50}\n  test \"case 89\", do: assert Notify.route(:basic, 5) == {:hold, 16}\n  test \"case 90\", do: assert Invoice.route(:basic, 52) == {:fast, 54}\n  test \"case 91\", do: assert Sync.route(:basic, 36) == {:slow, 53}\n  test \"case 92\", do: assert Refund.route(:pro, 99) == {:fast, 55}\n  test \"case 93\", do: assert Invoice.route(:team, 2) == {:fast, 44}\n  test \"case 94\", do: assert Notify.route(:pro, 31) == {:hold, 25}\n  test \"case 95\", do: assert Refund.route(:team, 60) == {:hold, 16}\n  test \"case 96\", do: assert Refund.route(:basic, 37) == {:hold, 30}\n  test \"case 97\", do: assert Sync.route(:pro, 86) == {:hold, 12}\n  test \"case 98\", do: assert Refund.route(:pro, 80) == {:slow, 1}\n  test \"case 99\", do: assert Refund.route(:basic, 34) == {:hold, 20}\nExport change: queue is now tide_82. Raise size threshold to 95.\nReturn the current Export configuration and pure function results as JSON only. Keys: queue (string), attempts (max), unique (seconds), audit (tag string), routes (list of strings without colons for these plan,size pairs in order: [[\"pro\", 79], [\"pro\", 80], [\"basic\", 81], [\"pro\", 94], [\"pro\", 95], [\"basic\", 95], [\"pro\", 96], [\"basic\", 50]]), delays (list of retry seconds for attempts 1,3,8,13 even beyond max). Use integers for numbers. No explanation."
+      },
+      {
+        "role": "assistant",
+        "content": "{\"queue\": \"tide_82\", \"attempts\": 6, \"unique\": 413, \"audit\": \"amber_26\", \"routes\": [\"fast\", \"fast\", \"slow\", \"fast\", \"fast\", \"slow\", \"hold\", \"slow\"], \"delays\": [7, 21, 56, 91]}"
+      },
+      {
+        "role": "user",
+        "content": "Unrelated regression fixtures:\n  test \"case 100\", do: assert Notify.route(:basic, 23) == {:slow, 89}\n  test \"case 101\", do: assert Invoice.route(:basic, 43) == {:fast, 34}\n  test \"case 102\", do: assert Notify.route(:team, 98) == {:slow, 70}\n  test \"case 103\", do: assert Invoice.route(:basic, 10) == {:slow, 10}\n  test \"case 104\", do: assert Refund.route(:team, 45) == {:fast, 32}\n  test \"case 105\", do: assert Notify.route(:pro, 55) == {:fast, 45}\n  test \"case 106\", do: assert Sync.route(:team, 50) == {:fast, 76}\n  test \"case 107\", do: assert Notify.route(:team, 39) == {:slow, 73}\n  test \"case 108\", do: assert Refund.route(:team, 52) == {:hold, 0}\n  test \"case 109\", do: assert Notify.route(:pro, 17) == {:hold, 4}\n  test \"case 110\", do: assert Notify.route(:pro, 60) == {:slow, 61}\n  test \"case 111\", do: assert Sync.route(:team, 96) == {:hold, 81}\n  test \"case 112\", do: assert Notify.route(:basic, 24) == {:hold, 94}\n  test \"case 113\", do: assert Notify.route(:team, 40) == {:hold, 16}\n  test \"case 114\", do: assert Refund.route(:pro, 50) == {:slow, 62}\n  test \"case 115\", do: assert Invoice.route(:pro, 28) == {:slow, 94}\n  test \"case 116\", do: assert Sync.route(:basic, 18) == {:hold, 27}\n  test \"case 117\", do: assert Refund.route(:pro, 80) == {:fast, 63}\n  test \"case 118\", do: assert Refund.route(:team, 1) == {:hold, 55}\n  test \"case 119\", do: assert Invoice.route(:team, 62) == {:hold, 21}\n  test \"case 120\", do: assert Sync.route(:basic, 60) == {:slow, 82}\n  test \"case 121\", do: assert Notify.route(:team, 60) == {:slow, 53}\n  test \"case 122\", do: assert Sync.route(:team, 54) == {:slow, 97}\n  test \"case 123\", do: assert Invoice.route(:team, 47) == {:hold, 38}\n  test \"case 124\", do: assert Refund.route(:pro, 69) == {:hold, 95}\n  test \"case 125\", do: assert Sync.route(:pro, 30) == {:hold, 57}\n  test \"case 126\", do: assert Invoice.route(:basic, 44) == {:fast, 49}\n  test \"case 127\", do: assert Invoice.route(:team, 44) == {:slow, 66}\n  test \"case 128\", do: assert Sync.route(:team, 15) == {:slow, 84}\n  test \"case 129\", do: assert Notify.route(:team, 47) == {:hold, 80}\n  test \"case 130\", do: assert Notify.route(:pro, 74) == {:fast, 4}\n  test \"case 131\", do: assert Refund.route(:team, 95) == {:slow, 3}\n  test \"case 132\", do: assert Sync.route(:basic, 19) == {:fast, 76}\n  test \"case 133\", do: assert Notify.route(:pro, 22) == {:slow, 57}\n  test \"case 134\", do: assert Invoice.route(:team, 95) == {:slow, 80}\n  test \"case 135\", do: assert Notify.route(:team, 6) == {:fast, 36}\n  test \"case 136\", do: assert Notify.route(:team, 22) == {:slow, 28}\n  test \"case 137\", do: assert Notify.route(:pro, 24) == {:slow, 13}\n  test \"case 138\", do: assert Invoice.route(:team, 62) == {:hold, 60}\n  test \"case 139\", do: assert Invoice.route(:basic, 84) == {:fast, 78}\n  test \"case 140\", do: assert Notify.route(:basic, 3) == {:slow, 56}\n  test \"case 141\", do: assert Invoice.route(:team, 40) == {:fast, 40}\n  test \"case 142\", do: assert Refund.route(:basic, 98) == {:slow, 74}\n  test \"case 143\", do: assert Notify.route(:team, 61) == {:slow, 57}\n  test \"case 144\", do: assert Refund.route(:basic, 4) == {:hold, 2}\n  test \"case 145\", do: assert Invoice.route(:basic, 84) == {:slow, 30}\n  test \"case 146\", do: assert Refund.route(:pro, 3) == {:hold, 92}\n  test \"case 147\", do: assert Refund.route(:pro, 7) == {:hold, 12}\n  test \"case 148\", do: assert Sync.route(:basic, 22) == {:slow, 52}\n  test \"case 149\", do: assert Sync.route(:pro, 69) == {:fast, 40}\n  test \"case 150\", do: assert Invoice.route(:team, 8) == {:hold, 78}\n  test \"case 151\", do: assert Refund.route(:team, 41) == {:hold, 78}\n  test \"case 152\", do: assert Invoice.route(:pro, 10) == {:hold, 38}\n  test \"case 153\", do: assert Invoice.route(:pro, 61) == {:fast, 46}\n  test \"case 154\", do: assert Notify.route(:basic, 16) == {:fast, 64}\n  test \"case 155\", do: assert Notify.route(:pro, 98) == {:fast, 75}\n  test \"case 156\", do: assert Invoice.route(:pro, 90) == {:hold, 84}\n  test \"case 157\", do: assert Invoice.route(:basic, 45) == {:hold, 58}\n  test \"case 158\", do: assert Invoice.route(:team, 1) == {:slow, 19}\n  test \"case 159\", do: assert Refund.route(:team, 72) == {:fast, 99}\n  test \"case 160\", do: assert Refund.route(:team, 69) == {:fast, 35}\n  test \"case 161\", do: assert Invoice.route(:basic, 78) == {:slow, 46}\n  test \"case 162\", do: assert Refund.route(:pro, 73) == {:slow, 48}\n  test \"case 163\", do: assert Invoice.route(:pro, 84) == {:slow, 37}\n  test \"case 164\", do: assert Sync.route(:pro, 59) == {:fast, 69}\n  test \"case 165\", do: assert Refund.route(:pro, 7) == {:slow, 98}\n  test \"case 166\", do: assert Sync.route(:team, 83) == {:fast, 72}\n  test \"case 167\", do: assert Notify.route(:pro, 47) == {:hold, 0}\n  test \"case 168\", do: assert Sync.route(:team, 1) == {:fast, 58}\n  test \"case 169\", do: assert Sync.route(:pro, 67) == {:slow, 78}\n  test \"case 170\", do: assert Refund.route(:team, 23) == {:fast, 61}\n  test \"case 171\", do: assert Notify.route(:pro, 96) == {:fast, 9}\n  test \"case 172\", do: assert Sync.route(:pro, 2) == {:hold, 6}\n  test \"case 173\", do: assert Sync.route(:pro, 39) == {:fast, 68}\n  test \"case 174\", do: assert Refund.route(:basic, 77) == {:hold, 54}\n  test \"case 175\", do: assert Refund.route(:basic, 54) == {:hold, 69}\n  test \"case 176\", do: assert Invoice.route(:pro, 8) == {:hold, 32}\n  test \"case 177\", do: assert Refund.route(:team, 40) == {:slow, 98}\n  test \"case 178\", do: assert Invoice.route(:team, 58) == {:fast, 39}\n  test \"case 179\", do: assert Notify.route(:team, 24) == {:fast, 15}\n  test \"case 180\", do: assert Invoice.route(:basic, 68) == {:slow, 46}\n  test \"case 181\", do: assert Sync.route(:team, 51) == {:hold, 94}\n  test \"case 182\", do: assert Invoice.route(:basic, 43) == {:hold, 54}\n  test \"case 183\", do: assert Invoice.route(:basic, 40) == {:slow, 46}\n  test \"case 184\", do: assert Refund.route(:pro, 10) == {:slow, 62}\n  test \"case 185\", do: assert Sync.route(:pro, 6) == {:slow, 55}\n  test \"case 186\", do: assert Refund.route(:basic, 93) == {:slow, 32}\n  test \"case 187\", do: assert Invoice.route(:team, 20) == {:fast, 61}\n  test \"case 188\", do: assert Invoice.route(:team, 66) == {:hold, 79}\n  test \"case 189\", do: assert Refund.route(:pro, 79) == {:hold, 10}\n  test \"case 190\", do: assert Refund.route(:pro, 54) == {:fast, 68}\n  test \"case 191\", do: assert Sync.route(:pro, 74) == {:slow, 36}\n  test \"case 192\", do: assert Sync.route(:basic, 45) == {:fast, 3}\n  test \"case 193\", do: assert Sync.route(:pro, 96) == {:slow, 45}\n  test \"case 194\", do: assert Invoice.route(:pro, 56) == {:hold, 30}\n  test \"case 195\", do: assert Sync.route(:team, 31) == {:slow, 1}\n  test \"case 196\", do: assert Invoice.route(:basic, 24) == {:fast, 8}\n  test \"case 197\", do: assert Notify.route(:pro, 59) == {:fast, 55}\n  test \"case 198\", do: assert Sync.route(:basic, 17) == {:hold, 23}\n  test \"case 199\", do: assert Sync.route(:pro, 96) == {:hold, 54}\n  test \"case 200\", do: assert Notify.route(:team, 33) == {:slow, 28}\n  test \"case 201\", do: assert Invoice.route(:team, 80) == {:hold, 57}\n  test \"case 202\", do: assert Refund.route(:pro, 65) == {:slow, 51}\n  test \"case 203\", do: assert Sync.route(:basic, 10) == {:slow, 44}\n  test \"case 204\", do: assert Notify.route(:pro, 68) == {:hold, 45}\nExport change: retry multiplier is 11. Set unique period to 307 seconds.\nReturn the current Export configuration and pure function results as JSON only. Keys: queue (string), attempts (max), unique (seconds), audit (tag string), routes (list of strings without colons for these plan,size pairs in order: [[\"pro\", 79], [\"pro\", 80], [\"basic\", 81], [\"pro\", 94], [\"pro\", 95], [\"basic\", 95], [\"pro\", 96], [\"basic\", 50]]), delays (list of retry seconds for attempts 1,3,8,13 even beyond max). Use integers for numbers. No explanation."
+      }
+    ],
+    "chat_template_kwargs": {
+      "reasoning_effort": "off"
+    },
+    "temperature": 0,
+    "max_tokens": 1536,
+    "stream": false
+  },
+  "response": {
+    "id": "chatcmpl-a1e843b5",
+    "object": "chat.completion",
+    "created": 1798494982,
+    "model": "qwen4",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"queue\":\"tide_82\",\"attempts\":6,\"unique\":307,\"audit\":\"amber_26\",\"routes\":[\"fast\",\"fast\",\"slow\",\"fast\",\"fast\",\"slow\",\"hold\",\"slow\"],\"delays\":[11,33,88,97]}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 6820,
+      "completion_tokens": 59,
+      "total_tokens": 6879,
+      "input_tokens": 6820,
+      "output_tokens": 59,
+      "prompt_tokens_details": {
+        "cached_tokens": 3412
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "time_to_first_token": 3.68,
+      "total_time": 4.71,
+      "prompt_eval_duration": 3.68,
+      "generation_duration": 1.02,
+      "prompt_tokens_per_second": 924.89,
+      "generation_tokens_per_second": 57.81
+    }
+  },
+  "expected": {
+    "queue": "tide_82",
+    "attempts": 6,
+    "unique": 307,
+    "audit": "amber_26",
+    "routes": [
+      "fast",
+      "fast",
+      "slow",
+      "fast",
+      "fast",
+      "slow",
+      "hold",
+      "slow"
+    ],
+    "delays": [
+      11,
+      33,
+      88,
+      97
+    ]
+  },
+  "count": 6820,
+  "limit": 1048576,
+  "preflight_s": 0.0106154999230057,
+  "seconds": 4.715880250092596,
+  "epoch": 1798494982.860688
+}

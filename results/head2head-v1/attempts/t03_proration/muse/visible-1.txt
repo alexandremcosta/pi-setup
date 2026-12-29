@@ -1,0 +1,24 @@
+warning: failed to subscribe to Mix events using TCP, reason: :eperm
+
+Compiling 35 files (.ex)
+Generated shop app
+warning: failed to subscribe to Mix events using TCP, reason: :eperm
+
+Running ExUnit with seed: 0, max_cases: 1
+
+
+
+  1) test discount cents add up and ties go to the lower id (Shop.VisibleTest)
+     test/visible_test.exs:5
+     ** (BadArityError) #Function<9.106371555/2 in Shop.Pricing.invoice/3> with arity 2 called with 1 argument ({{{%{id: 3, quantity: 1, unit_price_cents: 100}, 100}, 33}, {67, 0}})
+     code: {:ok, rows} = Pricing.invoice(lines, 100, 0)
+     stacktrace:
+       (elixir 1.20.0) lib/enum.ex:1725: Enum."-map/2-lists^map/1-1-"/2
+       (shop 0.1.0) lib/shop/pricing.ex:22: Shop.Pricing.invoice/3
+       test/visible_test.exs:7: (test)
+
+....
+Finished in 0.09 seconds (0.00s async, 0.09s sync)
+
+Result: 4/5 passed
+Failed: 1 test

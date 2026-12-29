@@ -1,0 +1,24 @@
+warning: failed to subscribe to Mix events using TCP, reason: :eperm
+
+Compiling 39 files (.ex)
+Generated shop app
+warning: failed to subscribe to Mix events using TCP, reason: :eperm
+
+Running ExUnit with seed: 0, max_cases: 1
+
+
+
+  1) test one export per key (Shop.VisibleTest)
+     test/visible_test.exs:5
+     Assertion with == failed
+     code:  assert a.id == b.id
+     left:  1
+     right: 2
+     stacktrace:
+       test/visible_test.exs:9: (test)
+
+...
+Finished in 0.1 seconds (0.00s async, 0.1s sync)
+
+Result: 3/4 passed
+Failed: 1 test

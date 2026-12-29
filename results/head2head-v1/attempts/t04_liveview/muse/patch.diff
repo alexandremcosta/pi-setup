@@ -1,0 +1,79 @@
+--- a/lib/shop_web/live/orders_live.ex
++++ b/lib/shop_web/live/orders_live.ex
+@@ -1,23 +1,72 @@
+ defmodule ShopWeb.OrdersLive do
+   use Phoenix.LiveView
+-  alias Shop.{Money, Orders}
++  alias Shop.{Events, Money, Orders}
++  alias Shop.Orders.State
+ 
+   @impl true
+   def mount(_params, _session, socket) do
+-    {:ok, assign(socket, :orders, Orders.list_orders(socket.assigns.scope))}
++    if connected?(socket) do
++      Events.subscribe(socket.assigns.scope.org_id, :orders)
++    end
++
++    {:ok, assign(socket, orders: [], status: nil, flash_error: nil)}
++  end
++
++  @impl true
++  def handle_params(params, _url, socket) do
++    status =
++      case params["status"] do
++        s when is_binary(s) -> if s in State.statuses(), do: s, else: nil
++        _ -> nil
++      end
++
++    {:noreply,
++     socket
++     |> assign(status: status, flash_error: nil)
++     |> assign(orders: load(socket.assigns.scope, status))}
+   end
+ 
+   @impl true
+   def handle_event("pay", %{"id" => id}, socket) do
+     case Orders.pay_order(socket.assigns.scope, String.to_integer(id)) do
+-      {:ok, _} -> {:noreply, assign(socket, :orders, Orders.list_orders(socket.assigns.scope))}
+-      {:error, _} -> {:noreply, socket}
++      {:ok, _} ->
++        {:noreply,
++         socket
++         |> assign(flash_error: nil)
++         |> assign(orders: load(socket.assigns.scope, socket.assigns.status))}
++
++      {:error, reason} ->
++        {:noreply, assign(socket, :flash_error, "Payment failed: #{reason}")}
+     end
+   end
+ 
+   @impl true
++  def handle_info({event, order}, socket) when event in [:order_created, :order_updated] do
++    if order.org_id == socket.assigns.scope.org_id do
++      {:noreply, assign(socket, orders: load(socket.assigns.scope, socket.assigns.status))}
++    else
++      {:noreply, socket}
++    end
++  end
++
++  def handle_info(_msg, socket), do: {:noreply, socket}
++
++  defp load(scope, status), do: Orders.list_orders(scope, %{status: status})
++
++  defp filter_url(nil), do: "/orders"
++  defp filter_url(status), do: "/orders?status=#{status}"
++
++  @impl true
+   def render(assigns) do
+     ~H"""
++    <div>
++      <.link id="filter-all" patch={filter_url(nil)}>All</.link>
++      <.link id="filter-pending" patch={filter_url("pending")}>Pending</.link>
++      <.link id="filter-paid" patch={filter_url("paid")}>Paid</.link>
++      <.link id="filter-shipped" patch={filter_url("shipped")}>Shipped</.link>
++      <.link id="filter-cancelled" patch={filter_url("cancelled")}>Cancelled</.link>
++    </div>
++    <p :if={@flash_error} id="flash-error"><%= @flash_error %></p>
+     <ul id="orders">
+       <li :for={order <- @orders} id={"orders-#{order.id}"}>
+         #{order.id} {order.status} {Money.format(order.total_cents)}

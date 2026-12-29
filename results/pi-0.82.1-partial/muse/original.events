@@ -1,0 +1,20 @@
+[
+  {
+    "type": "response",
+    "command": "prompt",
+    "success": true
+  },
+  {
+    "type": "message_end",
+    "message": {
+      "role": "user",
+      "content": [
+        {
+          "type": "text",
+          "text": "Read report.txt using the read tool. Summarize the initial constraints."
+        }
+      ],
+      "timestamp": 1798498034474
+    }
+  }
+]

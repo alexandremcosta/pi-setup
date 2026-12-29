@@ -1,0 +1,75 @@
+{
+ "task": "t10_currency_migration",
+ "arm": "B",
+ "model": "qwen4",
+ "effort": "high",
+ "passed": false,
+ "category": "visible_failure",
+ "hidden_suite_ok": false,
+ "visible_ok": false,
+ "final_tests": 10,
+ "final_failures": 7,
+ "turns": [
+  {
+   "turn": 0,
+   "status": "settled",
+   "visible_ok": false,
+   "tests": 4,
+   "failures": 1,
+   "changed": [],
+   "prohibited": []
+  },
+  {
+   "turn": 1,
+   "status": "settled",
+   "visible_ok": false,
+   "tests": 4,
+   "failures": 1,
+   "changed": [],
+   "prohibited": []
+  },
+  {
+   "turn": 2,
+   "status": "settled",
+   "visible_ok": false,
+   "tests": 4,
+   "failures": 1,
+   "changed": [],
+   "prohibited": []
+  }
+ ],
+ "prohibited": [],
+ "changed": [],
+ "seconds": 2644.0,
+ "test_seconds": 9.8,
+ "model_seconds": 2633.7,
+ "first_call_seconds": 10.15,
+ "calls": 12,
+ "prompt_tokens": 140036,
+ "output_tokens": 104726,
+ "cached_tokens": 125659,
+ "max_prompt_tokens": 17814,
+ "finishes": [
+  "length",
+  "tool_calls"
+ ],
+ "reasoning_chars": 425994,
+ "tool_calls": 39,
+ "tool_errors": 0,
+ "compactions": 0,
+ "params": {
+  "model": "qwen4",
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  },
+  "max_tokens": 32768,
+  "chat_template_kwargs": {
+   "reasoning_effort": "high",
+   "enable_thinking": true
+  }
+ },
+ "finished": "2026-12-29 12:12:04",
+ "passed_v1_rule": false,
+ "category_v1_rule": "truncated"
+}

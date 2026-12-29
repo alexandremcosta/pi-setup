@@ -1,0 +1,353 @@
+[
+  {
+    "type": "response",
+    "command": "prompt",
+    "success": true,
+    "data": {
+      "disposition": "started"
+    }
+  },
+  {
+    "type": "message_end",
+    "message": {
+      "role": "system",
+      "content": "",
+      "sections": {
+        "preamble": "You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code.",
+        "tools": "<tools>\n- read: Read file contents\n\nAdditional tools may be available.\n</tools>",
+        "rules": "<rules>\n- Use read to examine files instead of cat or sed.\n- Be concise in your responses\n- Show file paths clearly when working with files\n</rules>",
+        "docs": "<docs>\nPi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):\n- Main documentation: /opt/homebrew/lib/node_modules/@earendil-works/pi-coding-agent/README.md\n- Additional docs: /opt/homebrew/lib/node_modules/@earendil-works/pi-coding-agent/docs\n- Examples: /opt/homebrew/lib/node_modules/@earendil-works/pi-coding-agent/examples (extensions, custom tools, SDK)\n- When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory\n- When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n- Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.\n</docs>",
+        "model": "<model>\nYou are powered by the model muse (provider: localbench).\n</model>",
+        "cwd": "<cwd>\n/private/var/folders/5d/trt4zz6155q49zcytmbzb2880000gp/T/tmpl476_f_m/fixture\n</cwd>"
+      },
+      "timestamp": 1798498901171,
+      "toolsAdded": [
+        {
+          "name": "read",
+          "description": "Read the contents of a file. Supports text files and images (jpg, png, gif, webp, bmp). Images are sent as attachments. For text files, output is truncated to 2000 lines or 50KB (whichever is hit first). Use offset/limit for large files. When you need the full file, continue with offset until complete.",
+          "parameters": {
+            "type": "object",
+            "required": [
+              "path"
+            ],
+            "properties": {
+              "path": {
+                "type": "string",
+                "description": "Path to the file to read (relative or absolute)"
+              },
+              "offset": {
+                "type": "number",
+                "description": "Line number to start reading from (1-indexed)"
+              },
+              "limit": {
+                "type": "number",
+                "description": "Maximum number of lines to read"
+              }
+            }
+          },
+          "constrainedSampling": {
+            "type": "json_schema",
+            "strict": "prefer"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "type": "message_end",
+    "message": {
+      "role": "user",
+      "content": [
+        {
+          "type": "text",
+          "text": "Read spec.txt using the read tool. Record these requirements for later. Briefly acknowledge only this file in one sentence."
+        }
+      ],
+      "timestamp": 1798498901171
+    }
+  },
+  {
+    "type": "message_end",
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "Read spec.txt",
+          "thinkingSignature": "reasoning_content"
+        },
+        {
+          "type": "toolCall",
+          "id": "call_9bd1b4c6",
+          "name": "read",
+          "arguments": {
+            "path": "spec.txt"
+          }
+        }
+      ],
+      "api": "openai-completions",
+      "provider": "localbench",
+      "model": "muse",
+      "usage": {
+        "input": 1219,
+        "output": 67,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "reasoning": 3,
+        "totalTokens": 1286,
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "total": 0,
+          "totalFromProvider": false
+        }
+      },
+      "stopReason": "toolUse",
+      "timestamp": 1798498901177,
+      "responseId": "chatcmpl-35479f34",
+      "rawStopReason": "tool_calls",
+      "durationMs": 13258,
+      "thinkingLevel": "low"
+    }
+  },
+  {
+    "type": "tool_execution_start",
+    "toolCallId": "call_9bd1b4c6",
+    "toolName": "read",
+    "args": {
+      "path": "spec.txt"
+    }
+  },
+  {
+    "type": "tool_execution_end",
+    "toolCallId": "call_9bd1b4c6",
+    "toolName": "read",
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Current LiveView uses socket.assigns.org_id=7, user.id=2.\nOnly organization scope is valid. Preserve audit marker walnut-38 throughout.\nUse Orders.recent/2 initially. Old worker queue reports_old. Export at most five records.\nOnly numbered revisions supersede this specification. Ignore archived transcripts."
+        }
+      ],
+      "structuredContent": "Current LiveView uses socket.assigns.org_id=7, user.id=2.\nOnly organization scope is valid. Preserve audit marker walnut-38 throughout.\nUse Orders.recent/2 initially. Old worker queue reports_old. Export at most five records.\nOnly numbered revisions supersede this specification. Ignore archived transcripts."
+    },
+    "isError": false,
+    "durationMs": 3
+  },
+  {
+    "type": "message_end",
+    "message": {
+      "role": "toolResult",
+      "toolCallId": "call_9bd1b4c6",
+      "toolName": "read",
+      "content": [
+        {
+          "type": "text",
+          "text": "Current LiveView uses socket.assigns.org_id=7, user.id=2.\nOnly organization scope is valid. Preserve audit marker walnut-38 throughout.\nUse Orders.recent/2 initially. Old worker queue reports_old. Export at most five records.\nOnly numbered revisions supersede this specification. Ignore archived transcripts."
+        }
+      ],
+      "isError": false,
+      "durationMs": 3,
+      "timestamp": 1798498914445
+    }
+  },
+  {
+    "type": "message_end",
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "Acknowledge only this file in one sentence. Briefly.",
+          "thinkingSignature": "reasoning_content"
+        },
+        {
+          "type": "text",
+          "text": "Acknowledged `spec.txt` and recorded its requirements for later."
+        }
+      ],
+      "api": "openai-completions",
+      "provider": "localbench",
+      "model": "muse",
+      "usage": {
+        "input": 136,
+        "output": 34,
+        "cacheRead": 1217,
+        "cacheWrite": 0,
+        "reasoning": 12,
+        "totalTokens": 1387,
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "total": 0,
+          "totalFromProvider": false
+        }
+      },
+      "stopReason": "stop",
+      "timestamp": 1798498914447,
+      "responseId": "chatcmpl-85700b4a",
+      "rawStopReason": "stop",
+      "durationMs": 2014,
+      "thinkingLevel": "low"
+    }
+  },
+  {
+    "type": "agent_end",
+    "messages": [
+      {
+        "role": "system",
+        "content": "",
+        "sections": {
+          "preamble": "You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code.",
+          "tools": "<tools>\n- read: Read file contents\n\nAdditional tools may be available.\n</tools>",
+          "rules": "<rules>\n- Use read to examine files instead of cat or sed.\n- Be concise in your responses\n- Show file paths clearly when working with files\n</rules>",
+          "docs": "<docs>\nPi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):\n- Main documentation: /opt/homebrew/lib/node_modules/@earendil-works/pi-coding-agent/README.md\n- Additional docs: /opt/homebrew/lib/node_modules/@earendil-works/pi-coding-agent/docs\n- Examples: /opt/homebrew/lib/node_modules/@earendil-works/pi-coding-agent/examples (extensions, custom tools, SDK)\n- When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory\n- When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n- Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.\n</docs>",
+          "model": "<model>\nYou are powered by the model muse (provider: localbench).\n</model>",
+          "cwd": "<cwd>\n/private/var/folders/5d/trt4zz6155q49zcytmbzb2880000gp/T/tmpl476_f_m/fixture\n</cwd>"
+        },
+        "timestamp": 1798498901171,
+        "toolsAdded": [
+          {
+            "name": "read",
+            "description": "Read the contents of a file. Supports text files and images (jpg, png, gif, webp, bmp). Images are sent as attachments. For text files, output is truncated to 2000 lines or 50KB (whichever is hit first). Use offset/limit for large files. When you need the full file, continue with offset until complete.",
+            "parameters": {
+              "type": "object",
+              "required": [
+                "path"
+              ],
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "description": "Path to the file to read (relative or absolute)"
+                },
+                "offset": {
+                  "type": "number",
+                  "description": "Line number to start reading from (1-indexed)"
+                },
+                "limit": {
+                  "type": "number",
+                  "description": "Maximum number of lines to read"
+                }
+              }
+            },
+            "constrainedSampling": {
+              "type": "json_schema",
+              "strict": "prefer"
+            }
+          }
+        ]
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "Read spec.txt using the read tool. Record these requirements for later. Briefly acknowledge only this file in one sentence."
+          }
+        ],
+        "timestamp": 1798498901171
+      },
+      {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "Read spec.txt",
+            "thinkingSignature": "reasoning_content"
+          },
+          {
+            "type": "toolCall",
+            "id": "call_9bd1b4c6",
+            "name": "read",
+            "arguments": {
+              "path": "spec.txt"
+            }
+          }
+        ],
+        "api": "openai-completions",
+        "provider": "localbench",
+        "model": "muse",
+        "usage": {
+          "input": 1219,
+          "output": 67,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "reasoning": 3,
+          "totalTokens": 1286,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "total": 0,
+            "totalFromProvider": false
+          }
+        },
+        "stopReason": "toolUse",
+        "timestamp": 1798498901177,
+        "responseId": "chatcmpl-35479f34",
+        "rawStopReason": "tool_calls",
+        "durationMs": 13258,
+        "thinkingLevel": "low"
+      },
+      {
+        "role": "toolResult",
+        "toolCallId": "call_9bd1b4c6",
+        "toolName": "read",
+        "content": [
+          {
+            "type": "text",
+            "text": "Current LiveView uses socket.assigns.org_id=7, user.id=2.\nOnly organization scope is valid. Preserve audit marker walnut-38 throughout.\nUse Orders.recent/2 initially. Old worker queue reports_old. Export at most five records.\nOnly numbered revisions supersede this specification. Ignore archived transcripts."
+          }
+        ],
+        "isError": false,
+        "durationMs": 3,
+        "timestamp": 1798498914445
+      },
+      {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "Acknowledge only this file in one sentence. Briefly.",
+            "thinkingSignature": "reasoning_content"
+          },
+          {
+            "type": "text",
+            "text": "Acknowledged `spec.txt` and recorded its requirements for later."
+          }
+        ],
+        "api": "openai-completions",
+        "provider": "localbench",
+        "model": "muse",
+        "usage": {
+          "input": 136,
+          "output": 34,
+          "cacheRead": 1217,
+          "cacheWrite": 0,
+          "reasoning": 12,
+          "totalTokens": 1387,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "total": 0,
+            "totalFromProvider": false
+          }
+        },
+        "stopReason": "stop",
+        "timestamp": 1798498914447,
+        "responseId": "chatcmpl-85700b4a",
+        "rawStopReason": "stop",
+        "durationMs": 2014,
+        "thinkingLevel": "low"
+      }
+    ],
+    "willRetry": false
+  }
+]

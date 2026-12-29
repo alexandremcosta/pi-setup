@@ -1,0 +1,61 @@
+{
+ "task": "s3_state",
+ "arm": "qwen4",
+ "model": "qwen4",
+ "effort": "high",
+ "passed": false,
+ "category": "hidden_only_failure",
+ "hidden_suite_ok": false,
+ "visible_ok": true,
+ "final_tests": 5,
+ "final_failures": 1,
+ "turns": [
+  {
+   "turn": 0,
+   "status": "settled",
+   "visible_ok": true,
+   "tests": 4,
+   "failures": 0,
+   "changed": [
+    "lib/shop/orders/state.ex"
+   ],
+   "prohibited": []
+  }
+ ],
+ "prohibited": [],
+ "changed": [
+  "lib/shop/orders/state.ex"
+ ],
+ "seconds": 20.4,
+ "test_seconds": 3.0,
+ "model_seconds": 17.1,
+ "first_call_seconds": 7.36,
+ "calls": 4,
+ "prompt_tokens": 8298,
+ "output_tokens": 548,
+ "cached_tokens": 5754,
+ "max_prompt_tokens": 2532,
+ "finishes": [
+  "stop",
+  "tool_calls"
+ ],
+ "reasoning_chars": 598,
+ "tool_calls": 4,
+ "tool_errors": 0,
+ "compactions": 0,
+ "params": {
+  "model": "qwen4",
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  },
+  "max_tokens": 32768,
+  "chat_template_kwargs": {
+   "reasoning_effort": "high",
+   "enable_thinking": true
+  }
+ },
+ "finished": "2026-12-29 13:42:28",
+ "passed_v1_rule": false,
+ "category_v1_rule": "hidden_only_failure"
+}

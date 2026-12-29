@@ -1,0 +1,120 @@
+{
+ "model": "muse",
+ "messages": [
+  {
+   "role": "system",
+   "content": "You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code.\n\n<tools>\n- read: Read file contents\n- edit: Make precise file edits with exact text replacement, including multiple disjoint edits in one call\n- write: Create or overwrite files\n\nAdditional tools may be available.\n</tools>\n\n<rules>\n- Use read to examine files instead of cat or sed.\n- Use edit for targeted changes. Batch changes to one file in a single call.\n- Each edits[].oldText must exactly and uniquely match the original file. Keep matches short and non-overlapping; merge nearby changes without including large unchanged regions.\n- Use write only for new files or complete rewrites.\n- Be concise in your responses\n- Show file paths clearly when working with files\n</rules>\n\n<docs>\nPi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):\n- Main documentation: /opt/homebrew/lib/node_modules/@earendil-works/pi-coding-agent/README.md\n- Additional docs: /opt/homebrew/lib/node_modules/@earendil-works/pi-coding-agent/docs\n- Examples: /opt/homebrew/lib/node_modules/@earendil-works/pi-coding-agent/examples (extensions, custom tools, SDK)\n- When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory\n- When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n- Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.\n</docs>\n\n<model>\nYou are powered by the model muse (provider: localbench).\n</model>\n\n<cwd>\n/private/tmp/rt-hszx_943/app\n</cwd>"
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "text",
+     "text": "Product input needs cleaning in `Shop.Catalog.Product.changeset/2`: trim surrounding whitespace from `sku` and `name`, store `sku` in upper case, and reject names longer than 120 characters. A sku or name that is only whitespace is invalid.\n\nYou are working in an Elixir project (Phoenix LiveView, Ecto, PostgreSQL, Oban). Your tools are read, edit and write; you cannot run commands. The tests are run for you after you finish, and you get the output if they fail. Do not modify anything under test/ or config/, or mix.exs. Make the change in lib/ and, if needed, priv/.\n\nProject files:\nconfig/config.exs\nlib/shop/accounts/organization.ex\nlib/shop/accounts/user.ex\nlib/shop/application.ex\nlib/shop/audit.ex\nlib/shop/audit/entry.ex\nlib/shop/billing.ex\nlib/shop/billing/ledger.ex\nlib/shop/billing/ledger_entry.ex\nlib/shop/billing/payment.ex\nlib/shop/catalog.ex\nlib/shop/catalog/product.ex\nlib/shop/events.ex\nlib/shop/inventory.ex\nlib/shop/inventory/movement.ex\nlib/shop/inventory/stock_item.ex\nlib/shop/money.ex\nlib/shop/notifications.ex\nlib/shop/notifications/notification.ex\nlib/shop/orders.ex\nlib/shop/orders/line_item.ex\nlib/shop/orders/order.ex\nlib/shop/orders/state.ex\nlib/shop/repo.ex\nlib/shop/reports.ex\nlib/shop/scope.ex\nlib/shop/workers/notify_worker.ex\nlib/shop_web/auth.ex\nlib/shop_web/endpoint.ex\nlib/shop_web/live/catalog_live.ex\nlib/shop_web/live/orders_live.ex\nlib/shop_web/router.ex\nmix.exs\nmix.lock\npriv/repo/migrations/20260101000000_init.exs\ntest/regression_test.exs\ntest/support/conn_case.ex\ntest/support/data_case.ex\ntest/support/fixtures.ex\ntest/test_helper.exs\ntest/visible_test.exs\n"
+    }
+   ]
+  }
+ ],
+ "stream": true,
+ "stream_options": {
+  "include_usage": true
+ },
+ "max_tokens": 32768,
+ "tools": [
+  {
+   "type": "function",
+   "function": {
+    "name": "read",
+    "description": "Read the contents of a file. Supports text files and images (jpg, png, gif, webp, bmp). Images are sent as attachments. For text files, output is truncated to 2000 lines or 50KB (whichever is hit first). Use offset/limit for large files. When you need the full file, continue with offset until complete.",
+    "parameters": {
+     "type": "object",
+     "required": [
+      "path"
+     ],
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Path to the file to read (relative or absolute)"
+      },
+      "offset": {
+       "type": "number",
+       "description": "Line number to start reading from (1-indexed)"
+      },
+      "limit": {
+       "type": "number",
+       "description": "Maximum number of lines to read"
+      }
+     }
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "edit",
+    "description": "Edit a single file using exact text replacement. Every edits[].oldText must match a unique, non-overlapping region of the original file. If two changes affect the same block or nearby lines, merge them into one edit instead of emitting overlapping edits. Do not include large unchanged regions just to connect distant changes.",
+    "parameters": {
+     "type": "object",
+     "required": [
+      "path",
+      "edits"
+     ],
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Path to the file to edit (relative or absolute)"
+      },
+      "edits": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "required": [
+         "oldText",
+         "newText"
+        ],
+        "properties": {
+         "oldText": {
+          "type": "string",
+          "description": "Exact text for one targeted replacement. It must be unique in the original file and must not overlap with any other edits[].oldText in the same call."
+         },
+         "newText": {
+          "type": "string",
+          "description": "Replacement text for this targeted edit."
+         }
+        }
+       },
+       "description": "One or more targeted replacements. Each edit is matched against the original file, not incrementally. Do not include overlapping or nested edits. If two changes touch the same block or nearby lines, merge them into one edit instead."
+      }
+     }
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "write",
+    "description": "Write content to a file. Creates the file if it doesn't exist, overwrites if it does. Automatically creates parent directories.",
+    "parameters": {
+     "type": "object",
+     "required": [
+      "path",
+      "content"
+     ],
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Path to the file to write (relative or absolute)"
+      },
+      "content": {
+       "type": "string",
+       "description": "Content to write to the file"
+      }
+     }
+    }
+   }
+  }
+ ],
+ "chat_template_kwargs": {
+  "reasoning_effort": "low"
+ }
+}

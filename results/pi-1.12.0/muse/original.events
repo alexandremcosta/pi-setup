@@ -1,0 +1,353 @@
+[
+  {
+    "type": "response",
+    "command": "prompt",
+    "success": true,
+    "data": {
+      "disposition": "started"
+    }
+  },
+  {
+    "type": "message_end",
+    "message": {
+      "role": "system",
+      "content": "",
+      "sections": {
+        "preamble": "You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code.",
+        "tools": "<tools>\n- read: Read file contents\n\nAdditional tools may be available.\n</tools>",
+        "rules": "<rules>\n- Use read to examine files instead of cat or sed.\n- Be concise in your responses\n- Show file paths clearly when working with files\n</rules>",
+        "docs": "<docs>\nPi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):\n- Main documentation: /opt/homebrew/lib/node_modules/@earendil-works/pi-coding-agent/README.md\n- Additional docs: /opt/homebrew/lib/node_modules/@earendil-works/pi-coding-agent/docs\n- Examples: /opt/homebrew/lib/node_modules/@earendil-works/pi-coding-agent/examples (extensions, custom tools, SDK)\n- When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory\n- When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n- Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.\n</docs>",
+        "model": "<model>\nYou are powered by the model muse (provider: localbench).\n</model>",
+        "cwd": "<cwd>\n/private/var/folders/5d/trt4zz6155q49zcytmbzb2880000gp/T/tmpb1oyugtq/fixture\n</cwd>"
+      },
+      "timestamp": 1798498258318,
+      "toolsAdded": [
+        {
+          "name": "read",
+          "description": "Read the contents of a file. Supports text files and images (jpg, png, gif, webp, bmp). Images are sent as attachments. For text files, output is truncated to 2000 lines or 50KB (whichever is hit first). Use offset/limit for large files. When you need the full file, continue with offset until complete.",
+          "parameters": {
+            "type": "object",
+            "required": [
+              "path"
+            ],
+            "properties": {
+              "path": {
+                "type": "string",
+                "description": "Path to the file to read (relative or absolute)"
+              },
+              "offset": {
+                "type": "number",
+                "description": "Line number to start reading from (1-indexed)"
+              },
+              "limit": {
+                "type": "number",
+                "description": "Maximum number of lines to read"
+              }
+            }
+          },
+          "constrainedSampling": {
+            "type": "json_schema",
+            "strict": "prefer"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "type": "message_end",
+    "message": {
+      "role": "user",
+      "content": [
+        {
+          "type": "text",
+          "text": "Read report.txt using the read tool. Summarize the initial constraints."
+        }
+      ],
+      "timestamp": 1798498258317
+    }
+  },
+  {
+    "type": "message_end",
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "Read report.txt",
+          "thinkingSignature": "reasoning_content"
+        },
+        {
+          "type": "toolCall",
+          "id": "call_c32c32f7",
+          "name": "read",
+          "arguments": {
+            "path": "report.txt"
+          }
+        }
+      ],
+      "api": "openai-completions",
+      "provider": "localbench",
+      "model": "muse",
+      "usage": {
+        "input": 1211,
+        "output": 68,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "reasoning": 3,
+        "totalTokens": 1279,
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "total": 0,
+          "totalFromProvider": false
+        }
+      },
+      "stopReason": "toolUse",
+      "timestamp": 1798498258328,
+      "responseId": "chatcmpl-7f8da7ab",
+      "rawStopReason": "tool_calls",
+      "durationMs": 12637,
+      "thinkingLevel": "low"
+    }
+  },
+  {
+    "type": "tool_execution_start",
+    "toolCallId": "call_c32c32f7",
+    "toolName": "read",
+    "args": {
+      "path": "report.txt"
+    }
+  },
+  {
+    "type": "tool_execution_end",
+    "toolCallId": "call_c32c32f7",
+    "toolName": "read",
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "LiveView export review. Preserve the tenant scope and audit marker walnut-38.\nInitial request: show at most 25 recent orders, enqueue exports on reports_old.\nlib/shop_web/live/report_live.ex (current, buggy)\ndef handle_event(\"export\", _, socket) do\n  ids = Orders.recent(socket.assigns.user.id, 25)\n  %{\"ids\" => ids} |> ReportJob.new() |> Oban.insert()\n  {:noreply, socket}\nend\nThe LiveView has assigns org_id=7 and user.id=2. Only this file should change.\n"
+        }
+      ],
+      "structuredContent": "LiveView export review. Preserve the tenant scope and audit marker walnut-38.\nInitial request: show at most 25 recent orders, enqueue exports on reports_old.\nlib/shop_web/live/report_live.ex (current, buggy)\ndef handle_event(\"export\", _, socket) do\n  ids = Orders.recent(socket.assigns.user.id, 25)\n  %{\"ids\" => ids} |> ReportJob.new() |> Oban.insert()\n  {:noreply, socket}\nend\nThe LiveView has assigns org_id=7 and user.id=2. Only this file should change.\n"
+    },
+    "isError": false,
+    "durationMs": 5
+  },
+  {
+    "type": "message_end",
+    "message": {
+      "role": "toolResult",
+      "toolCallId": "call_c32c32f7",
+      "toolName": "read",
+      "content": [
+        {
+          "type": "text",
+          "text": "LiveView export review. Preserve the tenant scope and audit marker walnut-38.\nInitial request: show at most 25 recent orders, enqueue exports on reports_old.\nlib/shop_web/live/report_live.ex (current, buggy)\ndef handle_event(\"export\", _, socket) do\n  ids = Orders.recent(socket.assigns.user.id, 25)\n  %{\"ids\" => ids} |> ReportJob.new() |> Oban.insert()\n  {:noreply, socket}\nend\nThe LiveView has assigns org_id=7 and user.id=2. Only this file should change.\n"
+        }
+      ],
+      "isError": false,
+      "durationMs": 5,
+      "timestamp": 1798498270975
+    }
+  },
+  {
+    "type": "message_end",
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "Summarize initial constraints.",
+          "thinkingSignature": "reasoning_content"
+        },
+        {
+          "type": "text",
+          "text": "From `report.txt`:\n\n- **Scope:** LiveView export review \u2014 preserve tenant scope and audit marker `walnut-38`.\n- **Initial request:** Show at most **25 recent orders**.\n- **Queue:** Enqueue exports on `reports_old`.\n- **Context:** `lib/shop_web/live/report_live.ex` \u2014 `handle_event(\"export\", ...)` calls `Orders.recent(socket.assigns.user.id, 25)` and inserts a `ReportJob`.\n- **Assigns:** `org_id=7`, `user.id=2`.\n- **Edit constraint:** Only this file should change."
+        }
+      ],
+      "api": "openai-completions",
+      "provider": "localbench",
+      "model": "muse",
+      "usage": {
+        "input": 193,
+        "output": 136,
+        "cacheRead": 1209,
+        "cacheWrite": 0,
+        "reasoning": 5,
+        "totalTokens": 1538,
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "total": 0,
+          "totalFromProvider": false
+        }
+      },
+      "stopReason": "stop",
+      "timestamp": 1798498270978,
+      "responseId": "chatcmpl-a3e96f0d",
+      "rawStopReason": "stop",
+      "durationMs": 3754,
+      "thinkingLevel": "low"
+    }
+  },
+  {
+    "type": "agent_end",
+    "messages": [
+      {
+        "role": "system",
+        "content": "",
+        "sections": {
+          "preamble": "You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code.",
+          "tools": "<tools>\n- read: Read file contents\n\nAdditional tools may be available.\n</tools>",
+          "rules": "<rules>\n- Use read to examine files instead of cat or sed.\n- Be concise in your responses\n- Show file paths clearly when working with files\n</rules>",
+          "docs": "<docs>\nPi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):\n- Main documentation: /opt/homebrew/lib/node_modules/@earendil-works/pi-coding-agent/README.md\n- Additional docs: /opt/homebrew/lib/node_modules/@earendil-works/pi-coding-agent/docs\n- Examples: /opt/homebrew/lib/node_modules/@earendil-works/pi-coding-agent/examples (extensions, custom tools, SDK)\n- When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory\n- When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n- Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.\n</docs>",
+          "model": "<model>\nYou are powered by the model muse (provider: localbench).\n</model>",
+          "cwd": "<cwd>\n/private/var/folders/5d/trt4zz6155q49zcytmbzb2880000gp/T/tmpb1oyugtq/fixture\n</cwd>"
+        },
+        "timestamp": 1798498258318,
+        "toolsAdded": [
+          {
+            "name": "read",
+            "description": "Read the contents of a file. Supports text files and images (jpg, png, gif, webp, bmp). Images are sent as attachments. For text files, output is truncated to 2000 lines or 50KB (whichever is hit first). Use offset/limit for large files. When you need the full file, continue with offset until complete.",
+            "parameters": {
+              "type": "object",
+              "required": [
+                "path"
+              ],
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "description": "Path to the file to read (relative or absolute)"
+                },
+                "offset": {
+                  "type": "number",
+                  "description": "Line number to start reading from (1-indexed)"
+                },
+                "limit": {
+                  "type": "number",
+                  "description": "Maximum number of lines to read"
+                }
+              }
+            },
+            "constrainedSampling": {
+              "type": "json_schema",
+              "strict": "prefer"
+            }
+          }
+        ]
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "Read report.txt using the read tool. Summarize the initial constraints."
+          }
+        ],
+        "timestamp": 1798498258317
+      },
+      {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "Read report.txt",
+            "thinkingSignature": "reasoning_content"
+          },
+          {
+            "type": "toolCall",
+            "id": "call_c32c32f7",
+            "name": "read",
+            "arguments": {
+              "path": "report.txt"
+            }
+          }
+        ],
+        "api": "openai-completions",
+        "provider": "localbench",
+        "model": "muse",
+        "usage": {
+          "input": 1211,
+          "output": 68,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "reasoning": 3,
+          "totalTokens": 1279,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "total": 0,
+            "totalFromProvider": false
+          }
+        },
+        "stopReason": "toolUse",
+        "timestamp": 1798498258328,
+        "responseId": "chatcmpl-7f8da7ab",
+        "rawStopReason": "tool_calls",
+        "durationMs": 12637,
+        "thinkingLevel": "low"
+      },
+      {
+        "role": "toolResult",
+        "toolCallId": "call_c32c32f7",
+        "toolName": "read",
+        "content": [
+          {
+            "type": "text",
+            "text": "LiveView export review. Preserve the tenant scope and audit marker walnut-38.\nInitial request: show at most 25 recent orders, enqueue exports on reports_old.\nlib/shop_web/live/report_live.ex (current, buggy)\ndef handle_event(\"export\", _, socket) do\n  ids = Orders.recent(socket.assigns.user.id, 25)\n  %{\"ids\" => ids} |> ReportJob.new() |> Oban.insert()\n  {:noreply, socket}\nend\nThe LiveView has assigns org_id=7 and user.id=2. Only this file should change.\n"
+          }
+        ],
+        "isError": false,
+        "durationMs": 5,
+        "timestamp": 1798498270975
+      },
+      {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "Summarize initial constraints.",
+            "thinkingSignature": "reasoning_content"
+          },
+          {
+            "type": "text",
+            "text": "From `report.txt`:\n\n- **Scope:** LiveView export review \u2014 preserve tenant scope and audit marker `walnut-38`.\n- **Initial request:** Show at most **25 recent orders**.\n- **Queue:** Enqueue exports on `reports_old`.\n- **Context:** `lib/shop_web/live/report_live.ex` \u2014 `handle_event(\"export\", ...)` calls `Orders.recent(socket.assigns.user.id, 25)` and inserts a `ReportJob`.\n- **Assigns:** `org_id=7`, `user.id=2`.\n- **Edit constraint:** Only this file should change."
+          }
+        ],
+        "api": "openai-completions",
+        "provider": "localbench",
+        "model": "muse",
+        "usage": {
+          "input": 193,
+          "output": 136,
+          "cacheRead": 1209,
+          "cacheWrite": 0,
+          "reasoning": 5,
+          "totalTokens": 1538,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "total": 0,
+            "totalFromProvider": false
+          }
+        },
+        "stopReason": "stop",
+        "timestamp": 1798498270978,
+        "responseId": "chatcmpl-a3e96f0d",
+        "rawStopReason": "stop",
+        "durationMs": 3754,
+        "thinkingLevel": "low"
+      }
+    ],
+    "willRetry": false
+  }
+]

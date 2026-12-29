@@ -1,0 +1,59 @@
+{
+ "task": "t02_lots",
+ "arm": "A",
+ "model": "qwen4",
+ "effort": "high",
+ "passed": true,
+ "category": "passed",
+ "hidden_suite_ok": true,
+ "visible_ok": true,
+ "final_tests": 10,
+ "final_failures": 0,
+ "turns": [
+  {
+   "turn": 0,
+   "status": "settled",
+   "visible_ok": true,
+   "tests": 4,
+   "failures": 0,
+   "changed": [
+    "lib/shop/lots.ex"
+   ],
+   "prohibited": []
+  }
+ ],
+ "prohibited": [],
+ "changed": [
+  "lib/shop/lots.ex"
+ ],
+ "seconds": 257.9,
+ "test_seconds": 2.9,
+ "model_seconds": 254.5,
+ "first_call_seconds": 9.37,
+ "calls": 10,
+ "prompt_tokens": 79046,
+ "output_tokens": 8223,
+ "cached_tokens": 68578,
+ "max_prompt_tokens": 15361,
+ "finishes": [
+  "stop",
+  "tool_calls"
+ ],
+ "reasoning_chars": 20303,
+ "tool_calls": 17,
+ "tool_errors": 0,
+ "compactions": 0,
+ "params": {
+  "model": "qwen4",
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  },
+  "max_tokens": 8192,
+  "chat_template_kwargs": {
+   "reasoning_effort": "high",
+   "enable_thinking": true
+  }
+ },
+ "finished": "2026-12-28 18:18:09"
+}

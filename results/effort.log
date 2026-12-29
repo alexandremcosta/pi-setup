@@ -1,0 +1,55 @@
+['muse', 'Muse-Glimmer-1.5-30B-QAT-INT4-DFlash2-MLX-4bit', 'qwen4']
+muse fixed0 preflight
+muse fixed0 376 tokens
+muse fixed0 6.45 {'prompt_tokens': 376, 'completion_tokens': 260, 'total_tokens': 636, 'input_tokens': 376, 'output_tokens': 260, 'prompt_tokens_details': {'cached_tokens': 0}, 'completion_tokens_details': {'reasoning_tokens': 178}, 'time_to_first_token': 1.29, 'total_time': 6.44, 'prompt_eval_duration': 1.29, 'generation_duration': 5.16, 'prompt_tokens_per_second': 292.2, 'generation_tokens_per_second': 50.41} stop {'queue': True, 'attempts': True, 'unique': True, 'audit': True, 'routes': True, 'delays': True, 'exact_keys': True} eligible
+muse fixed1 preflight
+muse fixed1 3134 tokens
+muse fixed1 15.72 {'prompt_tokens': 3134, 'completion_tokens': 263, 'total_tokens': 3397, 'input_tokens': 3134, 'output_tokens': 263, 'prompt_tokens_details': {'cached_tokens': 374}, 'completion_tokens_details': {'reasoning_tokens': 181}, 'time_to_first_token': 8.01, 'total_time': 15.71, 'prompt_eval_duration': 8.01, 'generation_duration': 7.7, 'prompt_tokens_per_second': 344.54, 'generation_tokens_per_second': 34.15} stop {'queue': True, 'attempts': True, 'unique': True, 'audit': True, 'routes': True, 'delays': True, 'exact_keys': True} eligible
+muse fixed2 preflight
+muse fixed2 6014 tokens
+muse fixed2 17.11 {'prompt_tokens': 6014, 'completion_tokens': 229, 'total_tokens': 6243, 'input_tokens': 6014, 'output_tokens': 229, 'prompt_tokens_details': {'cached_tokens': 3132}, 'completion_tokens_details': {'reasoning_tokens': 147}, 'time_to_first_token': 8.74, 'total_time': 17.1, 'prompt_eval_duration': 8.74, 'generation_duration': 8.35, 'prompt_tokens_per_second': 329.59, 'generation_tokens_per_second': 27.42} stop {'queue': True, 'attempts': True, 'unique': True, 'audit': True, 'routes': True, 'delays': True, 'exact_keys': True} eligible
+muse fixed3 preflight
+muse fixed3 11422 tokens
+muse fixed3 29.77 {'prompt_tokens': 11422, 'completion_tokens': 212, 'total_tokens': 11634, 'input_tokens': 11422, 'output_tokens': 212, 'prompt_tokens_details': {'cached_tokens': 4096}, 'completion_tokens_details': {'reasoning_tokens': 130}, 'time_to_first_token': 22.79, 'total_time': 29.73, 'prompt_eval_duration': 22.79, 'generation_duration': 6.94, 'prompt_tokens_per_second': 321.45, 'generation_tokens_per_second': 30.55} stop {'queue': True, 'attempts': True, 'unique': True, 'audit': True, 'routes': True, 'delays': True, 'exact_keys': True} eligible
+muse fixed4 preflight
+muse fixed4 19983 tokens
+muse fixed4 38.6 {'prompt_tokens': 19983, 'completion_tokens': 306, 'total_tokens': 20289, 'input_tokens': 19983, 'output_tokens': 306, 'prompt_tokens_details': {'cached_tokens': 11420}, 'completion_tokens_details': {'reasoning_tokens': 224}, 'time_to_first_token': 28.68, 'total_time': 38.51, 'prompt_eval_duration': 28.68, 'generation_duration': 9.84, 'prompt_tokens_per_second': 298.58, 'generation_tokens_per_second': 31.11} stop {'queue': True, 'attempts': True, 'unique': True, 'audit': True, 'routes': True, 'delays': True, 'exact_keys': True} eligible
+muse replay preflight
+muse replay 443 tokens
+muse replay 9.55 {'prompt_tokens': 443, 'completion_tokens': 345, 'total_tokens': 788, 'input_tokens': 443, 'output_tokens': 345, 'prompt_tokens_details': {'cached_tokens': 0}, 'completion_tokens_details': {'reasoning_tokens': 263}, 'time_to_first_token': 1.74, 'total_time': 9.54, 'prompt_eval_duration': 1.74, 'generation_duration': 7.8, 'prompt_tokens_per_second': 254.78, 'generation_tokens_per_second': 44.21} stop {'queue': True, 'attempts': True, 'unique': True, 'audit': True, 'routes': True, 'delays': True, 'exact_keys': True} eligible
+muse clean preflight
+muse clean 347 tokens
+muse clean 7.08 {'prompt_tokens': 347, 'completion_tokens': 245, 'total_tokens': 592, 'input_tokens': 347, 'output_tokens': 245, 'prompt_tokens_details': {'cached_tokens': 0}, 'completion_tokens_details': {'reasoning_tokens': 163}, 'time_to_first_token': 1.39, 'total_time': 7.08, 'prompt_eval_duration': 1.39, 'generation_duration': 5.69, 'prompt_tokens_per_second': 248.96, 'generation_tokens_per_second': 43.09} stop {'queue': True, 'attempts': True, 'unique': True, 'audit': True, 'routes': True, 'delays': True, 'exact_keys': True} eligible
+qwen4 fixed0 preflight
+qwen4 fixed0 270 tokens
+qwen4 fixed0 3.64 {'prompt_tokens': 270, 'completion_tokens': 100, 'total_tokens': 370, 'input_tokens': 270, 'output_tokens': 100, 'prompt_tokens_details': {'cached_tokens': 0}, 'completion_tokens_details': {'reasoning_tokens': 0}, 'time_to_first_token': 2.07, 'total_time': 3.64, 'prompt_eval_duration': 2.07, 'generation_duration': 1.56, 'prompt_tokens_per_second': 130.2, 'generation_tokens_per_second': 63.93} stop None eligible
+qwen4 fixed1 preflight
+qwen4 fixed1 3417 tokens
+qwen4 fixed1 4.17 {'prompt_tokens': 3417, 'completion_tokens': 58, 'total_tokens': 3475, 'input_tokens': 3417, 'output_tokens': 58, 'prompt_tokens_details': {'cached_tokens': 0}, 'completion_tokens_details': {'reasoning_tokens': 0}, 'time_to_first_token': 3.2, 'total_time': 4.16, 'prompt_eval_duration': 3.2, 'generation_duration': 0.96, 'prompt_tokens_per_second': 1067.22, 'generation_tokens_per_second': 60.53} stop {'queue': True, 'attempts': True, 'unique': True, 'audit': True, 'routes': False, 'delays': True, 'exact_keys': True} eligible
+qwen4 live1 preflight
+qwen4 live1 3437 tokens
+qwen4 live1 4.3 {'prompt_tokens': 3437, 'completion_tokens': 99, 'total_tokens': 3536, 'input_tokens': 3437, 'output_tokens': 99, 'prompt_tokens_details': {'cached_tokens': 265}, 'completion_tokens_details': {'reasoning_tokens': 0}, 'time_to_first_token': 3.0, 'total_time': 4.29, 'prompt_eval_duration': 3.0, 'generation_duration': 1.29, 'prompt_tokens_per_second': 1058.82, 'generation_tokens_per_second': 76.55} stop None eligible
+qwen4 fixed2 preflight
+qwen4 fixed2 6820 tokens
+qwen4 fixed2 4.72 {'prompt_tokens': 6820, 'completion_tokens': 59, 'total_tokens': 6879, 'input_tokens': 6820, 'output_tokens': 59, 'prompt_tokens_details': {'cached_tokens': 3412}, 'completion_tokens_details': {'reasoning_tokens': 0}, 'time_to_first_token': 3.68, 'total_time': 4.71, 'prompt_eval_duration': 3.68, 'generation_duration': 1.02, 'prompt_tokens_per_second': 924.89, 'generation_tokens_per_second': 57.81} stop {'queue': True, 'attempts': True, 'unique': True, 'audit': True, 'routes': True, 'delays': True, 'exact_keys': True} eligible
+qwen4 live2 preflight
+qwen4 live2 6860 tokens
+qwen4 live2 5.29 {'prompt_tokens': 6860, 'completion_tokens': 100, 'total_tokens': 6960, 'input_tokens': 6860, 'output_tokens': 100, 'prompt_tokens_details': {'cached_tokens': 3432}, 'completion_tokens_details': {'reasoning_tokens': 0}, 'time_to_first_token': 3.87, 'total_time': 5.29, 'prompt_eval_duration': 3.87, 'generation_duration': 1.41, 'prompt_tokens_per_second': 885.2, 'generation_tokens_per_second': 70.78} stop None eligible
+qwen4 fixed3 preflight
+qwen4 fixed3 13238 tokens
+qwen4 fixed3 8.15 {'prompt_tokens': 13238, 'completion_tokens': 80, 'total_tokens': 13318, 'input_tokens': 13238, 'output_tokens': 80, 'prompt_tokens_details': {'cached_tokens': 6815}, 'completion_tokens_details': {'reasoning_tokens': 0}, 'time_to_first_token': 6.87, 'total_time': 8.14, 'prompt_eval_duration': 6.87, 'generation_duration': 1.27, 'prompt_tokens_per_second': 934.99, 'generation_tokens_per_second': 63.09} stop {'queue': True, 'attempts': True, 'unique': True, 'audit': True, 'routes': True, 'delays': True, 'exact_keys': True} eligible
+qwen4 live3 preflight
+qwen4 live3 13298 tokens
+qwen4 live3 8.5 {'prompt_tokens': 13298, 'completion_tokens': 100, 'total_tokens': 13398, 'input_tokens': 13298, 'output_tokens': 100, 'prompt_tokens_details': {'cached_tokens': 6855}, 'completion_tokens_details': {'reasoning_tokens': 0}, 'time_to_first_token': 7.13, 'total_time': 8.49, 'prompt_eval_duration': 7.13, 'generation_duration': 1.36, 'prompt_tokens_per_second': 903.59, 'generation_tokens_per_second': 73.78} stop None eligible
+qwen4 fixed4 preflight
+qwen4 fixed4 23416 tokens
+qwen4 fixed4 12.74 {'prompt_tokens': 23416, 'completion_tokens': 81, 'total_tokens': 23497, 'input_tokens': 23416, 'output_tokens': 81, 'prompt_tokens_details': {'cached_tokens': 13233}, 'completion_tokens_details': {'reasoning_tokens': 0}, 'time_to_first_token': 11.42, 'total_time': 12.72, 'prompt_eval_duration': 11.42, 'generation_duration': 1.3, 'prompt_tokens_per_second': 891.49, 'generation_tokens_per_second': 62.26} stop {'queue': True, 'attempts': True, 'unique': True, 'audit': True, 'routes': True, 'delays': True, 'exact_keys': True} eligible
+qwen4 live4 preflight
+qwen4 live4 23496 tokens
+qwen4 live4 12.89 {'prompt_tokens': 23496, 'completion_tokens': 101, 'total_tokens': 23597, 'input_tokens': 23496, 'output_tokens': 101, 'prompt_tokens_details': {'cached_tokens': 13293}, 'completion_tokens_details': {'reasoning_tokens': 0}, 'time_to_first_token': 11.37, 'total_time': 12.88, 'prompt_eval_duration': 11.37, 'generation_duration': 1.51, 'prompt_tokens_per_second': 897.32, 'generation_tokens_per_second': 66.8} stop None eligible
+qwen4 replay preflight
+qwen4 replay 347 tokens
+qwen4 replay 2.32 {'prompt_tokens': 347, 'completion_tokens': 101, 'total_tokens': 448, 'input_tokens': 347, 'output_tokens': 101, 'prompt_tokens_details': {'cached_tokens': 33}, 'completion_tokens_details': {'reasoning_tokens': 0}, 'time_to_first_token': 0.74, 'total_time': 2.32, 'prompt_eval_duration': 0.74, 'generation_duration': 1.58, 'prompt_tokens_per_second': 424.52, 'generation_tokens_per_second': 63.97} stop None eligible
+qwen4 clean preflight
+qwen4 clean 241 tokens
+qwen4 clean 2.1 {'prompt_tokens': 241, 'completion_tokens': 101, 'total_tokens': 342, 'input_tokens': 241, 'output_tokens': 101, 'prompt_tokens_details': {'cached_tokens': 33}, 'completion_tokens_details': {'reasoning_tokens': 0}, 'time_to_first_token': 0.43, 'total_time': 2.09, 'prompt_eval_duration': 0.43, 'generation_duration': 1.67, 'prompt_tokens_per_second': 486.96, 'generation_tokens_per_second': 60.57} stop None eligible

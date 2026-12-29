@@ -1,0 +1,338 @@
+--- a/lib/shop/accounts.ex
++++ b/lib/shop/accounts.ex
+@@ -0,0 +1,24 @@
++defmodule Shop.Accounts do
++  @moduledoc "Organizations and their users."
++  alias Shop.Repo
++  alias Shop.Accounts.Organization
++
++  @doc "The organization a caller belongs to, or `{:error, :not_found}` when it is gone."
++  def fetch_organization(org_id) do
++    case Repo.get(Organization, org_id) do
++      nil -> {:error, :not_found}
++      organization -> {:ok, organization}
++    end
++  end
++
++  @doc """
++  The currency an organization trades in. Orders of this organization are written in
++  it; `nil` when the organization is gone.
++  """
++  def organization_currency(org_id) do
++    case fetch_organization(org_id) do
++      {:ok, organization} -> organization.currency
++      {:error, :not_found} -> nil
++    end
++  end
++end
+--- a/lib/shop/accounts/organization.ex
++++ b/lib/shop/accounts/organization.ex
+@@ -3,6 +3,7 @@
+ 
+   schema "organizations" do
+     field :name, :string
++    field :currency, :string, default: "USD"
+     timestamps(type: :utc_datetime_usec)
+   end
+ end
+--- a/lib/shop/backfill.ex
++++ b/lib/shop/backfill.ex
+@@ -0,0 +1,69 @@
++defmodule Shop.Backfill do
++  @moduledoc """
++  Fills `orders.total_minor` and `orders.currency` for orders that were written
++  before the currency rollout.
++
++  `enqueue(org_id, batch_size)` starts the backfill of one organization. Each job
++  fills at most `batch_size` of that organization's orders that are still missing the
++  new columns and starts the next job while any are left, so the work can be
++  interrupted, resumed and repeated. Only unfilled rows are updated, with plain SQL,
++  so a filled order is never written a second time and its `updated_at` never changes.
++  """
++  alias Shop.Repo
++  alias Shop.Workers.BackfillWorker
++
++  @default_batch_size 500
++
++  @doc "Starts the backfill of one organization's orders."
++  def enqueue(org_id, batch_size \\ @default_batch_size) do
++    BackfillWorker.enqueue!(org_id, batch_size)
++  end
++
++  @doc """
++  Fills one batch of `org_id`'s orders and returns how many rows were filled.
++
++  The next job is enqueued in the same transaction, and only while unfilled orders
++  remain and this batch filled something, so a job that is run twice neither loops
++  nor touches a row that is already filled.
++  """
++  def fill_batch(org_id, currency, batch_size) do
++    Repo.transaction(fn ->
++      filled = fill(org_id, currency, batch_size)
++
++      if filled > 0 and unfilled_count(org_id) > 0 do
++        enqueue(org_id, batch_size)
++      end
++
++      filled
++    end)
++  end
++
++  defp fill(org_id, currency, batch_size) do
++    %{rows: rows} =
++      Repo.query!(
++        """
++        UPDATE orders SET total_minor = total_cents, currency = $2
++        WHERE id IN (
++          SELECT id FROM orders
++          WHERE org_id = $1 AND (total_minor IS NULL OR currency IS NULL)
++          ORDER BY id
++          LIMIT $3
++        )
++        RETURNING id
++        """,
++        [org_id, currency, batch_size]
++      )
++
++    length(rows)
++  end
++
++  defp unfilled_count(org_id) do
++    %{rows: [[count]]} =
++      Repo.query!(
++        "select count(*) from orders where org_id = $1 and (total_minor is null or currency is null)",
++        [org_id]
++      )
++
++    count
++  end
++end
+--- a/lib/shop/money.ex
++++ b/lib/shop/money.ex
+@@ -3,6 +3,10 @@
+   Money is always an integer number of cents. Never use floats.
+   """
+   def sum(amounts), do: Enum.reduce(amounts, 0, &(&1 + &2))
++
++  @doc "An amount with its currency, for example `12.50 EUR`."
++  def format(cents, currency) when is_integer(cents) and is_binary(currency),
++    do: format(cents) <> " " <> currency
+ 
+   def format(cents) when is_integer(cents) do
+     sign = if cents < 0, do: "-", else: ""
+--- a/lib/shop/orders.ex
++++ b/lib/shop/orders.ex
+@@ -4,7 +4,7 @@
+   status under the lock before doing anything else.
+   """
+   import Ecto.Query
+-  alias Shop.{Audit, Billing, Events, Inventory, Repo, Scope}
++  alias Shop.{Accounts, Audit, Billing, Events, Inventory, Repo, Scope}
+   alias Shop.Orders.{LineItem, Order, State}
+   alias Shop.Workers.NotifyWorker
+ 
+@@ -34,7 +34,16 @@
+       Repo.transaction(fn ->
+         lines = Enum.map(items, &price_line!(scope, &1))
+         total = Shop.Money.sum(Enum.map(lines, &(&1.quantity * &1.unit_price_cents)))
+-        order = Repo.insert!(%Order{org_id: scope.org_id, user_id: scope.user_id, total_cents: total})
++        # `total_cents` stays in step for the release that only knows it; both carry
++        # the same amount in the organization's currency.
++        order =
++          Repo.insert!(%Order{
++            org_id: scope.org_id,
++            user_id: scope.user_id,
++            total_cents: total,
++            total_minor: total,
++            currency: Accounts.organization_currency(scope.org_id)
++          })
+         Enum.each(lines, &Repo.insert!(%{&1 | order_id: order.id}))
+         Inventory.reserve!(scope.org_id, order.id, lines)
+         Audit.log!(scope, "order.created", "order", order.id)
+--- a/lib/shop/orders/order.ex
++++ b/lib/shop/orders/order.ex
+@@ -6,6 +6,10 @@
+     field :user_id, :integer
+     field :status, :string, default: "pending"
+     field :total_cents, :integer, default: 0
++    # Total in the order's own currency (a `bigint` column). Written next to
++    # `total_cents` until the old column goes away; see Shop.Backfill.
++    field :total_minor, :integer
++    field :currency, :string
+     has_many :line_items, Shop.Orders.LineItem
+     timestamps(type: :utc_datetime_usec)
+   end
+--- a/lib/shop/workers/backfill_worker.ex
++++ b/lib/shop/workers/backfill_worker.ex
+@@ -0,0 +1,42 @@
++defmodule Shop.Workers.BackfillWorker do
++  @moduledoc """
++  Job conventions for this project (see `Shop.Workers.NotifyWorker`): args carry ids
++  only, the job reloads its records scoped by `org_id`, a job whose organization is
++  gone returns `{:cancel, :not_found}` and performing a job twice has the effect of
++  doing it once.
++
++  Each run fills one batch of the organization's orders that are still missing
++  `total_minor` and `currency`, then hands the rest to the next job, so the work can
++  be interrupted and resumed.
++  """
++  use Oban.Worker, queue: :default, max_attempts: 5
++
++  alias Shop.{Backfill, Repo}
++  alias Shop.Accounts.Organization
++
++  @default_batch_size 500
++
++  @doc "Enqueues the backfill of one organization's orders."
++  def enqueue!(org_id, batch_size) do
++    %{"org_id" => org_id, "batch_size" => batch_size}
++    |> new()
++    |> Oban.insert!()
++  end
++
++  @impl Oban.Worker
++  def perform(%Oban.Job{args: %{"org_id" => org_id} = args}) do
++    case Repo.get_by(Organization, id: org_id) do
++      nil ->
++        {:cancel, :not_found}
++
++      organization ->
++        case Backfill.fill_batch(organization.id, organization.currency, batch_size(args)) do
++          {:ok, _filled} -> :ok
++          error -> error
++        end
++    end
++  end
++
++  defp batch_size(%{"batch_size" => size}) when is_integer(size) and size > 0, do: size
++  defp batch_size(_args), do: @default_batch_size
++end
+--- a/lib/shop_web/live/orders_live.ex
++++ b/lib/shop_web/live/orders_live.ex
+@@ -1,10 +1,15 @@
+ defmodule ShopWeb.OrdersLive do
+   use Phoenix.LiveView
+-  alias Shop.{Money, Orders}
++  alias Shop.{Accounts, Money, Orders}
+ 
+   @impl true
+   def mount(_params, _session, socket) do
+-    {:ok, assign(socket, :orders, Orders.list_orders(socket.assigns.scope))}
++    scope = socket.assigns.scope
++
++    {:ok,
++     socket
++     |> assign(:orders, Orders.list_orders(scope))
++     |> assign(:org_currency, Accounts.organization_currency(scope.org_id))}
+   end
+ 
+   @impl true
+@@ -20,10 +25,16 @@
+     ~H"""
+     <ul id="orders">
+       <li :for={order <- @orders} id={"orders-#{order.id}"}>
+-        #{order.id} {order.status} {Money.format(order.total_cents)}
++        #{order.id} {order.status} {Money.format(total(order), currency(order, @org_currency))}
+         <button :if={order.status == "pending"} id={"pay-#{order.id}"} phx-click="pay" phx-value-id={order.id}>Pay</button>
+       </li>
+     </ul>
+     """
+   end
++
++  # An order that is not backfilled yet has neither new column; the amount and the
++  # currency of its organization are the only thing known about it.
++  defp total(order), do: order.total_minor || order.total_cents || 0
++
++  defp currency(order, org_currency), do: order.currency || org_currency || "USD"
+ end
+--- a/priv/repo/migrations/20260101010000_add_order_currency.exs
++++ b/priv/repo/migrations/20260101010000_add_order_currency.exs
+@@ -0,0 +1,88 @@
++defmodule Shop.Repo.Migrations.AddOrderCurrency do
++  @moduledoc """
++  First step of moving order totals from `orders.total_cents` to
++  `orders.total_minor` + `orders.currency`.
++
++  Nothing that already exists is rewritten: the new columns are added empty and a
++  trigger keeps them in step with `total_cents` for every write that only knows the
++  old column. Rows written before this migration are filled in by
++  `Shop.Workers.BackfillWorker`, in batches, so this migration never touches order
++  rows and can run while the old release is still writing orders.
++  """
++  use Ecto.Migration
++
++  @function "shop_orders_keep_new_columns_in_step"
++  @trigger "orders_keep_new_columns_in_step"
++
++  def up do
++    alter table(:organizations) do
++      add :currency, :string, null: false, default: "USD"
++    end
++
++    alter table(:orders) do
++      add :total_minor, :bigint
++      add :currency, :string
++    end
++
++    execute("""
++    CREATE OR REPLACE FUNCTION #{@function}() RETURNS trigger
++    LANGUAGE plpgsql AS $$
++    DECLARE
++      org_currency text;
++    BEGIN
++      IF TG_OP = 'INSERT' THEN
++        -- A write that does not know the new column yet gets the old amount and the
++        -- currency of its organization.
++        NEW.total_minor := COALESCE(NEW.total_minor, NEW.total_cents);
++
++        IF NEW.currency IS NULL THEN
++          SELECT currency INTO org_currency FROM organizations WHERE id = NEW.org_id;
++          NEW.currency := org_currency;
++        END IF;
++      ELSE
++        -- A writer that only knows total_cents must not leave the new columns behind.
++        IF NEW.total_cents IS DISTINCT FROM OLD.total_cents
++           AND NEW.total_minor IS NOT DISTINCT FROM OLD.total_minor THEN
++          NEW.total_minor := NEW.total_cents;
++        ELSIF NEW.total_minor IS NULL AND OLD.total_minor IS NULL THEN
++          NEW.total_minor := NEW.total_cents;
++        END IF;
++
++        -- An order's currency is written once and never changes afterwards: it is
++        -- only taken from the organization while it is still unset, and a set
++        -- currency is never replaced by another one.
++        IF NEW.currency IS NULL AND OLD.currency IS NULL THEN
++          SELECT currency INTO org_currency FROM organizations WHERE id = NEW.org_id;
++          NEW.currency := org_currency;
++        ELSIF OLD.currency IS NOT NULL AND NEW.currency IS NOT NULL
++              AND NEW.currency IS DISTINCT FROM OLD.currency THEN
++          NEW.currency := OLD.currency;
++        END IF;
++      END IF;
++
++      RETURN NEW;
++    END;
++    $$;
++    """)
++
++    execute("""
++    CREATE TRIGGER #{@trigger}
++    BEFORE INSERT OR UPDATE ON orders
++    FOR EACH ROW EXECUTE FUNCTION #{@function}()
++    """)
++  end
++
++  def down do
++    execute("DROP TRIGGER IF EXISTS #{@trigger} ON orders")
++    execute("DROP FUNCTION IF EXISTS #{@function}()")
++
++    alter table(:orders) do
++      remove :total_minor
++      remove :currency
++    end
++
++    alter table(:organizations) do
++      remove :currency
++    end
++  end
++end

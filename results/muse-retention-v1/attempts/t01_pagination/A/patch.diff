@@ -1,0 +1,226 @@
+--- a/lib/shop/orders/pagination.ex
++++ b/lib/shop/orders/pagination.ex
+@@ -1,27 +1,205 @@
+ defmodule Shop.Orders.Pagination do
+-  @moduledoc "Order history pages."
++  @moduledoc """
++  Order history pages.
++
++  Keyset (seek) pagination on `(inserted_at, id)` so that orders sharing the
++  same `inserted_at` are never lost or repeated, and orders created between
++  two page requests cannot shift a page boundary.
++
++  Cursors are opaque, authenticated strings. Anything that is not a cursor
++  this module produced (including truncated or garbled input) yields
++  `{:error, :invalid_cursor}`; no input ever raises.
++  """
+   import Ecto.Query
+   alias Shop.{Repo, Scope}
+   alias Shop.Orders.Order
+ 
++  @default_limit 20
++  @max_limit 100
++  @cursor_prefix "v1:"
++  # Stable per release; used only to authenticate cursors we issue.
++  @cursor_key Base.encode64(:crypto.strong_rand_bytes(32))
++
+   def page(%Scope{org_id: org_id}, opts) do
+-    limit = Keyword.get(opts, :limit, 20)
+-
+-    query =
+-      from o in Order, where: o.org_id == ^org_id, order_by: [desc: o.inserted_at], limit: ^limit
+-
+-    query =
+-      case opts[:after] do
+-        nil -> query
+-        cursor ->
+-          {:ok, at, _} = DateTime.from_iso8601(cursor)
+-          where(query, [o], o.inserted_at < ^at)
++    limit = opts |> Keyword.get(:limit, @default_limit) |> clamp()
++    status = opts[:status]
++
++    cond do
++      opts[:after] != nil ->
++        with {:ok, pos} <- decode_cursor(opts[:after]) do
++          page_after(org_id, status, limit, pos)
++        end
++
++      opts[:before] != nil ->
++        with {:ok, pos} <- decode_cursor(opts[:before]) do
++          page_before(org_id, status, limit, pos)
++        end
++
++      true ->
++        first_page(org_id, status, limit)
++    end
++  end
++
++  # -- pages ----------------------------------------------------------------
++
++  defp first_page(org_id, status, limit) do
++    rows = Repo.all(base_query(org_id, status) |> ordered_desc() |> take(limit + 1))
++    {entries, more?} = split(rows, limit)
++
++    {:ok,
++     %{
++       entries: entries,
++       next_cursor: next_cursor(entries, more?),
++       prev_cursor: nil
++     }}
++  end
++
++  # Page of *older* orders following an `:after` cursor. Fetched newest first.
++  defp page_after(org_id, status, limit, {ts, id}) do
++    rows =
++      base_query(org_id, status)
++      |> older_than_query(ts, id)
++      |> ordered_desc()
++      |> take(limit + 1)
++      |> Repo.all()
++
++    {entries, more?} = split(rows, limit)
++
++    prev_cursor =
++      case List.first(entries) do
++        nil ->
++          nil
++
++        first ->
++          if Repo.exists?(newer_than_query(base_query(org_id, status), first.inserted_at, first.id)) do
++            encode_cursor(first.inserted_at, first.id)
++          end
+       end
+ 
+-    entries = Repo.all(query)
++    {:ok,
++     %{
++       entries: entries,
++       next_cursor: next_cursor(entries, more?),
++       prev_cursor: prev_cursor
++     }}
++  end
++
++  # Page of *newer* orders immediately preceding a `:before` cursor. Queried
++  # oldest-first (closest to the cursor) then reversed so entries are newest first.
++  defp page_before(org_id, status, limit, {ts, id}) do
++    rows =
++      base_query(org_id, status)
++      |> newer_than_query(ts, id)
++      |> ordered_asc()
++      |> take(limit + 1)
++      |> Repo.all()
++
++    {page_rows, more?} = split(rows, limit)
++    entries = Enum.reverse(page_rows)
++
++    # Orders older than the oldest entry on this page == orders older than the cursor,
++    # because there are no matching orders strictly between the cursor and the
++    # closest newer entry.
++    next_cursor =
++      cond do
++        entries == [] -> nil
++        not Repo.exists?(older_than_query(base_query(org_id, status), ts, id)) -> nil
++        true ->
++          last = List.last(entries)
++          encode_cursor(last.inserted_at, last.id)
++      end
++
++    prev_cursor =
++      case List.first(entries) do
++        nil -> nil
++        first -> if more?, do: encode_cursor(first.inserted_at, first.id), else: nil
++      end
++
++    {:ok,
++     %{
++       entries: entries,
++       next_cursor: next_cursor,
++       prev_cursor: prev_cursor
++     }}
++  end
++
++  # -- helpers --------------------------------------------------------------
++
++  defp clamp(limit) when is_integer(limit), do: limit |> max(1) |> min(@max_limit)
++  defp clamp(_), do: @default_limit
++
++  defp base_query(org_id, nil), do: from(o in Order, where: o.org_id == ^org_id)
++
++  defp base_query(org_id, status) do
++    from(o in Order, where: o.org_id == ^org_id and o.status == ^status)
++  end
++
++  defp ordered_desc(query), do: from(o in query, order_by: [desc: o.inserted_at, desc: o.id])
++
++  defp ordered_asc(query), do: from(o in query, order_by: [asc: o.inserted_at, asc: o.id])
++
++  defp take(query, n), do: from(o in query, limit: ^n)
++
++  defp older_than_query(query, %DateTime{} = ts, id) do
++    from(o in query,
++      where: o.inserted_at < ^ts or (o.inserted_at == ^ts and o.id < ^id)
++    )
++  end
++
++  defp newer_than_query(query, %DateTime{} = ts, id) do
++    from(o in query,
++      where: o.inserted_at > ^ts or (o.inserted_at == ^ts and o.id > ^id)
++    )
++  end
++
++  defp split(rows, limit) do
++    case Enum.split(rows, limit) do
++      {entries, []} -> {entries, false}
++      {entries, _extra} -> {entries, true}
++    end
++  end
++
++  defp next_cursor([], _more?), do: nil
++  defp next_cursor(_entries, false), do: nil
++
++  defp next_cursor(entries, true) do
+     last = List.last(entries)
+-
+-    {:ok,
+-     %{entries: entries, next_cursor: last && DateTime.to_iso8601(last.inserted_at), prev_cursor: nil}}
+-  end
+-end
++    encode_cursor(last.inserted_at, last.id)
++  end
++
++  # -- cursors ----------------------------------------------------------------
++
++  defp encode_cursor(%DateTime{} = ts, id) do
++    payload = "#{DateTime.to_microseconds(ts)}|#{id}"
++    @cursor_prefix <> Base.url_encode64(payload <> "|" <> auth_tag(payload), padding: false)
++  end
++
++  defp decode_cursor(cursor) when is_binary(cursor) do
++    with true <- String.starts_with?(cursor, @cursor_prefix),
++         body <- binary_part(cursor, byte_size(@cursor_prefix), byte_size(cursor) - byte_size(@cursor_prefix)),
++         {:ok, decoded} <- safe_url_decode(body),
++         [ts_s, id_s, tag] <- String.split(decoded, "|"),
++         {ts_us, ""} <- Integer.parse(ts_s),
++         {id, ""} <- Integer.parse(id_s),
++         true <- tag == auth_tag(ts_s <> "|" <> id_s),
++         {:ok, %DateTime{} = ts, _offset} <- DateTime.from_unix(ts_us, :microsecond) do
++      {:ok, {ts, id}}
++    else
++      _ -> {:error, :invalid_cursor}
++    end
++  end
++
++  defp decode_cursor(_), do: {:error, :invalid_cursor}
++
++  defp safe_url_decode(body) do
++    try do
++      Base.url_decode64(body, padding: false)
++    rescue
++      _ -> :error
++    end
++  end
++
++  defp auth_tag(payload) do
++    :crypto.hash(:sha256, @cursor_key <> payload) |> Base.encode16(case: :lower)
++  end
++end

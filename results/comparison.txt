@@ -1,0 +1,20 @@
+qwen4_low corrected ['routes']
+qwen4_low turn1 ['routes']
+qwen4_low turn2 ['routes']
+qwen4_low turn3 ['routes']
+qwen4_low turn4 ['routes']
+qwen4_off corrected ['routes']
+qwen4_off wrong ['routes']
+run model group n strict tolerant length output reasoning cached seconds
+matched-v1 muse_high main 7 7 7 0 5619 5066 37574 198.9
+matched-v1 muse_low main 7 7 7 0 1860 1286 39468 97.4
+matched-v1 muse_medium main 7 7 7 0 3259 2685 19022 185.2
+matched-v1 qwen4_high control 2 0 2 0 573 373 2313 13.7
+matched-v1 qwen4_high main 5 0 5 0 1822 1317 24110 51.6
+matched-v1 qwen4_low control 2 0 1 0 405 205 2313 10.7
+matched-v1 qwen4_low main 5 0 1 0 1191 686 23580 42.1
+matched-v1 qwen4_off control 2 0 0 0 198 0 2081 7.8
+phoenix-v1 muse_low main 3 3 3 0 1222 952 0 75.6
+phoenix-v1 muse_medium main 3 3 3 0 2432 2162 136 114.4
+phoenix-v1 qwen4_high main 3 3 3 0 1290 1046 0 41.2
+phoenix-v1 qwen4_low main 3 3 3 0 994 796 0 34.0

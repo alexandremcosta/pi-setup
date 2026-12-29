@@ -1,0 +1,13 @@
+warning: failed to subscribe to Mix events using TCP, reason: :eperm
+
+Compiling 38 files (.ex)
+
+== Compilation error in file lib/shop/reports.ex ==
+** (SyntaxError) invalid syntax found on lib/shop/reports.ex:8:28:
+    error: syntax error before: as
+    │
+  8 │   alias Shop.Returns.{Line as ReturnLine, Return}
+    │                            ^
+    │
+    └─ lib/shop/reports.ex:8:28
+    (elixir 1.20.0) lib/kernel/parallel_compiler.ex:548: anonymous fn/5 in Kernel.ParallelCompiler.spawn_workers/8

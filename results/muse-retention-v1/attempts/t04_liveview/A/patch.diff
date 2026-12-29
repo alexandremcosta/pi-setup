@@ -1,0 +1,108 @@
+--- a/lib/shop_web/live/orders_live.ex
++++ b/lib/shop_web/live/orders_live.ex
+@@ -1,23 +1,94 @@
+ defmodule ShopWeb.OrdersLive do
+   use Phoenix.LiveView
+-  alias Shop.{Money, Orders}
++  alias Shop.{Events, Money, Orders}
++  alias Shop.Orders.State
+ 
+   @impl true
+   def mount(_params, _session, socket) do
+-    {:ok, assign(socket, :orders, Orders.list_orders(socket.assigns.scope))}
++    # Subscribe exactly once per mounted (connected) page. Filter changes are
++    # live patches and never re-mount, so this runs a single time.
++    if connected?(socket) do
++      Events.subscribe(socket.assigns.scope.org_id, :orders)
++    end
++
++    {:ok, assign(socket, status: nil, orders: [], flash_error: nil)}
++  end
++
++  @impl true
++  def handle_params(params, _uri, socket) do
++    status = normalize_status(params["status"])
++
++    {:noreply,
++     socket
++     |> assign(:status, status)
++     |> assign(:orders, Orders.list_orders(socket.assigns.scope, %{status: status}))}
++  end
++
++  @impl true
++  def handle_event("filter", %{"status" => status}, socket) do
++    {:noreply, push_patch(socket, to: filter_path(status))}
++  end
++
++  def handle_event("filter", _params, socket) do
++    {:noreply, push_patch(socket, to: filter_path(nil))}
+   end
+ 
+   @impl true
+   def handle_event("pay", %{"id" => id}, socket) do
+-    case Orders.pay_order(socket.assigns.scope, String.to_integer(id)) do
+-      {:ok, _} -> {:noreply, assign(socket, :orders, Orders.list_orders(socket.assigns.scope))}
+-      {:error, _} -> {:noreply, socket}
++    case pay(socket, id) do
++      {:ok, _order} ->
++        {:noreply, socket |> assign(:flash_error, nil) |> refresh()}
++
++      {:error, reason} ->
++        {:noreply, assign(socket, :flash_error, "Payment failed: #{inspect(reason)}")}
++    end
++  end
++
++  defp pay(socket, id) do
++    try do
++      Orders.pay_order(socket.assigns.scope, String.to_integer(id))
++    rescue
++      error -> {:error, error}
+     end
+   end
+ 
+   @impl true
++  def handle_info({event, order}, socket)
++      when event in [:order_created, :order_updated] do
++    # The topic is scoped per organization, but double-check the payload.
++    if order.org_id == socket.assigns.scope.org_id do
++      {:noreply, refresh(socket)}
++    else
++      {:noreply, socket}
++    end
++  end
++
++  def handle_info(_message, socket), do: {:noreply, socket}
++
++  defp refresh(socket) do
++    assign(socket, :orders, Orders.list_orders(socket.assigns.scope, %{status: socket.assigns.status}))
++  end
++
++  defp normalize_status(status) when is_binary(status) do
++    if status in State.statuses(), do: status, else: nil
++  end
++
++  defp normalize_status(_), do: nil
++
++  defp filter_path(status) when status in [nil, ""], do: "/orders"
++  defp filter_path(status), do: "/orders?status=#{URI.encode(status)}"
++
++  @impl true
+   def render(assigns) do
+     ~H"""
++    <nav id="filters">
++      <a id="filter-all" href="/orders" phx-click="filter" phx-value-status="">All</a>
++      <a id="filter-pending" href="/orders?status=pending" phx-click="filter" phx-value-status="pending">Pending</a>
++      <a id="filter-paid" href="/orders?status=paid" phx-click="filter" phx-value-status="paid">Paid</a>
++      <a id="filter-shipped" href="/orders?status=shipped" phx-click="filter" phx-value-status="shipped">Shipped</a>
++      <a id="filter-cancelled" href="/orders?status=cancelled" phx-click="filter" phx-value-status="cancelled">Cancelled</a>
++    </nav>
++    <div :if={@flash_error} id="flash-error">{@flash_error}</div>
+     <ul id="orders">
+       <li :for={order <- @orders} id={"orders-#{order.id}"}>
+         #{order.id} {order.status} {Money.format(order.total_cents)}
+@@ -26,4 +97,4 @@
+     </ul>
+     """
+   end
+-end
++end

@@ -1,0 +1,72 @@
+{
+ "task": "s2_sku",
+ "arm": "qwen4",
+ "model": "qwen4",
+ "effort": "high",
+ "passed": true,
+ "category": "passed",
+ "hidden_suite_ok": true,
+ "visible_ok": true,
+ "final_tests": 5,
+ "final_failures": 0,
+ "turns": [
+  {
+   "turn": 0,
+   "status": "settled",
+   "visible_ok": false,
+   "tests": 4,
+   "failures": 4,
+   "changed": [
+    "lib/shop/catalog/product.ex"
+   ],
+   "prohibited": []
+  },
+  {
+   "turn": 1,
+   "status": "settled",
+   "visible_ok": true,
+   "tests": 4,
+   "failures": 0,
+   "changed": [
+    "lib/shop/catalog/product.ex"
+   ],
+   "prohibited": []
+  }
+ ],
+ "prohibited": [],
+ "changed": [
+  "lib/shop/catalog/product.ex"
+ ],
+ "seconds": 66.8,
+ "test_seconds": 5.6,
+ "model_seconds": 60.8,
+ "first_call_seconds": 7.57,
+ "calls": 7,
+ "prompt_tokens": 33956,
+ "output_tokens": 2729,
+ "cached_tokens": 27054,
+ "max_prompt_tokens": 7615,
+ "finishes": [
+  "stop",
+  "tool_calls"
+ ],
+ "reasoning_chars": 6814,
+ "tool_calls": 7,
+ "tool_errors": 0,
+ "compactions": 0,
+ "params": {
+  "model": "qwen4",
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  },
+  "max_tokens": 32768,
+  "chat_template_kwargs": {
+   "reasoning_effort": "high",
+   "enable_thinking": true
+  }
+ },
+ "finished": "2026-12-29 13:40:22",
+ "passed_v1_rule": true,
+ "category_v1_rule": "passed"
+}

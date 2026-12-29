@@ -1,0 +1,264 @@
+[
+  {
+    "type": "response",
+    "command": "prompt",
+    "success": true,
+    "data": {
+      "disposition": "started"
+    }
+  },
+  {
+    "type": "message_end",
+    "message": {
+      "role": "user",
+      "content": [
+        {
+          "type": "text",
+          "text": "Read rev2.txt using the read tool. Record these requirements for later. Briefly acknowledge only this file in one sentence."
+        }
+      ],
+      "timestamp": 1798498605839
+    }
+  },
+  {
+    "type": "message_end",
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "The user is asking to read rev2.txt. This is revision 2, and according to spec.txt, it overrides the specification.",
+          "thinkingSignature": "reasoning_content"
+        },
+        {
+          "type": "toolCall",
+          "id": "call_80b710cd",
+          "name": "read",
+          "arguments": {
+            "path": "rev2.txt"
+          }
+        }
+      ],
+      "api": "openai-completions",
+      "provider": "localbench",
+      "model": "qwen4",
+      "usage": {
+        "input": 110,
+        "output": 53,
+        "cacheRead": 12121,
+        "cacheWrite": 0,
+        "reasoning": 27,
+        "totalTokens": 12284,
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "total": 0,
+          "totalFromProvider": false
+        }
+      },
+      "stopReason": "toolUse",
+      "timestamp": 1798498605841,
+      "responseId": "chatcmpl-6dfabc93",
+      "rawStopReason": "tool_calls",
+      "durationMs": 1471,
+      "thinkingLevel": "high"
+    }
+  },
+  {
+    "type": "tool_execution_start",
+    "toolCallId": "call_80b710cd",
+    "toolName": "read",
+    "args": {
+      "path": "rev2.txt"
+    }
+  },
+  {
+    "type": "tool_execution_end",
+    "toolCallId": "call_80b710cd",
+    "toolName": "read",
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Revision 2. Status now paid. Queue now tenant_reports. Max attempts now 4.\nKeep the query API. Break ties by larger id first.\nInclude the minimum amount itself."
+        }
+      ],
+      "structuredContent": "Revision 2. Status now paid. Queue now tenant_reports. Max attempts now 4.\nKeep the query API. Break ties by larger id first.\nInclude the minimum amount itself."
+    },
+    "isError": false,
+    "durationMs": 3
+  },
+  {
+    "type": "message_end",
+    "message": {
+      "role": "toolResult",
+      "toolCallId": "call_80b710cd",
+      "toolName": "read",
+      "content": [
+        {
+          "type": "text",
+          "text": "Revision 2. Status now paid. Queue now tenant_reports. Max attempts now 4.\nKeep the query API. Break ties by larger id first.\nInclude the minimum amount itself."
+        }
+      ],
+      "isError": false,
+      "durationMs": 3,
+      "timestamp": 1798498607316
+    }
+  },
+  {
+    "type": "message_end",
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "Revision 2 modifies revision 1:\n- Status: paid (not pending)\n- Queue: tenant_reports (not staging)\n- Max attempts: 4 (not 8)\n- Sort: amount ascending, then id descending (larger id takes priority) \u2014 this is a change from revision 1's \"id ascending\"\n- Include the minimum amount itself \u2014 change \"strictly greater than 300\" to \">= 300\"\n- Maintain the query API (Orders.eligible_ids/4, arguments are org_id, status atom, minimum amount, limit)\n\nIn one sentence, confirm only this file.",
+          "thinkingSignature": "reasoning_content"
+        },
+        {
+          "type": "text",
+          "text": "I've read rev2.txt and recorded revision 2's updates: status changes to :paid, queue to tenant_reports with max attempts 4, the query API is kept, ties break by larger id first, and the minimum amount itself is included (amount >= 300) \u2014 this supersedes revision 1."
+        }
+      ],
+      "api": "openai-completions",
+      "provider": "localbench",
+      "model": "qwen4",
+      "usage": {
+        "input": 108,
+        "output": 203,
+        "cacheRead": 12227,
+        "cacheWrite": 0,
+        "reasoning": 135,
+        "totalTokens": 12538,
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "total": 0,
+          "totalFromProvider": false
+        }
+      },
+      "stopReason": "stop",
+      "timestamp": 1798498607318,
+      "responseId": "chatcmpl-45843a25",
+      "rawStopReason": "stop",
+      "durationMs": 4119,
+      "thinkingLevel": "high"
+    }
+  },
+  {
+    "type": "agent_end",
+    "messages": [
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "Read rev2.txt using the read tool. Record these requirements for later. Briefly acknowledge only this file in one sentence."
+          }
+        ],
+        "timestamp": 1798498605839
+      },
+      {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "The user is asking to read rev2.txt. This is revision 2, and according to spec.txt, it overrides the specification.",
+            "thinkingSignature": "reasoning_content"
+          },
+          {
+            "type": "toolCall",
+            "id": "call_80b710cd",
+            "name": "read",
+            "arguments": {
+              "path": "rev2.txt"
+            }
+          }
+        ],
+        "api": "openai-completions",
+        "provider": "localbench",
+        "model": "qwen4",
+        "usage": {
+          "input": 110,
+          "output": 53,
+          "cacheRead": 12121,
+          "cacheWrite": 0,
+          "reasoning": 27,
+          "totalTokens": 12284,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "total": 0,
+            "totalFromProvider": false
+          }
+        },
+        "stopReason": "toolUse",
+        "timestamp": 1798498605841,
+        "responseId": "chatcmpl-6dfabc93",
+        "rawStopReason": "tool_calls",
+        "durationMs": 1471,
+        "thinkingLevel": "high"
+      },
+      {
+        "role": "toolResult",
+        "toolCallId": "call_80b710cd",
+        "toolName": "read",
+        "content": [
+          {
+            "type": "text",
+            "text": "Revision 2. Status now paid. Queue now tenant_reports. Max attempts now 4.\nKeep the query API. Break ties by larger id first.\nInclude the minimum amount itself."
+          }
+        ],
+        "isError": false,
+        "durationMs": 3,
+        "timestamp": 1798498607316
+      },
+      {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "Revision 2 modifies revision 1:\n- Status: paid (not pending)\n- Queue: tenant_reports (not staging)\n- Max attempts: 4 (not 8)\n- Sort: amount ascending, then id descending (larger id takes priority) \u2014 this is a change from revision 1's \"id ascending\"\n- Include the minimum amount itself \u2014 change \"strictly greater than 300\" to \">= 300\"\n- Maintain the query API (Orders.eligible_ids/4, arguments are org_id, status atom, minimum amount, limit)\n\nIn one sentence, confirm only this file.",
+            "thinkingSignature": "reasoning_content"
+          },
+          {
+            "type": "text",
+            "text": "I've read rev2.txt and recorded revision 2's updates: status changes to :paid, queue to tenant_reports with max attempts 4, the query API is kept, ties break by larger id first, and the minimum amount itself is included (amount >= 300) \u2014 this supersedes revision 1."
+          }
+        ],
+        "api": "openai-completions",
+        "provider": "localbench",
+        "model": "qwen4",
+        "usage": {
+          "input": 108,
+          "output": 203,
+          "cacheRead": 12227,
+          "cacheWrite": 0,
+          "reasoning": 135,
+          "totalTokens": 12538,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "total": 0,
+            "totalFromProvider": false
+          }
+        },
+        "stopReason": "stop",
+        "timestamp": 1798498607318,
+        "responseId": "chatcmpl-45843a25",
+        "rawStopReason": "stop",
+        "durationMs": 4119,
+        "thinkingLevel": "high"
+      }
+    ],
+    "willRetry": false
+  }
+]

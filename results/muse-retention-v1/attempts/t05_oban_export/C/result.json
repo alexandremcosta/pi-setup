@@ -1,0 +1,73 @@
+{
+ "task": "t05_oban_export",
+ "arm": "C",
+ "model": "qwen4",
+ "effort": "high",
+ "passed": false,
+ "category": "truncated",
+ "hidden_suite_ok": false,
+ "visible_ok": false,
+ "final_tests": 11,
+ "final_failures": 8,
+ "turns": [
+  {
+   "turn": 0,
+   "status": "settled",
+   "visible_ok": false,
+   "tests": 4,
+   "failures": 1,
+   "changed": [],
+   "prohibited": []
+  },
+  {
+   "turn": 1,
+   "status": "settled",
+   "visible_ok": false,
+   "tests": 4,
+   "failures": 1,
+   "changed": [],
+   "prohibited": []
+  },
+  {
+   "turn": 2,
+   "status": "settled",
+   "visible_ok": false,
+   "tests": 4,
+   "failures": 1,
+   "changed": [],
+   "prohibited": []
+  }
+ ],
+ "prohibited": [],
+ "changed": [],
+ "seconds": 732.2,
+ "test_seconds": 9.1,
+ "model_seconds": 722.6,
+ "first_call_seconds": 9.64,
+ "calls": 9,
+ "prompt_tokens": 64631,
+ "output_tokens": 28659,
+ "cached_tokens": 54692,
+ "max_prompt_tokens": 11240,
+ "finishes": [
+  "length",
+  "tool_calls"
+ ],
+ "reasoning_chars": 109151,
+ "tool_calls": 24,
+ "tool_errors": 0,
+ "compactions": 0,
+ "params": {
+  "model": "qwen4",
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  },
+  "max_tokens": 8192,
+  "chat_template_kwargs": {
+   "reasoning_effort": "high",
+   "enable_thinking": true
+  }
+ },
+ "finished": "2026-12-28 22:27:55"
+}

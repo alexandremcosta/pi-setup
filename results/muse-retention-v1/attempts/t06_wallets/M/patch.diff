@@ -1,0 +1,138 @@
+--- a/lib/shop/wallets.ex
++++ b/lib/shop/wallets.ex
+@@ -1,23 +1,114 @@
+ defmodule Shop.Wallets do
++  import Ecto.Query
++
+   alias Shop.{Audit, Events, Repo, Scope}
+   alias Shop.Wallets.{Transfer, Wallet}
+ 
+   def transfer(%Scope{} = scope, from_id, to_id, amount, key) do
+-    from = Repo.get(Wallet, from_id)
+-    to = Repo.get(Wallet, to_id)
++    case existing(scope, key) do
++      nil ->
++        cond do
++          not (is_integer(amount) and amount > 0) -> {:error, :invalid_amount}
++          from_id == to_id -> {:error, :same_account}
++          true -> do_transfer(scope, from_id, to_id, amount, key)
++        end
+ 
+-    if from.balance_cents >= amount do
+-      from |> Ecto.Changeset.change(balance_cents: from.balance_cents - amount) |> Repo.update!()
+-      to |> Ecto.Changeset.change(balance_cents: to.balance_cents + amount) |> Repo.update!()
++      %Transfer{} = transfer ->
++        if transfer.from_wallet_id == from_id and transfer.to_wallet_id == to_id and
++             transfer.amount_cents == amount do
++          {:ok, transfer}
++        else
++          {:error, :key_conflict}
++        end
++    end
++  end
+ 
+-      transfer =
+-        Repo.insert!(%Transfer{org_id: scope.org_id, key: key, from_wallet_id: from_id, to_wallet_id: to_id, amount_cents: amount})
++  defp existing(%Scope{org_id: org_id}, key) do
++    Repo.one(from t in Transfer, where: t.org_id == ^org_id and t.key == ^key)
++  end
+ 
+-      Events.publish(scope.org_id, :wallets, {:wallet_transferred, transfer})
+-      Audit.log!(scope, "wallet.transferred", "transfer", transfer.id)
+-      {:ok, transfer}
++  defp do_transfer(scope, from_id, to_id, amount, key) do
++    result =
++      Repo.transaction(fn ->
++        case existing(scope, key) do
++          %Transfer{} = t ->
++            if t.from_wallet_id == from_id and t.to_wallet_id == to_id and t.amount_cents == amount do
++              {:idempotent, t}
++            else
++              Repo.rollback(:key_conflict)
++            end
++
++          nil ->
++            {from, to} = lock_wallets(scope, from_id, to_id)
++            unless Scope.can_manage?(scope, from), do: Repo.rollback(:forbidden)
++            if from.balance_cents < amount, do: Repo.rollback(:insufficient_funds)
++
++            from |> Ecto.Changeset.change(balance_cents: from.balance_cents - amount) |> Repo.update!()
++            to |> Ecto.Changeset.change(balance_cents: to.balance_cents + amount) |> Repo.update!()
++
++            case insert_transfer(%Transfer{
++                   org_id: scope.org_id,
++                   key: key,
++                   from_wallet_id: from_id,
++                   to_wallet_id: to_id,
++                   amount_cents: amount
++                 }) do
++              {:ok, transfer} ->
++                Audit.log!(scope, "wallet.transferred", "transfer", transfer.id)
++                {:new, transfer}
++
++              {:error, _changeset} ->
++                Repo.rollback(:key_race)
++            end
++        end
++      end)
++
++    case result do
++      {:ok, {:new, transfer}} ->
++        Events.publish(scope.org_id, :wallets, {:wallet_transferred, transfer})
++        {:ok, transfer}
++
++      {:ok, {:idempotent, transfer}} ->
++        {:ok, transfer}
++
++      {:error, :key_race} ->
++        # Another concurrent request inserted this key first.
++        case existing(scope, key) do
++          %Transfer{} = t ->
++            if t.from_wallet_id == from_id and t.to_wallet_id == to_id and t.amount_cents == amount do
++              {:ok, t}
++            else
++              {:error, :key_conflict}
++            end
++
++          nil ->
++            {:error, :key_conflict}
++        end
++
++      {:error, reason} ->
++        {:error, reason}
++    end
++  end
++
++  defp insert_transfer(attrs) do
++    Repo.insert(attrs)
++  rescue
++    Ecto.ConstraintError -> {:error, :unique}
++  end
++
++  defp lock_wallets(%Scope{org_id: org_id}, from_id, to_id) do
++    [first_id, second_id] = Enum.sort([from_id, to_id])
++
++    first =
++      Repo.one(from w in Wallet, where: w.id == ^first_id and w.org_id == ^org_id, lock: "FOR UPDATE")
++
++    second =
++      Repo.one(from w in Wallet, where: w.id == ^second_id and w.org_id == ^org_id, lock: "FOR UPDATE")
++
++    if is_nil(first) or is_nil(second) do
++      Repo.rollback(:not_found)
+     else
+-      {:error, :insufficient_funds}
++      if from_id == first_id, do: {first, second}, else: {second, first}
+     end
+   end
+ end
+--- a/priv/repo/migrations/20260103000000_transfer_key_unique.exs
++++ b/priv/repo/migrations/20260103000000_transfer_key_unique.exs
+@@ -0,0 +1,7 @@
++defmodule Shop.Repo.Migrations.TransferKeyUnique do
++  use Ecto.Migration
++
++  def change do
++    create unique_index(:transfers, [:org_id, :key], name: :transfers_org_id_key_index)
++  end
++end

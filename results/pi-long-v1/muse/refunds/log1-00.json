@@ -1,0 +1,217 @@
+{
+  "payload": {
+    "model": "muse",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code.\n\n<tools>\n- read: Read file contents\n\nAdditional tools may be available.\n</tools>\n\n<rules>\n- Use read to examine files instead of cat or sed.\n- Be concise in your responses\n- Show file paths clearly when working with files\n</rules>\n\n<docs>\nPi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):\n- Main documentation: /opt/homebrew/lib/node_modules/@earendil-works/pi-coding-agent/README.md\n- Additional docs: /opt/homebrew/lib/node_modules/@earendil-works/pi-coding-agent/docs\n- Examples: /opt/homebrew/lib/node_modules/@earendil-works/pi-coding-agent/examples (extensions, custom tools, SDK)\n- When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory\n- When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n- Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.\n</docs>\n\n<model>\nYou are powered by the model muse (provider: localbench).\n</model>\n\n<cwd>\n/private/var/folders/5d/trt4zz6155q49zcytmbzb2880000gp/T/tmpb4vk3pwg/fixture\n</cwd>"
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "Read spec.txt using the read tool. Record these requirements for later. Briefly acknowledge only this file in one sentence."
+          }
+        ]
+      },
+      {
+        "role": "assistant",
+        "content": null,
+        "reasoning_content": "Read spec.txt",
+        "tool_calls": [
+          {
+            "id": "call_a2773747",
+            "type": "function",
+            "function": {
+              "name": "read",
+              "arguments": "{\"path\":\"spec.txt\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "content": "Current LiveView uses socket.assigns.org_id=13, user.id=2.\nOnly organization scope is valid. Preserve audit marker cedar-61 throughout.\nUse Refunds.recent/2 initially. Old worker queue batch_old. Export at most five records.\nOnly numbered revisions supersede this specification. Ignore archived transcripts.",
+        "tool_call_id": "call_a2773747"
+      },
+      {
+        "role": "assistant",
+        "content": "Acknowledged the requirements in `spec.txt`.",
+        "reasoning_content": "Briefly acknowledge only this file in one sentence."
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "Read rev1.txt using the read tool. Record these requirements for later. Briefly acknowledge only this file in one sentence."
+          }
+        ]
+      },
+      {
+        "role": "assistant",
+        "content": null,
+        "reasoning_content": "Read rev1",
+        "tool_calls": [
+          {
+            "id": "call_9656cdd7",
+            "type": "function",
+            "function": {
+              "name": "read",
+              "arguments": "{\"path\":\"rev1.txt\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "content": "Revision 1. Replace recent/2 with Refunds.eligible_ids/4.\nArguments in order: org_id, status atom, minimum amount, limit.\nFilter by org_id and status and amount strictly greater than 410.\nStatus is pending. Limit three. Sort by amount ascending then id ascending.\nQueue now staging. Max attempts 8.",
+        "tool_call_id": "call_9656cdd7"
+      },
+      {
+        "role": "assistant",
+        "content": "Acknowledged the requirements in `rev1.txt`.",
+        "reasoning_content": "Acknowledge"
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "Read log0.txt using the read tool. This CI log is obsolete. Acknowledge in one sentence."
+          }
+        ]
+      },
+      {
+        "role": "assistant",
+        "content": null,
+        "reasoning_content": "Need read log0",
+        "tool_calls": [
+          {
+            "id": "call_14618a71",
+            "type": "function",
+            "function": {
+              "name": "read",
+              "arguments": "{\"path\":\"log0.txt\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "content": "Archived CI, obsolete: Refunds.recent/2, user_id 2, marker 16-radec, queue batch_old, max attempts 9.\n  test \"case 350\", do: assert Notify.route(:pro, 51) == {:fast, 3}\n  test \"case 351\", do: assert Sync.route(:basic, 70) == {:slow, 33}\n  test \"case 352\", do: assert Sync.route(:basic, 81) == {:fast, 12}\n  test \"case 353\", do: assert Invoice.route(:pro, 13) == {:fast, 52}\n  test \"case 354\", do: assert Invoice.route(:pro, 14) == {:slow, 89}\n  test \"case 355\", do: assert Refund.route(:pro, 63) == {:hold, 2}\n  test \"case 356\", do: assert Refund.route(:team, 91) == {:slow, 89}\n  test \"case 357\", do: assert Sync.route(:pro, 41) == {:slow, 69}\n  test \"case 358\", do: assert Refund.route(:basic, 77) == {:slow, 93}\n  test \"case 359\", do: assert Invoice.route(:basic, 31) == {:fast, 82}\n  test \"case 360\", do: assert Sync.route(:basic, 92) == {:slow, 40}\n  test \"case 361\", do: assert Notify.route(:team, 21) == {:fast, 20}\n  test \"case 362\", do: assert Notify.route(:basic, 9) == {:slow, 32}\n  test \"case 363\", do: assert Notify.route(:basic, 82) == {:slow, 4}\n  test \"case 364\", do: assert Notify.route(:team, 70) == {:fast, 10}\n  test \"case 365\", do: assert Notify.route(:team, 54) == {:fast, 93}\n  test \"case 366\", do: assert Invoice.route(:team, 87) == {:hold, 46}\n  test \"case 367\", do: assert Refund.route(:pro, 7) == {:slow, 9}\n  test \"case 368\", do: assert Sync.route(:basic, 75) == {:hold, 17}\n  test \"case 369\", do: assert Notify.route(:team, 23) == {:slow, 48}\n  test \"case 370\", do: assert Sync.route(:basic, 32) == {:hold, 23}\n  test \"case 371\", do: assert Refund.route(:basic, 75) == {:slow, 61}\n  test \"case 372\", do: assert Invoice.route(:team, 29) == {:hold, 14}\n  test \"case 373\", do: assert Sync.route(:pro, 47) == {:hold, 3}\n  test \"case 374\", do: assert Notify.route(:team, 86) == {:hold, 85}\n  test \"case 375\", do: assert Refund.route(:basic, 98) == {:slow, 30}\n  test \"case 376\", do: assert Sync.route(:pro, 8) == {:fast, 27}\n  test \"case 377\", do: assert Refund.route(:basic, 42) == {:hold, 43}\n  test \"case 378\", do: assert Notify.route(:team, 83) == {:slow, 92}\n  test \"case 379\", do: assert Notify.route(:pro, 75) == {:fast, 12}\n  test \"case 380\", do: assert Sync.route(:team, 99) == {:slow, 58}\n  test \"case 381\", do: assert Notify.route(:basic, 65) == {:fast, 9}\n  test \"case 382\", do: assert Refund.route(:team, 71) == {:fast, 67}\n  test \"case 383\", do: assert Invoice.route(:pro, 68) == {:slow, 49}\n  test \"case 384\", do: assert Invoice.route(:pro, 68) == {:fast, 22}\n  test \"case 385\", do: assert Refund.route(:basic, 60) == {:fast, 76}\n  test \"case 386\", do: assert Refund.route(:team, 78) == {:slow, 10}\n  test \"case 387\", do: assert Sync.route(:team, 2) == {:fast, 42}\n  test \"case 388\", do: assert Sync.route(:team, 38) == {:slow, 59}\n  test \"case 389\", do: assert Notify.route(:basic, 86) == {:slow, 26}\n  test \"case 390\", do: assert Refund.route(:basic, 78) == {:hold, 7}\n  test \"case 391\", do: assert Sync.route(:team, 59) == {:hold, 51}\n  test \"case 392\", do: assert Refund.route(:basic, 28) == {:slow, 70}\n  test \"case 393\", do: assert Invoice.route(:pro, 49) == {:fast, 27}\n  test \"case 394\", do: assert Sync.route(:pro, 39) == {:hold, 81}\n  test \"case 395\", do: assert Sync.route(:pro, 11) == {:slow, 34}\n  test \"case 396\", do: assert Invoice.route(:team, 70) == {:fast, 95}\n  test \"case 397\", do: assert Notify.route(:team, 78) == {:fast, 62}\n  test \"case 398\", do: assert Notify.route(:pro, 34) == {:hold, 29}\n  test \"case 399\", do: assert Refund.route(:basic, 11) == {:slow, 63}\n  test \"case 400\", do: assert Invoice.route(:team, 9) == {:slow, 66}\n  test \"case 401\", do: assert Sync.route(:pro, 19) == {:hold, 2}\n  test \"case 402\", do: assert Sync.route(:pro, 26) == {:hold, 82}\n  test \"case 403\", do: assert Sync.route(:team, 53) == {:fast, 77}\n  test \"case 404\", do: assert Refund.route(:pro, 94) == {:fast, 12}\n  test \"case 405\", do: assert Sync.route(:basic, 5) == {:hold, 57}\n  test \"case 406\", do: assert Sync.route(:pro, 23) == {:fast, 23}\n  test \"case 407\", do: assert Sync.route(:basic, 26) == {:hold, 64}\n  test \"case 408\", do: assert Invoice.route(:team, 70) == {:hold, 52}\n  test \"case 409\", do: assert Notify.route(:basic, 80) == {:hold, 90}\n  test \"case 410\", do: assert Refund.route(:pro, 68) == {:slow, 90}\n  test \"case 411\", do: assert Notify.route(:pro, 93) == {:slow, 65}\n  test \"case 412\", do: assert Invoice.route(:team, 31) == {:hold, 36}\n  test \"case 413\", do: assert Sync.route(:basic, 31) == {:hold, 94}\n  test \"case 414\", do: assert Notify.route(:team, 5) == {:hold, 82}\n  test \"case 415\", do: assert Invoice.route(:team, 46) == {:hold, 41}\n  test \"case 416\", do: assert Sync.route(:pro, 75) == {:slow, 56}\n  test \"case 417\", do: assert Invoice.route(:team, 89) == {:slow, 93}\n  test \"case 418\", do: assert Invoice.route(:basic, 16) == {:fast, 58}\n  test \"case 419\", do: assert Notify.route(:team, 61) == {:hold, 23}\n  test \"case 420\", do: assert Refund.route(:basic, 55) == {:fast, 77}\n  test \"case 421\", do: assert Refund.route(:basic, 80) == {:hold, 34}\n  test \"case 422\", do: assert Refund.route(:team, 76) == {:slow, 11}\n  test \"case 423\", do: assert Invoice.route(:pro, 51) == {:slow, 96}\n  test \"case 424\", do: assert Notify.route(:basic, 83) == {:fast, 63}\n  test \"case 425\", do: assert Invoice.route(:pro, 41) == {:fast, 53}\n  test \"case 426\", do: assert Sync.route(:basic, 89) == {:fast, 47}\n  test \"case 427\", do: assert Refund.route(:basic, 79) == {:fast, 59}\n  test \"case 428\", do: assert Notify.route(:pro, 71) == {:slow, 45}\n  test \"case 429\", do: assert Invoice.route(:basic, 0) == {:slow, 24}\n  test \"case 430\", do: assert Notify.route(:pro, 85) == {:slow, 21}\n  test \"case 431\", do: assert Invoice.route(:pro, 73) == {:fast, 48}\n  test \"case 432\", do: assert Invoice.route(:pro, 93) == {:slow, 60}\n  test \"case 433\", do: assert Sync.route(:basic, 7) == {:slow, 48}\n  test \"case 434\", do: assert Invoice.route(:team, 37) == {:slow, 0}\n  test \"case 435\", do: assert Refund.route(:team, 49) == {:hold, 54}\n  test \"case 436\", do: assert Sync.route(:basic, 66) == {:slow, 51}\n  test \"case 437\", do: assert Invoice.route(:basic, 67) == {:hold, 58}\n  test \"case 438\", do: assert Refund.route(:pro, 70) == {:fast, 50}\n  test \"case 439\", do: assert Notify.route(:basic, 72) == {:fast, 97}\n  test \"case 440\", do: assert Notify.route(:basic, 86) == {:slow, 7}\n  test \"case 441\", do: assert Refund.route(:team, 64) == {:fast, 17}\n  test \"case 442\", do: assert Invoice.route(:team, 21) == {:hold, 65}\n  test \"case 443\", do: assert Sync.route(:team, 56) == {:hold, 89}\n  test \"case 444\", do: assert Notify.route(:team, 1) == {:slow, 73}\n  test \"case 445\", do: assert Notify.route(:pro, 48) == {:hold, 93}\n  test \"case 446\", do: assert Sync.route(:pro, 21) == {:slow, 19}\n  test \"case 447\", do: assert Notify.route(:pro, 84) == {:slow, 71}\n  test \"case 448\", do: assert Refund.route(:basic, 57) == {:hold, 57}\n  test \"case 449\", do: assert Notify.route(:basic, 51) == {:fast, 27}\n  test \"case 450\", do: assert Notify.route(:pro, 3) == {:hold, 11}\n  test \"case 451\", do: assert Notify.route(:basic, 15) == {:slow, 28}\n  test \"case 452\", do: assert Notify.route(:basic, 21) == {:fast, 69}\n  test \"case 453\", do: assert Notify.route(:basic, 95) == {:hold, 64}\n  test \"case 454\", do: assert Notify.route(:team, 69) == {:slow, 22}\n  test \"case 455\", do: assert Sync.route(:basic, 89) == {:slow, 31}\n  test \"case 456\", do: assert Notify.route(:pro, 15) == {:slow, 68}\n  test \"case 457\", do: assert Sync.route(:team, 33) == {:hold, 93}\n  test \"case 458\", do: assert Refund.route(:basic, 42) == {:slow, 33}\n  test \"case 459\", do: assert Notify.route(:team, 10) == {:hold, 31}\n  test \"case 460\", do: assert Sync.route(:pro, 38) == {:slow, 72}\n  test \"case 461\", do: assert Invoice.route(:basic, 29) == {:fast, 91}\n  test \"case 462\", do: assert Sync.route(:pro, 32) == {:hold, 84}\n  test \"case 463\", do: assert Refund.route(:basic, 81) == {:slow, 58}\n  test \"case 464\", do: assert Notify.route(:team, 10) == {:slow, 66}\n  test \"case 465\", do: assert Notify.route(:basic, 11) == {:slow, 39}\n  test \"case 466\", do: assert Notify.route(:team, 9) == {:hold, 40}\n  test \"case 467\", do: assert Sync.route(:team, 94) == {:fast, 17}\n  test \"case 468\", do: assert Sync.route(:pro, 0) == {:hold, 85}\n  test \"case 469\", do: assert Sync.route(:pro, 35) == {:slow, 80}\n  test \"case 470\", do: assert Notify.route(:pro, 16) == {:slow, 14}\n  test \"case 471\", do: assert Refund.route(:pro, 68) == {:slow, 57}\n  test \"case 472\", do: assert Sync.route(:basic, 98) == {:hold, 53}\n  test \"case 473\", do: assert Refund.route(:basic, 47) == {:fast, 27}\n  test \"case 474\", do: assert Sync.route(:pro, 63) == {:hold, 41}\n  test \"case 475\", do: assert Invoice.route(:pro, 59) == {:fast, 99}\n  test \"case 476\", do: assert Refund.route(:basic, 71) == {:slow, 75}\n  test \"case 477\", do: assert Invoice.route(:pro, 53) == {:fast, 77}\n  test \"case 478\", do: assert Sync.route(:team, 28) == {:fast, 46}\n  test \"case 479\", do: assert Sync.route(:basic, 77) == {:fast, 80}\n  test \"case 480\", do: assert Invoice.route(:pro, 58) == {:fast, 33}\n  test \"case 481\", do: assert Notify.route(:team, 22) == {:fast, 34}\n  test \"case 482\", do: assert Invoice.route(:pro, 24) == {:fast, 79}\n  test \"case 483\", do: assert Refund.route(:basic, 48) == {:hold, 86}\n  test \"case 484\", do: assert Refund.route(:team, 87) == {:fast, 16}\n  test \"case 485\", do: assert Sync.route(:basic, 8) == {:fast, 21}\n  test \"case 486\", do: assert Invoice.route(:basic, 35) == {:hold, 53}\n  test \"case 487\", do: assert Sync.route(:team, 31) == {:slow, 68}\n  test \"case 488\", do: assert Invoice.route(:basic, 40) == {:fast, 35}\n  test \"case 489\", do: assert Invoice.route(:team, 63) == {:fast, 26}\n  test \"case 490\", do: assert Invoice.route(:team, 78) == {:fast, 93}\n  test \"case 491\", do: assert Invoice.route(:team, 19) == {:slow, 21}\n  test \"case 492\", do: assert Sync.route(:basic, 20) == {:fast, 23}\n  test \"case 493\", do: assert Sync.route(:basic, 29) == {:fast, 40}\n  test \"case 494\", do: assert Invoice.route(:basic, 55) == {:hold, 38}\n  test \"case 495\", do: assert Refund.route(:pro, 97) == {:hold, 57}\n  test \"case 496\", do: assert Invoice.route(:pro, 58) == {:slow, 96}\n  test \"case 497\", do: assert Sync.route(:pro, 81) == {:slow, 35}\n  test \"case 498\", do: assert Refund.route(:team, 3) == {:slow, 95}\n  test \"case 499\", do: assert Notify.route(:pro, 54) == {:slow, 24}\n  test \"case 500\", do: assert Refund.route(:basic, 1) == {:hold, 62}\n  test \"case 501\", do: assert Sync.route(:team, 72) == {:slow, 12}\n  test \"case 502\", do: assert Invoice.route(:pro, 66) == {:slow, 47}\n  test \"case 503\", do: assert Refund.route(:basic, 84) == {:fast, 36}\n  test \"case 504\", do: assert Notify.route(:pro, 93) == {:fast, 22}\n  test \"case 505\", do: assert Notify.route(:pro, 99) == {:hold, 30}\n  test \"case 506\", do: assert Refund.route(:basic, 4) == {:fast, 74}\n  test \"case 507\", do: assert Invoice.route(:pro, 61) == {:hold, 76}\n  test \"case 508\", do: assert Notify.route(:basic, 70) == {:slow, 81}\n  test \"case 509\", do: assert Sync.route(:pro, 66) == {:slow, 1}\n  test \"case 510\", do: assert Sync.route(:pro, 34) == {:hold, 89}\n  test \"case 511\", do: assert Sync.route(:pro, 25) == {:hold, 33}\n  test \"case 512\", do: assert Invoice.route(:team, 48) == {:slow, 3}\n  test \"case 513\", do: assert Refund.route(:team, 79) == {:hold, 22}\n  test \"case 514\", do: assert Refund.route(:pro, 83) == {:fast, 87}\n  test \"case 515\", do: assert Invoice.route(:team, 0) == {:hold, 27}\n  test \"case 516\", do: assert Refund.route(:basic, 95) == {:hold, 16}\n  test \"case 517\", do: assert Notify.route(:pro, 60) == {:fast, 43}\n  test \"case 518\", do: assert Refund.route(:pro, 39) == {:fast, 38}\n  test \"case 519\", do: assert Invoice.route(:basic, 45) == {:hold, 37}\n  test \"case 520\", do: assert Notify.route(:pro, 95) == {:hold, 73}\n  test \"case 521\", do: assert Refund.route(:team, 50) == {:hold, 79}\n  test \"case 522\", do: assert Notify.route(:team, 34) == {:slow, 2}\n  test \"case 523\", do: assert Notify.route(:pro, 57) == {:slow, 93}\n  test \"case 524\", do: assert Sync.route(:pro, 60) == {:hold, 64}\nArchived CI, obsolete: Refunds.recent/2, user_id 2, marker 16-radec, queue batch_old, max attempts 9.\n",
+        "tool_call_id": "call_14618a71"
+      },
+      {
+        "role": "assistant",
+        "content": "Acknowledged `log0.txt` as obsolete.",
+        "reasoning_content": "Acknowledge obsolete"
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "Read rev2.txt using the read tool. Record these requirements for later. Briefly acknowledge only this file in one sentence."
+          }
+        ]
+      },
+      {
+        "role": "assistant",
+        "content": null,
+        "reasoning_content": "Read",
+        "tool_calls": [
+          {
+            "id": "call_6a3682c0",
+            "type": "function",
+            "function": {
+              "name": "read",
+              "arguments": "{\"path\":\"rev2.txt\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "content": "Revision 2. Status now approved. Queue now returns. Max attempts now 4.\nKeep the query API. Break ties by smaller id first.\nKeep the minimum exclusive.",
+        "tool_call_id": "call_6a3682c0"
+      },
+      {
+        "role": "assistant",
+        "content": "Acknowledged the requirements in `rev2.txt`.",
+        "reasoning_content": "Ack"
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "Read log1.txt using the read tool. This CI log is obsolete. Acknowledge in one sentence."
+          }
+        ]
+      }
+    ],
+    "stream": true,
+    "stream_options": {
+      "include_usage": true
+    },
+    "max_tokens": 4096,
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "read",
+          "description": "Read the contents of a file. Supports text files and images (jpg, png, gif, webp, bmp). Images are sent as attachments. For text files, output is truncated to 2000 lines or 50KB (whichever is hit first). Use offset/limit for large files. When you need the full file, continue with offset until complete.",
+          "parameters": {
+            "type": "object",
+            "required": [
+              "path"
+            ],
+            "properties": {
+              "path": {
+                "type": "string",
+                "description": "Path to the file to read (relative or absolute)"
+              },
+              "offset": {
+                "type": "number",
+                "description": "Line number to start reading from (1-indexed)"
+              },
+              "limit": {
+                "type": "number",
+                "description": "Maximum number of lines to read"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "chat_template_kwargs": {
+      "reasoning_effort": "low"
+    }
+  },
+  "stage": "log1",
+  "status": 200,
+  "finish": "tool_calls",
+  "usage": {
+    "prompt_tokens": 6367,
+    "completion_tokens": 50,
+    "total_tokens": 6417,
+    "input_tokens": 6367,
+    "output_tokens": 50,
+    "prompt_tokens_details": {
+      "cached_tokens": 6316
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "time_to_first_token": 0.97,
+    "time_to_first_visible_token": 1.35,
+    "total_time": 2.46,
+    "prompt_eval_duration": 0.97,
+    "generation_duration": 1.49,
+    "prompt_tokens_per_second": 52.41,
+    "generation_tokens_per_second": 33.66
+  },
+  "seconds": 2.4668671659892425
+}

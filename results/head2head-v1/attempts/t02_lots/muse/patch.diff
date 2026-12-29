@@ -1,0 +1,232 @@
+--- a/lib/shop/lots.ex
++++ b/lib/shop/lots.ex
+@@ -2,36 +2,201 @@
+   import Ecto.Query
+   alias Shop.{Repo, Scope}
+   alias Shop.Lots.{Allocation, Lot}
+-
+-  def allocate(%Scope{org_id: org_id}, order_id, lines, _opts \\ []) do
+-    allocations =
+-      for {product_id, quantity} <- lines do
+-        lot =
+-          Repo.one(
++  alias Shop.Orders.Order
++
++  def allocate(%Scope{org_id: org_id}, order_id, lines, opts \\ []) do
++    today = Keyword.get(opts, :today, Date.utc_today())
++
++    {:ok, result} =
++      Repo.transaction(fn ->
++      lock_order(org_id, order_id)
++
++      case fetch_order(org_id, order_id) do
++        nil ->
++          {:error, :not_found}
++
++        _order ->
++          case existing_allocations(org_id, order_id) do
++            [] -> do_allocate(org_id, order_id, lines, today)
++            existing -> {:ok, existing}
++          end
++      end
++      end)
++
++    result
++  end
++
++  def release(%Scope{org_id: org_id}, order_id) do
++    {:ok, result} =
++      Repo.transaction(fn ->
++      lock_order(org_id, order_id)
++
++      case fetch_order(org_id, order_id) do
++        nil ->
++          {:error, :not_found}
++
++        _order ->
++          allocations =
++            Repo.all(
++              from a in Allocation,
++                where: a.org_id == ^org_id and a.order_id == ^order_id,
++                order_by: [asc: a.product_id, asc: a.id],
++                lock: "FOR UPDATE"
++            )
++
++          if allocations == [] do
++            {:ok, 0}
++          else
++            totals =
++              Enum.group_by(allocations, & &1.lot_id, & &1.quantity)
++              |> Enum.map(fn {lot_id, quantities} -> {lot_id, Enum.sum(quantities)} end)
++
++            for {lot_id, qty} <- totals do
++              Repo.update_all(from(l in Lot, where: l.id == ^lot_id), inc: [remaining: qty])
++            end
++
++            Repo.delete_all(
++              from a in Allocation, where: a.org_id == ^org_id and a.order_id == ^order_id
++            )
++
++            {:ok, Enum.sum(Enum.map(allocations, & &1.quantity))}
++          end
++      end
++      end)
++
++    result
++  end
++
++  defp do_allocate(org_id, order_id, lines, today) do
++    case normalize(lines) do
++      :error ->
++        {:error, :invalid_quantity}
++
++      [] ->
++        {:error, :invalid_quantity}
++
++      needed ->
++        product_ids = needed |> Map.keys() |> Enum.sort()
++
++        lots =
++          Repo.all(
+             from l in Lot,
+-              where: l.product_id == ^product_id and l.remaining >= ^quantity,
+-              order_by: [asc: l.expires_on],
+-              limit: 1
++              where:
++                l.org_id == ^org_id and l.product_id in ^product_ids and
++                  (is_nil(l.expires_on) or l.expires_on >= ^today),
++              order_by: [
++                asc: fragment("expires_on IS NULL"),
++                asc: l.expires_on,
++                asc: l.id
++              ],
++              lock: "FOR UPDATE"
+           )
+ 
+-        Repo.update_all(from(l in Lot, where: l.id == ^lot.id), inc: [remaining: -quantity])
+-
+-        Repo.insert!(%Allocation{
+-          org_id: org_id,
+-          order_id: order_id,
+-          product_id: product_id,
+-          lot_id: lot.id,
+-          quantity: quantity
+-        })
+-      end
+-
+-    {:ok, allocations}
+-  end
+-
+-  def release(%Scope{org_id: org_id}, order_id) do
+-    {count, _} =
+-      Repo.delete_all(from a in Allocation, where: a.org_id == ^org_id and a.order_id == ^order_id)
+-
+-    {:ok, count}
++        # Check coverage
++        by_product =
++          Enum.group_by(lots, & &1.product_id)
++
++        if Enum.any?(needed, fn {pid, qty} ->
++             sum = by_product |> Map.get(pid, []) |> Enum.reduce(0, fn l, acc -> acc + l.remaining end)
++             sum < qty
++           end) do
++          {:error, :out_of_stock}
++        else
++          # Compute picks per product in sorted product order, lots already in pick order
++          picks =
++            Enum.flat_map(product_ids, fn pid ->
++              remaining_needed = Map.fetch!(needed, pid)
++
++              {picks, _left} =
++                Enum.reduce_while(by_product[pid] || [], {[], remaining_needed}, fn lot, {acc, left} ->
++                  cond do
++                    left <= 0 ->
++                      {:halt, {acc, left}}
++
++                    lot.remaining <= 0 ->
++                      {:cont, {acc, left}}
++
++                    true ->
++                      take = min(lot.remaining, left)
++                      {:cont, {acc ++ [%{product_id: pid, lot_id: lot.id, quantity: take}], left - take}}
++                  end
++                end)
++
++              picks
++            end)
++
++          # Apply decrements
++          Enum.group_by(picks, & &1.lot_id, & &1.quantity)
++          |> Enum.each(fn {lot_id, quantities} ->
++            Repo.update_all(from(l in Lot, where: l.id == ^lot_id), inc: [remaining: -Enum.sum(quantities)])
++          end)
++
++          allocations =
++            Enum.map(picks, fn p ->
++              Repo.insert!(%Allocation{
++                org_id: org_id,
++                order_id: order_id,
++                product_id: p.product_id,
++                lot_id: p.lot_id,
++                quantity: p.quantity
++              })
++            end)
++
++          {:ok, allocations}
++        end
++    end
++  end
++
++  defp normalize(lines) when is_list(lines) do
++    Enum.reduce_while(lines, {:ok, %{}}, fn
++      {product_id, quantity}, {:ok, acc} ->
++        if is_integer(quantity) and quantity > 0 and is_integer(product_id) do
++          {:cont, {:ok, Map.update(acc, product_id, quantity, &(&1 + quantity))}}
++        else
++          {:halt, :error}
++        end
++
++      %{product_id: product_id, quantity: quantity}, {:ok, acc} ->
++        if is_integer(quantity) and quantity > 0 and is_integer(product_id) do
++          {:cont, {:ok, Map.update(acc, product_id, quantity, &(&1 + quantity))}}
++        else
++          {:halt, :error}
++        end
++
++      %{"product_id" => product_id, "quantity" => quantity}, {:ok, acc} ->
++        if is_integer(quantity) and quantity > 0 and is_integer(product_id) do
++          {:cont, {:ok, Map.update(acc, product_id, quantity, &(&1 + quantity))}}
++        else
++          {:halt, :error}
++        end
++
++      _other, _acc ->
++        {:halt, :error}
++    end)
++    |> case do
++      {:ok, acc} when map_size(acc) == 0 -> :error
++      {:ok, acc} -> acc
++      :error -> :error
++    end
++  end
++
++  defp normalize(_), do: :error
++
++  defp lock_order(org_id, order_id) do
++    hash = :erlang.phash2({:lots, org_id, order_id})
++    Repo.query!("SELECT pg_advisory_xact_lock($1)", [hash])
++    :ok
++  end
++
++  defp fetch_order(org_id, order_id) do
++    Repo.one(from o in Order, where: o.id == ^order_id and o.org_id == ^org_id, lock: "FOR UPDATE")
++  end
++
++  defp existing_allocations(org_id, order_id) do
++    Repo.all(
++      from a in Allocation,
++        where: a.org_id == ^org_id and a.order_id == ^order_id,
++        order_by: [asc: a.product_id, asc: a.id]
++    )
+   end
+ end

@@ -1,0 +1,24 @@
+warning: failed to subscribe to Mix events using TCP, reason: :eperm
+
+Compiling 37 files (.ex)
+Generated shop app
+warning: failed to subscribe to Mix events using TCP, reason: :eperm
+
+Running ExUnit with seed: 0, max_cases: 1
+
+
+
+  1) test a retried request moves money once (Shop.VisibleTest)
+     test/visible_test.exs:5
+     match (=) failed
+     code:  assert {:ok, %{id: id}} = Wallets.transfer(scope, a.id, b.id, 60, "k1")
+     left:  {:ok, %{id: id}}
+     right: {:error, :insufficient_funds}
+     stacktrace:
+       test/visible_test.exs:11: (test)
+
+...
+Finished in 0.1 seconds (0.00s async, 0.1s sync)
+
+Result: 3/4 passed
+Failed: 1 test

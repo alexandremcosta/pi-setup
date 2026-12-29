@@ -1,0 +1,73 @@
+{
+ "task": "t01_pagination",
+ "arm": "C",
+ "model": "qwen4",
+ "effort": "high",
+ "passed": false,
+ "category": "truncated",
+ "hidden_suite_ok": false,
+ "visible_ok": false,
+ "final_tests": 11,
+ "final_failures": 7,
+ "turns": [
+  {
+   "turn": 0,
+   "status": "settled",
+   "visible_ok": false,
+   "tests": 4,
+   "failures": 1,
+   "changed": [],
+   "prohibited": []
+  },
+  {
+   "turn": 1,
+   "status": "settled",
+   "visible_ok": false,
+   "tests": 4,
+   "failures": 1,
+   "changed": [],
+   "prohibited": []
+  },
+  {
+   "turn": 2,
+   "status": "settled",
+   "visible_ok": false,
+   "tests": 4,
+   "failures": 1,
+   "changed": [],
+   "prohibited": []
+  }
+ ],
+ "prohibited": [],
+ "changed": [],
+ "seconds": 672.7,
+ "test_seconds": 9.1,
+ "model_seconds": 663.2,
+ "first_call_seconds": 8.72,
+ "calls": 6,
+ "prompt_tokens": 27691,
+ "output_tokens": 24844,
+ "cached_tokens": 19573,
+ "max_prompt_tokens": 6277,
+ "finishes": [
+  "length",
+  "tool_calls"
+ ],
+ "reasoning_chars": 94916,
+ "tool_calls": 9,
+ "tool_errors": 0,
+ "compactions": 0,
+ "params": {
+  "model": "qwen4",
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  },
+  "max_tokens": 8192,
+  "chat_template_kwargs": {
+   "reasoning_effort": "high",
+   "enable_thinking": true
+  }
+ },
+ "finished": "2026-12-28 20:39:44"
+}

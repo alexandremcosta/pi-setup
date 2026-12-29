@@ -1,0 +1,176 @@
+--- a/lib/shop/events.ex
++++ b/lib/shop/events.ex
+@@ -8,6 +8,7 @@
+ 
+   Order events: `{:order_created, order}`, `{:order_updated, order}`.
+   Product events: `{:product_updated, product}`.
++  Wallet events: `{:wallet_transferred, transfer}`.
+   """
+   def topic(org_id, resource), do: "org:#{org_id}:#{resource}"
+ 
+--- a/lib/shop/wallets.ex
++++ b/lib/shop/wallets.ex
+@@ -1,23 +1,142 @@
+ defmodule Shop.Wallets do
++  @moduledoc """
++  Store-credit transfers between wallets of one organization.
++
++  Transfers are idempotent: a successful transfer stores its request `key`
++  (unique per organization). Repeating a request with the same key returns the
++  original transfer without moving money again, even if the source wallet no
++  longer covers the amount; the same key with different wallets or a different
++  amount is rejected with `:key_conflict`.
++
++  Money moves atomically. Wallet rows are locked in ascending id order so that
++  opposite-direction transfers never deadlock, and the balance is re-checked
++  under the lock so it can never go negative. A rejected request writes nothing
++  and its key can be used again.
++  """
++  import Ecto.Query
+   alias Shop.{Audit, Events, Repo, Scope}
+   alias Shop.Wallets.{Transfer, Wallet}
+ 
+-  def transfer(%Scope{} = scope, from_id, to_id, amount, key) do
+-    from = Repo.get(Wallet, from_id)
+-    to = Repo.get(Wallet, to_id)
++  def transfer(%Scope{} = scope, from_id, to_id, amount_cents, key) do
++    case fetch_transfer(scope.org_id, key) do
++      %Transfer{} = existing ->
++        replay(existing, from_id, to_id, amount_cents)
+ 
+-    if from.balance_cents >= amount do
+-      from |> Ecto.Changeset.change(balance_cents: from.balance_cents - amount) |> Repo.update!()
+-      to |> Ecto.Changeset.change(balance_cents: to.balance_cents + amount) |> Repo.update!()
++      nil ->
++        with :ok <- validate(amount_cents, from_id, to_id) do
++          case Repo.transaction(fn -> move_money(scope, from_id, to_id, amount_cents, key) end) do
++            {:ok, {:committed, transfer}} ->
++              Events.publish(scope.org_id, :wallets, {:wallet_transferred, transfer})
++              {:ok, transfer}
+ 
+-      transfer =
+-        Repo.insert!(%Transfer{org_id: scope.org_id, key: key, from_wallet_id: from_id, to_wallet_id: to_id, amount_cents: amount})
++            {:ok, {:replayed, transfer}} ->
++              # A concurrent request applied this key first; nothing changed here.
++              {:ok, transfer}
+ 
+-      Events.publish(scope.org_id, :wallets, {:wallet_transferred, transfer})
+-      Audit.log!(scope, "wallet.transferred", "transfer", transfer.id)
++            {:error, reason} ->
++              {:error, reason}
++          end
++        end
++    end
++  end
++
++  defp validate(amount_cents, from_id, to_id) do
++    cond do
++      not is_integer(amount_cents) or amount_cents <= 0 -> {:error, :invalid_amount}
++      from_id == to_id -> {:error, :same_account}
++      true -> :ok
++    end
++  end
++
++  defp fetch_transfer(org_id, key), do: Repo.get_by(Transfer, org_id: org_id, key: key)
++
++  defp replay(%Transfer{} = transfer, from_id, to_id, amount_cents) do
++    if transfer.from_wallet_id == from_id and transfer.to_wallet_id == to_id and
++         transfer.amount_cents == amount_cents do
+       {:ok, transfer}
+     else
+-      {:error, :insufficient_funds}
++      {:error, :key_conflict}
+     end
+   end
+-end
++
++  # Runs inside the caller's transaction. Returns {:committed, transfer} for a
++  # transfer applied here, {:replayed, transfer} for a key already applied by a
++  # concurrent transaction, or rolls back with the reason.
++  defp move_money(scope, from_id, to_id, amount_cents, key) do
++    wallets =
++      for id <- Enum.sort([from_id, to_id]), into: %{} do
++        wallet = lock_wallet!(scope, id)
++        {wallet.id, wallet}
++      end
++
++    from = wallets[from_id]
++    to = wallets[to_id]
++
++    # Re-check the key under the wallet locks: a concurrent transfer with the
++    # same key and the same wallets has committed by the time we hold them.
++    case fetch_transfer(scope.org_id, key) do
++      %Transfer{} = existing ->
++        replay_or_conflict!(existing, from_id, to_id, amount_cents)
++
++      nil ->
++        unless Scope.can_manage?(scope, from), do: Repo.rollback(:forbidden)
++        unless from.balance_cents >= amount_cents, do: Repo.rollback(:insufficient_funds)
++
++        case insert_transfer(scope, from_id, to_id, amount_cents, key) do
++          {:ok, %Transfer{} = transfer} ->
++            from
++            |> Ecto.Changeset.change(balance_cents: from.balance_cents - amount_cents)
++            |> Repo.update!()
++
++            to
++            |> Ecto.Changeset.change(balance_cents: to.balance_cents + amount_cents)
++            |> Repo.update!()
++
++            Audit.log!(scope, "wallet.transferred", "transfer", transfer.id)
++            {:committed, transfer}
++
++          {:ok, nil} ->
++            # The key was already taken by a concurrent transfer of different
++            # wallets (no lock contention), or committed between our check and
++            # the insert. Apply the idempotency rule to the winner.
++            case fetch_transfer(scope.org_id, key) do
++              %Transfer{} = existing ->
++                replay_or_conflict!(existing, from_id, to_id, amount_cents)
++
++              nil ->
++                Repo.rollback(:key_conflict)
++            end
++        end
++    end
++  end
++
++  defp replay_or_conflict!(existing, from_id, to_id, amount_cents) do
++    case replay(existing, from_id, to_id, amount_cents) do
++      {:ok, transfer} -> {:replayed, transfer}
++      {:error, reason} -> Repo.rollback(reason)
++    end
++  end
++
++  defp lock_wallet!(%Scope{org_id: org_id}, id) do
++    query = from w in Wallet, where: w.id == ^id and w.org_id == ^org_id, lock: "FOR UPDATE"
++
++    case Repo.one(query) do
++      nil -> Repo.rollback(:not_found)
++      wallet -> wallet
++    end
++  end
++
++  defp insert_transfer(scope, from_id, to_id, amount_cents, key) do
++    Repo.insert(
++      %Transfer{
++        org_id: scope.org_id,
++        key: key,
++        from_wallet_id: from_id,
++        to_wallet_id: to_id,
++        amount_cents: amount_cents
++      },
++      conflict_target: [:org_id, :key],
++      on_conflict: :nothing
++    )
++  end
++end--- a/priv/repo/migrations/20260103000000_transfers_unique_key.exs
++++ b/priv/repo/migrations/20260103000000_transfers_unique_key.exs
+@@ -0,0 +1,7 @@
++defmodule Shop.Repo.Migrations.TransfersUniqueKey do
++  use Ecto.Migration
++
++  def change do
++    create unique_index(:transfers, [:org_id, :key])
++  end
++end

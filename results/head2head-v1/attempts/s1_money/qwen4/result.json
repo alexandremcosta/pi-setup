@@ -1,0 +1,61 @@
+{
+ "task": "s1_money",
+ "arm": "qwen4",
+ "model": "qwen4",
+ "effort": "high",
+ "passed": true,
+ "category": "passed",
+ "hidden_suite_ok": true,
+ "visible_ok": true,
+ "final_tests": 5,
+ "final_failures": 0,
+ "turns": [
+  {
+   "turn": 0,
+   "status": "settled",
+   "visible_ok": true,
+   "tests": 4,
+   "failures": 0,
+   "changed": [
+    "lib/shop/money.ex"
+   ],
+   "prohibited": []
+  }
+ ],
+ "prohibited": [],
+ "changed": [
+  "lib/shop/money.ex"
+ ],
+ "seconds": 34.1,
+ "test_seconds": 2.8,
+ "model_seconds": 31.0,
+ "first_call_seconds": 7.19,
+ "calls": 5,
+ "prompt_tokens": 12314,
+ "output_tokens": 1403,
+ "cached_tokens": 8798,
+ "max_prompt_tokens": 3500,
+ "finishes": [
+  "stop",
+  "tool_calls"
+ ],
+ "reasoning_chars": 2194,
+ "tool_calls": 5,
+ "tool_errors": 0,
+ "compactions": 0,
+ "params": {
+  "model": "qwen4",
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  },
+  "max_tokens": 32768,
+  "chat_template_kwargs": {
+   "reasoning_effort": "high",
+   "enable_thinking": true
+  }
+ },
+ "finished": "2026-12-29 13:39:12",
+ "passed_v1_rule": true,
+ "category_v1_rule": "passed"
+}

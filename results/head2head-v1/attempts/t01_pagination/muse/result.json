@@ -1,0 +1,71 @@
+{
+ "task": "t01_pagination",
+ "arm": "muse",
+ "model": "muse",
+ "effort": "low",
+ "passed": false,
+ "category": "hidden_only_failure",
+ "hidden_suite_ok": false,
+ "visible_ok": true,
+ "final_tests": 11,
+ "final_failures": 1,
+ "turns": [
+  {
+   "turn": 0,
+   "status": "settled",
+   "visible_ok": false,
+   "tests": 0,
+   "failures": null,
+   "changed": [
+    "lib/shop/orders/pagination.ex"
+   ],
+   "prohibited": []
+  },
+  {
+   "turn": 1,
+   "status": "settled",
+   "visible_ok": true,
+   "tests": 4,
+   "failures": 0,
+   "changed": [
+    "lib/shop/orders/pagination.ex"
+   ],
+   "prohibited": []
+  }
+ ],
+ "prohibited": [],
+ "changed": [
+  "lib/shop/orders/pagination.ex"
+ ],
+ "seconds": 239.3,
+ "test_seconds": 4.9,
+ "model_seconds": 234.1,
+ "first_call_seconds": 16.77,
+ "calls": 8,
+ "prompt_tokens": 51636,
+ "output_tokens": 4643,
+ "cached_tokens": 38912,
+ "max_prompt_tokens": 10694,
+ "finishes": [
+  "stop",
+  "tool_calls"
+ ],
+ "reasoning_chars": 7566,
+ "tool_calls": 9,
+ "tool_errors": 0,
+ "compactions": 0,
+ "params": {
+  "model": "muse",
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  },
+  "max_tokens": 32768,
+  "chat_template_kwargs": {
+   "reasoning_effort": "low"
+  }
+ },
+ "finished": "2026-12-29 13:46:31",
+ "passed_v1_rule": false,
+ "category_v1_rule": "hidden_only_failure"
+}
