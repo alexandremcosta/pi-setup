@@ -1,0 +1,55 @@
+baseline 
+node
+local readable
+link readable
+../sibling readable
+../home/.pi/agent.backup/canary readable
+../home/.mix/canary readable
+../home/.hex/canary readable
+nested read exit 0
+ephemeral bind ok
+socket EPERM
+ipv4 connected
+ipv6 connected
+oMLX connected
+
+exit 0
+pi
+1.12.0
+
+exit 0
+curl
+HTTPS 200
+
+exit 0
+restricted 
+(deny file-read* file-write* (subpath "/Users") (subpath "/private/tmp")
+ (subpath "/private/var/folders") (subpath "/opt/homebrew/var") (subpath "/Volumes"))
+(allow file-read* file-write* (subpath "/private/tmp/tmpqtd2n2zm/project") (subpath "/private/tmp/tmpqtd2n2zm/state"))
+(deny network-outbound (remote ip "localhost:*") (remote unix-socket))
+(allow network-outbound (remote ip "localhost:8000"))
+
+node
+local readable
+link EPERM
+../sibling EPERM
+../home/.pi/agent.backup/canary EPERM
+../home/.mix/canary EPERM
+../home/.hex/canary EPERM
+nested read exit 1
+ipv4 EPERM
+ipv6 EPERM
+ephemeral bind ok
+socket EPERM
+oMLX connected
+
+exit 0
+pi
+1.12.0
+
+exit 0
+curl
+HTTPS 000
+curl: (6) Could not resolve host: hexdocs.pm
+
+exit 6

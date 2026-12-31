@@ -1,0 +1,110 @@
+
+(deny file-read* file-write* (subpath "/Users") (subpath "/private/tmp")
+ (subpath "/private/var/folders") (subpath "/opt/homebrew/var") (subpath "/Volumes"))
+(allow file-read-metadata (literal "/") (literal "/Users") (literal "/Users/alex") (literal "/Users/alex/.local") (literal "/Users/alex/.local/share") (literal "/Users/alex/.local/share/mise") (literal "/Users/alex/.local/share/mise/installs") (literal "/Users/alex/.local/share/mise/installs/elixir") (literal "/Users/alex/.local/share/mise/installs/erlang"))
+(allow file-read* (subpath "/Users/alex/.local/share/mise/installs/elixir/1.20.0") (subpath "/Users/alex/.local/share/mise/installs/erlang/29.0.1"))
+(allow file-read* file-write* (subpath "/private/tmp/tmph_3dw_08/project") (subpath "/private/tmp/tmph_3dw_08/state"))
+(deny file-write* (literal "/private/tmp/tmph_3dw_08/project/.safehouse"))
+(deny network-outbound (remote ip "localhost:*") (remote unix-socket))
+(allow network-outbound (remote ip "localhost:8000") (remote ip "localhost:62661"))
+(allow network-outbound (literal "/private/var/run/mDNSResponder"))
+
+elixir --version
+Erlang/OTP 29 [erts-17.0.1] [source] [64-bit] [smp:4:4] [ds:4:4:10] [async-threads:1] [jit]
+
+Elixir 1.20.0 (compiled with Erlang/OTP 27)
+
+mix local.hex --force
+* creating /private/tmp/tmph_3dw_08/state/.mix/archives/hex-2.8.0
+
+mix local.rebar --force
+* creating /private/tmp/tmph_3dw_08/state/.mix/elixir/1-20-otp-29/rebar3
+
+mix deps.get
+Resolving Hex dependencies...
+Resolution completed in 0.365s
+New:
+  bandit 1.16.0
+  hpax 1.1.1
+  jason 1.4.5
+  mime 2.0.7
+  phoenix 1.8.19
+  phoenix_pubsub 2.4.1
+  phoenix_template 1.1.0
+  plug 1.21.0
+  plug_crypto 2.2.1
+  telemetry 1.4.3
+  thousand_island 1.6.0
+  websock 0.5.4
+  websock_adapter 0.7.2
+* Getting phoenix (Hex package)
+* Getting bandit (Hex package)
+* Getting jason (Hex package)
+* Getting hpax (Hex package)
+* Getting plug (Hex package)
+* Getting telemetry (Hex package)
+* Getting thousand_island (Hex package)
+* Getting websock (Hex package)
+* Getting mime (Hex package)
+* Getting plug_crypto (Hex package)
+* Getting phoenix_pubsub (Hex package)
+* Getting phoenix_template (Hex package)
+* Getting websock_adapter (Hex package)
+
+mix test
+==> mime
+Compiling 1 file (.ex)
+Generated mime app
+==> jason
+Compiling 10 files (.ex)
+Generated jason app
+==> plug_crypto
+Compiling 5 files (.ex)
+Generated plug_crypto app
+==> hpax
+Compiling 4 files (.ex)
+Generated hpax app
+==> phoenix_template
+Compiling 4 files (.ex)
+Generated phoenix_template app
+==> probe
+===> Analyzing applications...
+===> Compiling telemetry
+==> thousand_island
+Compiling 18 files (.ex)
+Generated thousand_island app
+==> phoenix_pubsub
+Compiling 13 files (.ex)
+Generated phoenix_pubsub app
+==> plug
+Compiling 1 file (.erl)
+Compiling 43 files (.ex)
+Generated plug app
+==> websock
+Compiling 1 file (.ex)
+Generated websock app
+==> bandit
+Compiling 54 files (.ex)
+Generated bandit app
+==> websock_adapter
+Compiling 5 files (.ex)
+Generated websock_adapter app
+==> phoenix
+Compiling 75 files (.ex)
+Generated phoenix app
+==> probe
+Compiling 1 file (.ex)
+Generated probe app
+Running ExUnit with seed: 554157, max_cases: 8
+
+
+10:18:42.566 [info] Running Probe.Endpoint with Bandit 1.16.0 at 127.0.0.1:62661 (http)
+
+10:18:42.566 [info] Access Probe.Endpoint at http://localhost:62661
+.
+Finished in 0.01 seconds (0.00s async, 0.01s sync)
+
+Result: 1 passed
+
+9944	/private/tmp/tmph_3dw_08/project
+6232	/private/tmp/tmph_3dw_08/state

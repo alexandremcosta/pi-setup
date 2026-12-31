@@ -1,0 +1,8 @@
+#!/bin/sh
+# Override host endpoints in memory for common application tasks only.
+case "$1" in
+  test|test.*) export MIX_ENV="${MIX_ENV:-test}" ;;
+  phx.server|ecto.*|run|setup|precommit) ;;
+  *) exec "$PI_MIX" "$@" ;;
+esac
+exec "$PI_MIX" do loadconfig "$PI_CONFIG" + "$@"

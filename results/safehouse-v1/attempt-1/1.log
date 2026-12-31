@@ -1,0 +1,24 @@
+baseline 
+node
+----- Native stack trace -----
+
+ 1: 0x106faae5c node::InitializeOncePerProcessInternal(std::__1::vector<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::allocator<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>> const&, node::ProcessInitializationFlags::Flags) (.cold.3) [/opt/homebrew/Cellar/node/26.4.0/lib/libnode.147.dylib]
+ 2: 0x105d13fe0 node::InitializeOncePerProcessInternal(std::__1::vector<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::allocator<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>> const&, node::ProcessInitializationFlags::Flags) [/opt/homebrew/Cellar/node/26.4.0/lib/libnode.147.dylib]
+ 3: 0x105d14bbc node::Start(int, char**) [/opt/homebrew/Cellar/node/26.4.0/lib/libnode.147.dylib]
+ 4: 0x18c8bfe80 start [/usr/lib/dyld]
+exit -6
+restricted 
+(deny file-read* file-write* (subpath "/Users") (subpath "/private/tmp")
+ (subpath "/private/var/folders") (subpath "/opt/homebrew/var") (subpath "/Volumes"))
+(allow file-read* file-write* (subpath "/private/tmp/tmp9yl9iw9v/project") (subpath "/private/tmp/tmp9yl9iw9v/state"))
+(deny network-outbound (remote ip "localhost:*") (remote unix-socket))
+(allow network-outbound (remote ip "localhost:8000"))
+
+node
+----- Native stack trace -----
+
+ 1: 0x106132e5c node::InitializeOncePerProcessInternal(std::__1::vector<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::allocator<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>> const&, node::ProcessInitializationFlags::Flags) (.cold.3) [/opt/homebrew/Cellar/node/26.4.0/lib/libnode.147.dylib]
+ 2: 0x104e9bfe0 node::InitializeOncePerProcessInternal(std::__1::vector<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::allocator<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>> const&, node::ProcessInitializationFlags::Flags) [/opt/homebrew/Cellar/node/26.4.0/lib/libnode.147.dylib]
+ 3: 0x104e9cbbc node::Start(int, char**) [/opt/homebrew/Cellar/node/26.4.0/lib/libnode.147.dylib]
+ 4: 0x18c8bfe80 start [/usr/lib/dyld]
+exit -6

@@ -1,0 +1,7 @@
+# Disposable PostgreSQL · 31 December 2026
+
+[Raw run](attempt-1/run.log) · [Driver](../../scripts/safehouse_postgres.py). Run from repo root with caffeinate -i python3 scripts/safehouse_postgres.py PATH_TO_SAFEHOUSE_SH (pinned v0.14.0). One synthetic run, no Pi inference. The driver applies separate profiles derived from Safehouse's rendered Pi rules to the server and clients.
+
+PostgreSQL 18.4 started with empty listen_addresses and a private Unix socket. The server profile permits System V shared memory and denies IP networking. A superuser read a synthetic positive control inside the cluster but received EPERM for the fake private file. A second Unix listener in the same socket directory was denied to the client. Ecto SQL 3.15.0 and Postgrex 0.23.1 migrated a database and inserted and read a row as its non-superuser owner. Fast shutdown completed and the temporary tree was removed. Disk allocation before shutdown was 48,036 KiB for PostgreSQL and 13,792 KiB for disposable Elixir state.
+
+The cluster uses local trust for this temporary test. A client with socket access can still select the disposable superuser. The server sandbox is therefore essential. This does not demonstrate that all host paths, IPC, LAN or host database routes are inaccessible. No connection to host PostgreSQL was attempted. No changes to host authentication. Before rollout, review inherited grants and test a combined launcher with a synthetic checkout under /Users.

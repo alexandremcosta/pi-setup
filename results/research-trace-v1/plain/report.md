@@ -1,0 +1,1 @@
+`/deep-research` isn't available in this session, so it didn't run. As you instructed, I've stopped here: I did no searching or page fetching, and I'm not answering the `Enum.take/2` question from memory.

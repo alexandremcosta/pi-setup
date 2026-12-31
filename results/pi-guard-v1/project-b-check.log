@@ -1,0 +1,7 @@
+ok private files, child, host database routes and direct oMLX denied
+ok direct external address blocked, private proxy targets denied, loopback HTTP port works
+ok pi-help 
+ok curl -fsS
+ok psql -XAt
+ok mix --version
+ok mix hex.info

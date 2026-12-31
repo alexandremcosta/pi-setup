@@ -1,0 +1,18 @@
+{
+  "args": [
+    "codex",
+    "exec",
+    "--ephemeral",
+    "--sandbox",
+    "read-only",
+    "review",
+    "--no-read-memories",
+    "--uncommitted",
+    "-o",
+    "/Users/alex/Code/pi-setup/results/native-modes-v1/review/report.md"
+  ],
+  "status": 0,
+  "seconds": 15.4,
+  "diff_unchanged": true,
+  "files": " M quota.ex\n"
+}

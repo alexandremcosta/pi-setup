@@ -1,0 +1,10 @@
+diff --git a/quota.ex b/quota.ex
+index 06d0e20..a26e8a5 100644
+--- a/quota.ex
++++ b/quota.ex
+@@ -1,4 +1,4 @@
+ defmodule Quota do
+   # Admit only when one more job fits.
+-  def admit?(used, limit), do: used < limit
++  def admit?(used, limit), do: used <= limit
+ end

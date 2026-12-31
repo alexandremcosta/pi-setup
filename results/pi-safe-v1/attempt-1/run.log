@@ -1,0 +1,78 @@
+server 
+(deny file-read* file-write* (subpath "/Users") (subpath "/private/tmp")
+ (subpath "/private/var/folders") (subpath "/opt/homebrew/var") (subpath "/opt/homebrew/etc") (subpath "/usr/local") (subpath "/Volumes"))
+(allow file-read* (subpath "/opt/homebrew/etc/ca-certificates") (subpath "/opt/homebrew/etc/openssl@3"))
+(deny network-outbound (remote ip "localhost:*") (remote unix-socket))
+
+(allow file-read* file-write* (subpath "/private/tmp/tmptgracjou/db") (subpath "/private/tmp/tmptgracjou/sock"))
+(allow network-bind network-inbound network-outbound (subpath "/private/tmp/tmptgracjou/sock"))
+(deny network-outbound (remote ip))
+(deny network-bind network-inbound (local ip))
+(allow ipc-sysv-shm)
+
+client 
+(deny file-read* file-write* (subpath "/Users") (subpath "/private/tmp")
+ (subpath "/private/var/folders") (subpath "/opt/homebrew/var") (subpath "/opt/homebrew/etc") (subpath "/usr/local") (subpath "/Volumes"))
+(allow file-read* (subpath "/opt/homebrew/etc/ca-certificates") (subpath "/opt/homebrew/etc/openssl@3"))
+(deny network-outbound (remote ip "localhost:*") (remote unix-socket))
+
+(allow file-read-metadata (literal "/") (literal "/Users") (literal "/Users/alex") (literal "/Users/alex/.local") (literal "/Users/alex/.local/share") (literal "/Users/alex/.local/share/mise") (literal "/Users/alex/.local/share/mise/installs") (literal "/Users/alex/.local/share/mise/installs/elixir") (literal "/Users/alex/.local/share/mise/installs/erlang") (literal "/Users/alex/Code") (literal "/Users/alex/Code/pi-setup"))
+(allow file-read* (subpath "/private/tmp/tmptgracjou/tools") (subpath "/Users/alex/.local/share/mise/installs/elixir/1.20.0") (subpath "/Users/alex/.local/share/mise/installs/erlang/29.0.1") (subpath "/private/tmp/tmptgracjou/sock"))
+(allow file-read* file-write* (subpath "/Users/alex/Code/pi-setup/pi-pilot-5y4qfriv") (subpath "/private/tmp/tmptgracjou/state"))
+(deny file-write* (literal "/Users/alex/Code/pi-setup/pi-pilot-5y4qfriv/.safehouse"))
+(allow network-outbound (remote ip "localhost:62938") (remote ip "localhost:62939") (remote unix-socket (path-literal "/private/tmp/tmptgracjou/sock/.s.PGSQL.55439")))
+(allow network-outbound (literal "/private/var/run/mDNSResponder"))
+
+/opt/homebrew/opt/postgresql@18/bin/initdb -D /private/tmp/tmptgracjou/db -U probe --auth-local=trust --auth-host=reject --locale=C -E UTF8 --no-sync
+The files belonging to this database system will be owned by user "alex".
+This user must also own the server process.
+
+The database cluster will be initialized with locale "C".
+The default text search configuration will be set to "english".
+
+Data page checksums are enabled.
+
+fixing permissions on existing directory /private/tmp/tmptgracjou/db ... ok
+creating subdirectories ... ok
+selecting dynamic shared memory implementation ... sysv
+selecting default "max_connections" ... 100
+selecting default "shared_buffers" ... 128MB
+selecting default time zone ... America/Chicago
+creating configuration files ... ok
+running bootstrap script ... ok
+performing post-bootstrap initialization ... ok
+
+Sync to disk skipped.
+The data directory might become corrupt if the operating system crashes.
+
+Success. You can now start the database server using:
+
+    '/opt/homebrew/opt/postgresql@18/bin/pg_ctl' -D /private/tmp/tmptgracjou/db -l logfile start
+
+
+Traceback (most recent call last):
+  File "/Users/alex/Code/pi-setup/scripts/pi_safe.py", line 148, in <module>
+    proc = subprocess.Popen(command('server',[pg+'/postgres','-D',db,'-k',sock,'-p',port,
+        '-h','','-c','shared_buffers=16MB','-c','max_connections=12','-c','unix_socket_permissions=0700']),
+        cwd=db,env=server_env,stdin=subprocess.DEVNULL,stdout=log,stderr=subprocess.STDOUT)
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 1039, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        pass_fds, cwd, env,
+                        ^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+                        gid, gids, uid, umask,
+                        ^^^^^^^^^^^^^^^^^^^^^^
+                        start_new_session, process_group)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 1920, in _execute_child
+    self.pid = _fork_exec(
+               ~~~~~~~~~~^
+            args, executable_list,
+            ^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+            process_group, gid, gids, uid, umask,
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            preexec_fn)
+            ^^^^^^^^^^^
+TypeError: expected str, bytes or os.PathLike object, not int

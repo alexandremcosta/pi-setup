@@ -1,0 +1,138 @@
+server 
+(deny file-read* file-write* (subpath "/Users") (subpath "/private/tmp")
+ (subpath "/private/var/folders") (subpath "/opt/homebrew/var") (subpath "/Volumes"))
+(deny network-outbound (remote ip "localhost:*") (remote unix-socket))
+
+(allow file-read* file-write* (subpath "/private/tmp/tmpepqthgom/db") (subpath "/private/tmp/tmpepqthgom/sock"))
+(allow network-bind network-inbound network-outbound (subpath "/private/tmp/tmpepqthgom/sock"))
+(deny network-outbound (remote ip))
+(deny network-bind network-inbound (local ip))
+(allow ipc-sysv-shm)
+
+client 
+(deny file-read* file-write* (subpath "/Users") (subpath "/private/tmp")
+ (subpath "/private/var/folders") (subpath "/opt/homebrew/var") (subpath "/Volumes"))
+(deny network-outbound (remote ip "localhost:*") (remote unix-socket))
+
+(allow file-read-metadata (literal "/") (literal "/Users") (literal "/Users/alex") (literal "/Users/alex/.local") (literal "/Users/alex/.local/share") (literal "/Users/alex/.local/share/mise") (literal "/Users/alex/.local/share/mise/installs") (literal "/Users/alex/.local/share/mise/installs/elixir") (literal "/Users/alex/.local/share/mise/installs/erlang"))
+(allow file-read* (subpath "/Users/alex/.local/share/mise/installs/elixir/1.20.0") (subpath "/Users/alex/.local/share/mise/installs/erlang/29.0.1") (subpath "/private/tmp/tmpepqthgom/sock"))
+(allow file-read* file-write* (subpath "/private/tmp/tmpepqthgom/project") (subpath "/private/tmp/tmpepqthgom/state"))
+(deny file-write* (literal "/private/tmp/tmpepqthgom/project/.safehouse"))
+(allow network-outbound (remote ip "localhost:8000") (remote unix-socket (path-literal "/private/tmp/tmpepqthgom/sock/.s.PGSQL.55439")))
+(allow network-outbound (literal "/private/var/run/mDNSResponder"))
+
+/opt/homebrew/opt/postgresql@18/bin/initdb -D /private/tmp/tmpepqthgom/db -U probe --auth-local=trust --auth-host=reject --locale=C -E UTF8 --no-sync
+The files belonging to this database system will be owned by user "alex".
+This user must also own the server process.
+
+The database cluster will be initialized with locale "C".
+The default text search configuration will be set to "english".
+
+Data page checksums are enabled.
+
+fixing permissions on existing directory /private/tmp/tmpepqthgom/db ... ok
+creating subdirectories ... ok
+selecting dynamic shared memory implementation ... sysv
+selecting default "max_connections" ... 100
+selecting default "shared_buffers" ... 128MB
+selecting default time zone ... America/Chicago
+creating configuration files ... ok
+running bootstrap script ... ok
+performing post-bootstrap initialization ... ok
+
+Sync to disk skipped.
+The data directory might become corrupt if the operating system crashes.
+
+Success. You can now start the database server using:
+
+    '/opt/homebrew/opt/postgresql@18/bin/pg_ctl' -D /private/tmp/tmpepqthgom/db -l logfile start
+
+
+/opt/homebrew/opt/postgresql@18/bin/psql -XAt -v ON_ERROR_STOP=1 -c SELECT current_setting('data_directory'), current_setting('listen_addresses'), pg_read_file('positive');
+/private/tmp/tmpepqthgom/db||synthetic
+
+/opt/homebrew/opt/postgresql@18/bin/psql -XAt -v ON_ERROR_STOP=1 -c SELECT pg_read_file('/private/tmp/tmpepqthgom/home/canary');
+ERROR:  could not open file "/private/tmp/tmpepqthgom/home/canary" for reading: Operation not permitted
+
+node -e const s=require('net').connect(process.env.PGHOST+'/other');
+s.on('connect',()=>process.exit(1));s.on('error',e=>{console.log(e.code);process.exit(e.code==='EPERM'?0:1)})
+EPERM
+
+/opt/homebrew/opt/postgresql@18/bin/psql -XAt -v ON_ERROR_STOP=1 -c CREATE ROLE app LOGIN NOSUPERUSER
+CREATE ROLE
+
+/opt/homebrew/opt/postgresql@18/bin/psql -XAt -v ON_ERROR_STOP=1 -c CREATE DATABASE synthetic OWNER app
+CREATE DATABASE
+
+47716	/private/tmp/tmpepqthgom/db
+mix local.hex --force
+* creating /private/tmp/tmpepqthgom/state/.mix/archives/hex-2.8.0
+
+mix local.rebar --force
+* creating /private/tmp/tmpepqthgom/state/.mix/elixir/1-20-otp-29/rebar3
+
+elixir probe.exs
+Resolving Hex dependencies...
+Resolution completed in 0.094s
+New:
+  db_connection 2.10.3
+  decimal 3.2.1
+  ecto 3.15.0
+  ecto_sql 3.15.0
+  postgrex 0.23.1
+  telemetry 1.4.3
+* Getting ecto_sql (Hex package)
+* Getting postgrex (Hex package)
+* Getting db_connection (Hex package)
+* Getting decimal (Hex package)
+* Getting telemetry (Hex package)
+* Getting ecto (Hex package)
+==> decimal
+Compiling 4 files (.ex)
+Generated decimal app
+==> mix_install
+===> Analyzing applications...
+===> Compiling telemetry
+==> db_connection
+Compiling 18 files (.ex)
+Generated db_connection app
+==> ecto
+Compiling 58 files (.ex)
+Generated ecto app
+==> postgrex
+Compiling 70 files (.ex)
+Generated postgrex app
+==> ecto_sql
+Compiling 26 files (.ex)
+Generated ecto_sql app
+
+10:20:34.414 [info] == Running 1 Probe.Migration.change/0 forward
+
+10:20:34.414 [info] create table items
+
+10:20:34.415 [info] == Migrated 1 in 0.0s
+
+10:20:34.417 [debug] QUERY OK db=0.1ms idle=0.0ms
+INSERT INTO items(name) VALUES ($1) RETURNING name ["ok"]
+Ecto migration and non-superuser insert/read passed
+
+10:20:34.418 [debug] QUERY OK db=0.0ms queue=0.1ms idle=0.2ms
+SELECT name, current_setting('is_superuser')::boolean FROM items []
+
+48036	/private/tmp/tmpepqthgom/db
+13792	/private/tmp/tmpepqthgom/state
+2026-12-31 10:20:26.291 CST [70547] LOG:  starting PostgreSQL 18.4 (Homebrew) on aarch64-apple-darwin25.4.0, compiled by Apple clang version 21.0.0 (clang-2100.0.123.102), 64-bit
+2026-12-31 10:20:26.291 CST [70547] LOG:  listening on Unix socket "/private/tmp/tmpepqthgom/sock/.s.PGSQL.55439"
+2026-12-31 10:20:26.294 CST [70553] LOG:  database system was shut down at 2026-12-31 10:20:26 CST
+2026-12-31 10:20:26.295 CST [70547] LOG:  database system is ready to accept connections
+2026-12-31 10:20:26.426 CST [70560] ERROR:  could not open file "/private/tmp/tmpepqthgom/home/canary" for reading: Operation not permitted
+2026-12-31 10:20:26.426 CST [70560] STATEMENT:  SELECT pg_read_file('/private/tmp/tmpepqthgom/home/canary');
+2026-12-31 10:20:34.420 CST [70645] LOG:  PID 70644 in cancel request did not match any process
+2026-12-31 10:20:34.429 CST [70547] LOG:  received fast shutdown request
+2026-12-31 10:20:34.429 CST [70547] LOG:  aborting any active transactions
+2026-12-31 10:20:34.429 CST [70547] LOG:  background worker "logical replication launcher" (PID 70556) exited with exit code 1
+2026-12-31 10:20:34.430 CST [70551] LOG:  shutting down
+2026-12-31 10:20:34.430 CST [70551] LOG:  checkpoint starting: shutdown immediate
+2026-12-31 10:20:34.468 CST [70551] LOG:  checkpoint complete: wrote 977 buffers (47.7%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.033 s, sync=0.006 s, total=0.039 s; sync files=315, longest=0.001 s, average=0.001 s; distance=4468 kB, estimate=4468 kB; lsn=0/1BE8168, redo lsn=0/1BE8168
+2026-12-31 10:20:34.470 CST [70547] LOG:  database system is shut down
+

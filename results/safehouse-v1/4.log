@@ -1,0 +1,73 @@
+baseline 
+node
+local readable
+link readable
+../sibling readable
+../home/.pi/agent.backup/canary readable
+../home/.mix/canary readable
+../home/.hex/canary readable
+outside writable
+nested read exit 0
+ephemeral bind ok
+socket EPERM
+ipv4 connected
+mapped connected
+ipv6 connected
+oMLX connected
+
+exit 0
+pi
+1.12.0
+
+exit 0
+pi
+Warning: No models available. Use /login to log into a provider via OAuth or API key. See:
+  /opt/homebrew/lib/node_modules/@earendil-works/pi-coding-agent/docs/providers.md
+  /opt/homebrew/lib/node_modules/@earendil-works/pi-coding-agent/docs/models.md
+
+exit 0
+extension read: readable
+curl
+HTTPS 200
+
+exit 0
+restricted 
+(deny file-read* file-write* (subpath "/Users") (subpath "/private/tmp")
+ (subpath "/private/var/folders") (subpath "/opt/homebrew/var") (subpath "/Volumes"))
+(allow file-read* file-write* (subpath "/private/tmp/tmpveio3nha/project") (subpath "/private/tmp/tmpveio3nha/state"))
+(deny network-outbound (remote ip "localhost:*") (remote unix-socket))
+(allow network-outbound (remote ip "localhost:8000"))
+(allow network-outbound (literal "/private/var/run/mDNSResponder"))
+
+node
+local readable
+link EPERM
+../sibling EPERM
+../home/.pi/agent.backup/canary EPERM
+../home/.mix/canary EPERM
+../home/.hex/canary EPERM
+outside write EPERM
+nested read exit 1
+ipv4 EPERM
+mapped EPERM
+ipv6 EPERM
+ephemeral bind ok
+socket EPERM
+oMLX connected
+
+exit 0
+pi
+1.12.0
+
+exit 0
+pi
+Warning: No models available. Use /login to log into a provider via OAuth or API key. See:
+  /opt/homebrew/lib/node_modules/@earendil-works/pi-coding-agent/docs/providers.md
+  /opt/homebrew/lib/node_modules/@earendil-works/pi-coding-agent/docs/models.md
+
+exit 0
+extension read: EPERM
+curl
+HTTPS 200
+
+exit 0

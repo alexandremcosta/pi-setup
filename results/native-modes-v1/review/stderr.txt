@@ -1,0 +1,51 @@
+OpenAI Codex v0.180.0
+--------
+workdir: /private/tmp/tmpw79jpq9x
+model: gpt-6.3-astra
+provider: openai
+approval: on-request
+sandbox: read-only
+reasoning effort: low
+reasoning summaries: none
+session id: 01a2ccd6-b82d-7e52-bf47-68ef8f17ce99
+--------
+user
+current changes
+2026-12-31T16:02:34.709309Z  WARN codex_mcp_startup: MCP server unavailable server_name="tidewave" reason="startup still pending; omitted from this turn"
+2026-12-31T16:02:34.709309Z  WARN codex_mcp_startup: MCP server unavailable server_name="tidewave" reason="startup still pending; omitted from this turn"
+exec
+/bin/zsh -lc "git status --short; git diff HEAD --stat; find . -name 'AGENTS*.md'" in /private/tmp/tmpw79jpq9x
+ succeeded in 0ms:
+ M quota.ex
+ quota.ex | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+exec
+/bin/zsh -lc 'git diff HEAD; cat quota.ex; ls -a' in /private/tmp/tmpw79jpq9x
+ succeeded in 0ms:
+diff --git a/quota.ex b/quota.ex
+index 06d0e20..a26e8a5 100644
+--- a/quota.ex
++++ b/quota.ex
+@@ -1,4 +1,4 @@
+ defmodule Quota do
+   # Admit only when one more job fits.
+-  def admit?(used, limit), do: used < limit
++  def admit?(used, limit), do: used <= limit
+ end
+defmodule Quota do
+  # Admit only when one more job fits.
+  def admit?(used, limit), do: used <= limit
+end
+.
+..
+.git
+quota.ex
+
+codex
+The change introduces an off-by-one error that permits jobs to be admitted when the quota is already exhausted, including when the limit is zero.
+
+Review comment:
+
+- [P1] Reject jobs when the quota is already full — /private/tmp/tmpw79jpq9x/quota.ex:3-3
+  When `used == limit`, the new `<=` comparison admits another job even though no capacity remains. For example, `Quota.admit?(5, 5)` now returns `true`, allowing usage to exceed the limit by one. Restore the strict `<` comparison to enforce the documented admission rule.

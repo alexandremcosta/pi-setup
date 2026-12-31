@@ -1,6 +1,6 @@
 # Local coding workflow evaluation
 
-Start with [HANDOFF.md](HANDOFF.md). The architecture is installed (29 December 2026): Muse low by default, Qwen4 high as second attempt. Read [benchmarks.md](benchmarks.md) for measured results and limitations, [research.md](research.md) for sources, [architecture.md](architecture.md) for the selected design and [plan.md](plan.md) for the installed setup and open items.
+Start with [architecture.md](architecture.md) for the model choices and the [guarded Pi guide](scripts/pi_guard/README.md) for the installed launcher. See [benchmarks.md](benchmarks.md) for measurements and limitations, [research.md](research.md) for sources and [plan.md](plan.md) for optional maintenance.
 
 ## Scope
 
@@ -12,4 +12,4 @@ Start with [HANDOFF.md](HANDOFF.md). The architecture is installed (29 December 
 
 ## Recording results
 
-Keep executable probes and scorers in scripts/ and raw evidence under results/. Retain scripts/context_bench.py unchanged as the original benchmark. Distinguish exact output format, semantic errors, ambiguous questions, tool failures and truncation. Include loading, cache and summary costs when interpreting timings. Update HANDOFF.md with the current decision, outstanding uncertainty and next discriminating test. Keep earlier conclusions dated when superseded.
+Keep executable probes and scorers in scripts/ and raw evidence under results/. Retain scripts/context_bench.py unchanged as the original benchmark. Distinguish exact output format, semantic errors, ambiguous questions, tool failures and truncation. Include loading, cache and summary costs when interpreting timings. Record conclusions and limitations in the relevant results report. Update architecture.md if the decision changes. Keep earlier conclusions dated when superseded.

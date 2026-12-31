@@ -1,0 +1,7 @@
+----- Native stack trace -----
+
+ 1: 0x108aaae5c node::InitializeOncePerProcessInternal(std::__1::vector<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::allocator<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>> const&, node::ProcessInitializationFlags::Flags) (.cold.3) [/opt/homebrew/Cellar/node/26.4.0/lib/libnode.147.dylib]
+ 2: 0x107813fe0 node::InitializeOncePerProcessInternal(std::__1::vector<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::allocator<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>> const&, node::ProcessInitializationFlags::Flags) [/opt/homebrew/Cellar/node/26.4.0/lib/libnode.147.dylib]
+ 3: 0x107814bbc node::Start(int, char**) [/opt/homebrew/Cellar/node/26.4.0/lib/libnode.147.dylib]
+ 4: 0x18c8bfe80 start [/usr/lib/dyld]
+No response

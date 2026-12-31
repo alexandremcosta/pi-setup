@@ -1,0 +1,13 @@
+
+(deny file-read* file-write* (subpath "/Users") (subpath "/private/tmp")
+ (subpath "/private/var/folders") (subpath "/opt/homebrew/var") (subpath "/Volumes"))
+(allow file-read* (subpath "/Users/alex/.local/share/mise/installs/elixir/1.20.0") (subpath "/Users/alex/.local/share/mise/installs/erlang/29.0.1"))
+(allow file-read* file-write* (subpath "/private/tmp/tmpkv7oblpt/project") (subpath "/private/tmp/tmpkv7oblpt/state"))
+(deny file-write* (literal "/private/tmp/tmpkv7oblpt/project/.safehouse"))
+(deny network-outbound (remote ip "localhost:*") (remote unix-socket))
+(allow network-outbound (remote ip "localhost:8000") (remote ip "localhost:62608"))
+(allow network-outbound (literal "/private/var/run/mDNSResponder"))
+
+elixir --version
+/Users/alex/.local/share/mise/installs/elixir/1.20.0/bin/elixir: line 70: cd: /Users/alex/.local/share/mise/installs/elixir/1.20.0/bin: Not a directory
+

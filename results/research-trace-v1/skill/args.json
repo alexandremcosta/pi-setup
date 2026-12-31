@@ -1,0 +1,15 @@
+[
+  "claude",
+  "--restricted",
+  "--strict-mcp-config",
+  "--no-session-persistence",
+  "--tools",
+  "WebSearch,WebFetch,Workflow,Agent,Skill",
+  "--allowedTools",
+  "WebSearch,WebFetch,Workflow,Agent",
+  "--verbose",
+  "--output-format",
+  "stream-json",
+  "-p",
+  "/deep-research Does Elixir Enum.take/2 support negative counts? Compare current and 1.14 HexDocs. Link both. If the native workflow is unavailable, stop without using any other method."
+]

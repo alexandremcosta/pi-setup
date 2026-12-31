@@ -1,0 +1,38 @@
+
+(deny file-read* file-write* (subpath "/Users") (subpath "/private/tmp")
+ (subpath "/private/var/folders") (subpath "/opt/homebrew/var") (subpath "/Volumes"))
+(allow file-read-metadata (literal "/") (literal "/Users") (literal "/Users/alex") (literal "/Users/alex/.local") (literal "/Users/alex/.local/share") (literal "/Users/alex/.local/share/mise") (literal "/Users/alex/.local/share/mise/installs") (literal "/Users/alex/.local/share/mise/installs/elixir") (literal "/Users/alex/.local/share/mise/installs/erlang"))
+(allow file-read* (subpath "/Users/alex/.local/share/mise/installs/elixir/1.20.0") (subpath "/Users/alex/.local/share/mise/installs/erlang/29.0.1"))
+(allow file-read* file-write* (subpath "/private/tmp/tmpcb6ivhu1/project") (subpath "/private/tmp/tmpcb6ivhu1/state"))
+(deny file-write* (literal "/private/tmp/tmpcb6ivhu1/project/.safehouse"))
+(deny network-outbound (remote ip "localhost:*") (remote unix-socket))
+(allow network-outbound (remote ip "localhost:8000") (remote ip "localhost:62640"))
+(allow network-outbound (literal "/private/var/run/mDNSResponder"))
+
+elixir --version
+Erlang/OTP 29 [erts-17.0.1] [source] [64-bit] [smp:4:4] [ds:4:4:10] [async-threads:1] [jit]
+
+Elixir 1.20.0 (compiled with Erlang/OTP 27)
+
+mix local.hex --force
+
+10:18:22.326 [error] Task #PID<0.116.0> started from #PID<0.101.0> terminating
+** (FunctionClauseError) no function clause matching in :pubkey_os_cacerts.conv_error_reason/1
+    (public_key 1.21.1) pubkey_os_cacerts.erl:301: :pubkey_os_cacerts.conv_error_reason(:no_cacerts_found)
+    (public_key 1.21.1) pubkey_os_cacerts.erl:56: :pubkey_os_cacerts.get/0
+    (mix 1.20.0) lib/mix/utils.ex:883: Mix.Utils.read_httpc/1
+    (mix 1.20.0) lib/mix/utils.ex:808: anonymous fn/2 in Mix.Utils.read_path/2
+    (elixir 1.20.0) lib/task/supervised.ex:105: Task.Supervised.invoke_mfa/2
+    (elixir 1.20.0) lib/task/supervised.ex:40: Task.Supervised.reply/4
+Function: #Function<8.110226468/0 in Mix.Utils.read_path/2>
+    Args: []
+** (EXIT from #PID<0.101.0>) an exception was raised:
+    ** (FunctionClauseError) no function clause matching in :pubkey_os_cacerts.conv_error_reason/1
+        (public_key 1.21.1) pubkey_os_cacerts.erl:301: :pubkey_os_cacerts.conv_error_reason(:no_cacerts_found)
+        (public_key 1.21.1) pubkey_os_cacerts.erl:56: :pubkey_os_cacerts.get/0
+        (mix 1.20.0) lib/mix/utils.ex:883: Mix.Utils.read_httpc/1
+        (mix 1.20.0) lib/mix/utils.ex:808: anonymous fn/2 in Mix.Utils.read_path/2
+        (elixir 1.20.0) lib/task/supervised.ex:105: Task.Supervised.invoke_mfa/2
+        (elixir 1.20.0) lib/task/supervised.ex:40: Task.Supervised.reply/4
+
+

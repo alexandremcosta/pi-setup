@@ -1,0 +1,53 @@
+muse low
+Resolving Hex dependencies...
+Resolution completed in 0.095s
+New:
+  db_connection 2.10.3
+  decimal 3.2.1
+  ecto 3.15.0
+  ecto_sql 3.15.0
+  postgrex 0.23.1
+  telemetry 1.4.3
+* Getting ecto_sql (Hex package)
+* Getting postgrex (Hex package)
+* Getting db_connection (Hex package)
+* Getting decimal (Hex package)
+* Getting telemetry (Hex package)
+* Getting ecto (Hex package)
+==> decimal
+Compiling 4 files (.ex)
+Generated decimal app
+==> demo
+Setting httpc proxy: scheme=https_proxy host="127.0.0.1" port=63362 no_proxy=["127.0.0.1",
+                                                                              "localhost",
+                                                                              "::1"]
+===> Analyzing applications...
+===> Compiling telemetry
+==> db_connection
+Compiling 18 files (.ex)
+Generated db_connection app
+==> ecto
+Compiling 58 files (.ex)
+Generated ecto app
+==> postgrex
+Compiling 70 files (.ex)
+Generated postgrex app
+==> ecto_sql
+Compiling 26 files (.ex)
+Generated ecto_sql app
+==> demo
+Compiling 1 file (.ex)
+Generated demo app
+The database for Demo.Repo has been created
+Running ExUnit with seed: 211430, max_cases: 20
+
+
+10:35:20.255 [debug] QUERY OK db=0.0ms decode=0.2ms queue=12.8ms idle=0.0ms
+select current_database(), current_user, inet_server_addr() []
+.
+Finished in 0.04 seconds (0.00s async, 0.04s sync)
+
+Result: 1 passed
+
+Warning: Could not read /Users/alex/Code/pi-setup/AGENTS.md: Error: EPERM: operation not permitted, stat '/Users/alex/Code/pi-setup/AGENTS.md'
+Warning: Could not read /Users/alex/Code/pi-setup/AGENTS.MD: Error: EPERM: operation not permitted, stat '/Users/alex/Code/pi-setup/AGENTS.MD'
