@@ -28,6 +28,8 @@ I read the diff before I keep it, and before I run any of it outside the sandbox
 
 I also use Claude Code and Codex, which are cloud tools, for research, planning or a second review when I decide the material can leave the machine. They run separately, outside the sandbox. The sandboxed Pi has none of their credentials; I hand it the report they write.
 
+I run these sessions in [Rex](https://www.superlogical.com/rex), a terminal multiplexer. It helps me keep several agents going at once, each in its own Git worktree (a separate checkout of the same repository), and a guarded Pi is confined to the worktree where it started. I can also reach those sessions from my iPad or phone, so I can code from anywhere while the work stays on the Mac.
+
 ## Choosing a model
 
 I compared two models that fit on this Mac, one at a time: Muse Glimmer 1.5 with its reasoning effort set to low, and Qwen4 35B-A3B set to high. Reasoning effort controls roughly how much a model deliberates before it answers. Both were configured with a 131,072-token context window.

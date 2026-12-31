@@ -40,6 +40,8 @@ The folder where you start is the boundary. The launcher refuses to start outsid
 
 To go back to unguarded Pi, see [installation and rollback](scripts/pi_guard/README.md#installation-and-rollback).
 
+I run sessions in [Rex](https://www.superlogical.com/rex), a terminal multiplexer, to work with several agents across Git worktrees and to reach them from my iPad or phone. Rex is optional and isn't set up by this repository.
+
 ## Models and retries
 
 | Use | Model | oMLX alias | Reasoning effort |
@@ -76,6 +78,7 @@ Common Mix tasks are redirected to the private database. Custom configuration, a
 - This is process isolation, not a VM. The checks cover representative file and network routes.
 - Anything the agent can read in the project can be sent over public HTTPS. Keep secrets out of the checkout; only the two root env files are specifically excluded.
 - Review edits, build scripts and hooks before running them outside the sandbox.
+- In a linked Git worktree, the repository's Git data lives outside the folder, so Git commands inside guarded Pi should fail. I haven't tested this; run Git from the host.
 - Python, TypeScript and Go projects haven't been tested. Runtimes installed under your home directory won't be readable, except the Elixir ones the launcher grants.
 - I checked that two real projects' environments started, but didn't run their full test suites.
 
