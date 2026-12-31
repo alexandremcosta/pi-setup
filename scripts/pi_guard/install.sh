@@ -9,7 +9,7 @@ test ! -e "$link" && test ! -L "$link" || { echo "Already exists: $link" >&2; ex
 test "$(shasum -a 256 "$1" | cut -d ' ' -f 1)" = 523df1f541b880c09a5464d01462f120516a593165528ded839f7dcfeee913c9
 mkdir -p "$HOME/.local/bin" "$HOME/.local/share"
 mkdir "$dest"
-for f in check.cjs gateway.py guide.md launch.py local.exs mix; do
+for f in ask.py check.cjs cloud.py gateway.py guide.md launch.py local.exs mix; do
   cp "$src/$f" "$dest/$f"
 done
 cp "$1" "$dest/safehouse.sh"

@@ -42,6 +42,8 @@ async function denied(options) {
   }
   console.log('ok direct external address blocked, private proxy targets denied, loopback HTTP port works');
   run('pi-help',[]);
+  run('claude-ask',['--help']);
+  run('codex-review',['--help']);
   run('curl',['-fsS','--max-time','10','https://hexdocs.pm/']);
   if(mix==='1'){
     run('psql',['-XAt','-c','select 1']);

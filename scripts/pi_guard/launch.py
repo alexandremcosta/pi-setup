@@ -18,6 +18,7 @@ import time
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+import cloud
 import gateway
 
 HOME = Path.home()
@@ -28,16 +29,21 @@ CA = BREW+'/etc/ca-certificates/cert.pem'
 SHA = '523df1f541b880c09a5464d01462f120516a593165528ded839f7dcfeee913c9'
 
 
-def policy(root, project, data, runtime, ports):
+def safehouse(root, agent):
     tool = HERE/'safehouse.sh'
     if hashlib.sha256(tool.read_bytes()).hexdigest() != SHA:
         sys.exit('Missing or changed Safehouse 0.14.0')
     neutral = root/'neutral'
-    neutral.mkdir()
-    base = sp.check_output(['/bin/bash', tool, '--workdir', neutral, '--stdout', '--', 'pi'],
+    neutral.mkdir(exist_ok=True)
+    base = sp.check_output(['/bin/bash', tool, '--workdir', neutral, '--stdout', '--', agent],
                            cwd=neutral, env=dict(PATH=PATH, HOME=str(neutral)), text=True)
     if f'(define HOME_DIR "{neutral}")' not in base:
         sys.exit('Unexpected Safehouse policy')
+    return base
+
+
+def policy(root, project, data, runtime, ports):
+    base = safehouse(root, 'pi')
     base += f'''
 (deny file-read* file-write* (subpath "/Users") (subpath "/private/tmp")
  (subpath "/private/var/folders") (subpath "/Volumes") (subpath "/usr/local") (subpath "/opt"))
@@ -69,6 +75,7 @@ def policy(root, project, data, runtime, ports):
 (allow file-read* file-write* (subpath "{project}") (subpath "{data}") (subpath "{root}/state"))
 (deny file-write* (subpath "{project}/.git/hooks") (literal "{project}/.git/config")
  (literal "{project}/.safehouse"))
+{f'(deny file-write* (literal "{project}/.git"))' if (project/'.git').exists() else ''}
 (deny file-read* file-write* (literal "{project}/.env") (literal "{project}/.env.local"))
 (allow network-outbound {" ".join(f'(remote ip "localhost:{p}")' for p in ports)}
  (remote unix-socket (path-literal "{root}/sock/.s.PGSQL.55439")))
@@ -151,6 +158,9 @@ def main(stack, root, args):
     (agent/'AGENTS.md').write_text(guide)
     (tools/'pi-help').write_text("#!/bin/sh\ncat <<'GUIDE'\n"+guide+"GUIDE\n")
     (tools/'pi-help').chmod(0o700)
+    for name in ('claude-ask','codex-review'):
+        (tools/name).write_bytes((HERE/'ask.py').read_bytes())
+        (tools/name).chmod(0o700)
     for name in ('mix','local.exs','check.cjs'):
         (tools/name).write_bytes((HERE/name).read_bytes())
     (tools/'mix').chmod(0o700)
@@ -177,10 +187,11 @@ def main(stack, root, args):
     provider = dict(api=source['api'],baseUrl=f'http://127.0.0.1:{relay.server_port}/v1',
                     apiKey=relay.token,models=[m for m in source['models'] if m['id'] in ('muse','qwen4')])
     (agent/'models.json').write_text(json.dumps(dict(providers=dict(omlx=provider))))
+    bridge = cloud.start(stack, project, lambda agent: safehouse(root, agent), PATH, CA)
     with socket.socket() as s:
         s.bind(('127.0.0.1',0))
         port = s.getsockname()[1]
-    policy(root,project,data,[elixir,otp],[proxy.server_port,relay.server_port,port])
+    policy(root,project,data,[elixir,otp],[proxy.server_port,relay.server_port,bridge.server_port,port])
     path = f'{tools}:{elixir}/bin:{otp}/bin:{PG}:{PATH}'
     settings = json.loads((HOME/'.pi/agent/settings.json').read_text())
     settings = {k:settings[k] for k in ('defaultProvider','defaultModel','defaultThinkingLevel',
@@ -191,10 +202,12 @@ def main(stack, root, args):
     local = '127.0.0.1,localhost,::1'
     env = dict(PATH=path,HOME=str(state),TMPDIR=str(state),LANG='en_US.UTF-8',SHELL='/bin/bash',
                TERM=os.environ.get('TERM','xterm-256color'),PI_CODING_AGENT_DIR=str(agent),
+               GIT_CONFIG_SYSTEM='/dev/null',
                PGHOST=str(root/'sock'),PGPORT='55439',PGUSER='app',PGDATABASE='postgres',PORT=str(port),
                PI_MIX=str(elixir/'bin/mix'),PI_CONFIG=str(tools/'local.exs'),
                MIX_HOME=str(data/'mix'),HEX_HOME=str(data/'hex'),HEX_CACERTS_PATH=CA,
                ERL_FLAGS=r'-public_key cacerts_path \"'+CA+r'\"',
+               PI_CLOUD_PORT=str(bridge.server_port),PI_CLOUD_TOKEN=bridge.token,
                HTTPS_PROXY=https,https_proxy=https,NO_PROXY=local,no_proxy=local)
     def run(*cmd, **kwargs):
         return sp.run(sandbox(root)+list(cmd),env=env,**kwargs)

@@ -19,7 +19,7 @@ The [isolation review](notes/research/2026-12-31-pi-isolation.md) led to tests o
 | Review a stable diff | Codex CLI | Report in `notes/reviews/` with actionable findings and locations |
 | Resume or change context | Pi | HANDOFF.md with current state and next action |
 
-For routine work, start and finish in Pi. The guarded session has no host cloud credentials. Run authorized Claude or Codex tasks separately on the host and give Pi the resulting report. Search existing notes first and create the relevant directory on demand. Check that the report belongs to the current task and revision. If a command fails, surface the failure and ignore stale output. Only send private project material to cloud tools with authorization.
+For routine work, start and finish in Pi. Since 31 December 2026 the guarded session reaches Claude and Codex through the [cloud bridge](scripts/pi_guard/README.md#cloud-bridge), with `claude-ask` and `codex-review`; their credentials and binaries are not available to Pi directly. Run deep research separately on the host. ([Checks](results/pi-cloud-bridge-v1/README.md).) Search existing notes first and create the relevant directory on demand. Check that the report belongs to the current task and revision. If a command fails, surface the failure and ignore stale output. Only send private project material to cloud tools with authorization.
 
 Since 31 December 2026, Pi defaults to `YYYY-MM-DD-concise-topic-title.md` using the local creation date. Reuse the title for related notes and link them with relative paths. Keep filenames when editing and add a numeric suffix for new reports if needed. User and project paths take precedence. For unfinished work spanning sessions, a temporary handoff can link the active notes.
 

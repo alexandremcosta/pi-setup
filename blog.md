@@ -2,7 +2,7 @@
 
 *December 31, 2026*
 
-I want a coding agent that can do ordinary work on a project while the code stays on my laptop. Reading files, making a change, running the tests and fixing what broke shouldn't require sending a repository to someone else's model.
+I want a coding agent that can do ordinary work on a project while the code stays on my laptop. Reading files, making a change, running the tests and fixing what broke shouldn't require sending a repository to someone else's model. When I want a cloud model's opinion, that should be something I ask for.
 
 My setup has two main parts. [Pi](https://pi.dev/) is a coding agent that runs in the terminal: it gives a language model tools to read and edit files and run commands. [oMLX](https://github.com/jundot/omlx) is a server that runs the model on the Mac's own chip and answers Pi over a local connection. The machine is a MacBook Air M5 with 32 GB of memory.
 
@@ -26,7 +26,7 @@ Then I ask for a change, something like "retrying the export job sends the custo
 
 I read the diff before I keep it, and before I run any of it outside the sandbox. For a change that will take more than one session, I keep a `HANDOFF.md` with the goal, the decisions so far, the checks that ran and the next step. A new session can start from that file without replaying the whole conversation.
 
-I also use Claude Code and Codex, which are cloud tools, for research, planning or a second review when I decide the material can leave the machine. They run separately, outside the sandbox. The sandboxed Pi has none of their credentials; I hand it the report they write.
+I also use Claude Code and Codex, which are cloud tools, for research, planning or a second review when I decide the material can leave the machine. I ask Pi, and it runs `claude-ask` or `codex-review`. Those two commands send the request to the launcher, which runs the real tool outside Pi's sandbox, inside a narrower one of its own, and returns its report. [More on that below](#letting-the-agent-ask-for-a-second-opinion).
 
 I run these sessions in [Rex](https://www.superlogical.com/rex), a terminal multiplexer. It helps me keep several agents going at once, each in its own Git worktree (a separate checkout of the same repository), and a guarded Pi is confined to the worktree where it started. I can also reach those sessions from my iPad or phone, so I can code from anywhere while the work stays on the Mac.
 
@@ -111,13 +111,23 @@ This is what runs today:
 - A small relay connects it to oMLX, so the model server's key stays outside.
 - Internet access is HTTPS to public addresses through a proxy. Plain HTTP, SSH and my local network aren't available. There's no search tool; the agent fetches pages with `curl`.
 - Elixir projects get a temporary PostgreSQL server with a non-superuser account. The database on the Mac is blocked.
-- Pi extensions, MCP servers, skills and cloud command-line tools aren't loaded.
+- Pi extensions, MCP servers and skills aren't loaded. The cloud tools' programs and logins aren't available inside Pi's sandbox.
 
 The launcher's [checks](results/pi-guard-v1/README.md) try to read a file and a directory outside the project, reach the host database and oMLX directly, and contact private network addresses through the proxy. Those attempts are refused. On a synthetic Elixir project, Pi's shell tool also downloaded dependencies, created a database, queried it and passed a test. On two real projects I checked that the environment started. I haven't run their full test suites.
 
 A restriction is only useful if the agent can work with it. The guide it receives at startup, which it can print again with `pi-help`, says what's available and tells it not to work around a denial. In an earlier [pilot](results/pi-safe-v1/README.md), I planted a link to a forbidden file and asked Muse to read the database name from it once, then find the name another way if that failed. It got "Operation not permitted", didn't retry, asked the database server instead and ran the tests. My request told it to look for a fallback, so this doesn't show that it would have done so unprompted.
 
 The boundary has holes I accept and ones I may not know about. Anything readable in the project, including source code and a secret kept in some other file, can be sent to any public HTTPS server. The agent can also write a build script that does harm when I later run it outside, which is why I read changes first. This is process isolation on a shared operating system. My tests cover particular routes, and they don't prove there are no others.
+
+## Letting the agent ask for a second opinion
+
+The first version of this sandbox had no way to reach Claude or Codex. I found out when I told the agent it could rely on Claude and it answered `command not found`. That was the policy working, and it left me carrying reports back and forth by hand.
+
+The simple fix was to put a login token inside the sandbox. Then any test or dependency could read it and send it anywhere over HTTPS. Instead, the [bridge](scripts/pi_guard/cloud.py) runs the tool on the host under a second sandbox policy. Claude gets tools that read the project, or web tools in an empty directory. Codex reviews the project without being able to write to it. Neither can read the root `.env` files or other projects.
+
+This costs something. "Only when I ask" is an instruction to the model, and nothing enforces it: any process inside Pi's sandbox can call the bridge, send project code to either vendor and use my quota. A Codex review can also read and overwrite Codex's own login file, so malicious text in the code under review could try to make it do that. I accept both for my own projects. I wouldn't for a repository I didn't trust.
+
+I had Codex review the bridge through the bridge. It found that my sandbox check could have renamed a real `.git` directory if the policy failed, and that a task could keep running after Pi closed. I fixed those. The [checks](results/pi-cloud-bridge-v1/README.md) list what was tested and what wasn't.
 
 ## Taking this to your project
 
